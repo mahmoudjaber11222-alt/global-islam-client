@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap");
+
+@import "tailwindcss";
+@keyframes softFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes glow {
+  0% {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.9));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+  }
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+.animate-\[fadeIn_140ms_ease-out\] {
+  animation: fadeIn 140ms ease-out;
+}
+.animate-soft {
+  animation: softFadeUp 0.35s ease-out both;
+}
+
+/*Hero section animations*/
+@theme {
+  --font-arabic: "Noto Sans Arabic", sans-serif;
+  --font-title: "Cairo", sans-serif;
+  --font-sub: "Amiri", serif;
+
+  --font-en: "Inter", sans-serif;
+}
+@keyframes floatSlow {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(30px, -15px);
+  }
+  40% {
+    transform: translate(50px, 20px);
+  }
+  60% {
+    transform: translate(20px, 45px);
+  }
+  80% {
+    transform: translate(-10px, 20px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes floatSlow2 {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-35px, 10px);
+  }
+  40% {
+    transform: translate(-60px, -25px);
+  }
+  60% {
+    transform: translate(-40px, -55px);
+  }
+  80% {
+    transform: translate(-10px, -30px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes floatPeace1 {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(40px, -20px);
+  }
+  50% {
+    transform: translate(70px, 15px);
+  }
+  75% {
+    transform: translate(30px, 40px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes floatPeace2 {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-45px, 25px);
+  }
+  50% {
+    transform: translate(-80px, 10px);
+  }
+  75% {
+    transform: translate(-50px, 50px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes floatPeace3 {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(20px, 30px);
+  }
+  50% {
+    transform: translate(40px, 55px);
+  }
+  75% {
+    transform: translate(-10px, 35px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.animate-floatSlow {
+  animation: floatSlow 20s ease-in-out infinite;
+}
+
+.animate-floatSlow2 {
+  animation: floatSlow2 26s ease-in-out infinite;
+}
+
+.animate-floatPeace1 {
+  animation: floatPeace1 30s ease-in-out infinite;
+}
+
+.animate-floatPeace2 {
+  animation: floatPeace2 34s ease-in-out infinite;
+}
+
+.animate-floatPeace3 {
+  animation: floatPeace3 38s ease-in-out infinite;
+}
