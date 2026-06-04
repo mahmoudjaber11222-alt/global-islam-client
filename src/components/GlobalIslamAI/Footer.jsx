@@ -5,7 +5,7 @@ function Footer() {
   const { translatedText } = useStaticText();
 
   return (
-    <div className="w-full flex justify-center px-4 py-6 mt-10 mb-4">
+    <div className="w-full flex justify-center px-4 py-6 mt-10 mb-11">
       <div className="w-full text-center">
         <div
           className="
