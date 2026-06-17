@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Huidige taal wordt nog niet ondersteund",
       msg: "Deze taal wordt momenteel nog niet ondersteund door de hadith-dataset.",
       description:
-        "Engels is automatisch geselecteerd als fallback-taal zodat je nog steeds probleemloos hadiths kunt zoeken en bekijken. Je kunt ook de Geavanceerde modus proberen voor bredere meertalige ondersteuning en betere resultaten.",
+        "Engels is automatisch geselecteerd als fallback-taal zodat je nog steeds probleemloos hadiths kunt zoeken en bekijken. Je kunt ook de Geavanceerde modus proberen voor bredere meertalige ondersteuning en betere resultaten."
     },
 
     initialPlaceholder:
       "Zoek een hadith om details zoals beoordeling, vertellers en referentie te bekijken",
 
     loading: {
-      label: "Hadiths laden...",
+      label: "Hadiths laden..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Referenties",
         referenceLabel: "Referentie",
         inBookReference: "Referentie in boek",
-        arabicReference: "Arabische referentie",
-      },
+        arabicReference: "Arabische referentie"
+      }
     },
 
     emptyState: "Geen hadiths gevonden",
 
     pagination: {
       prev: "Vorige",
-      next: "Volgende",
-    },
+      next: "Volgende"
+    }
   },
 
   switch: {
     title: {
       advanced: "Geavanceerde modus",
-      normal: "Normale modus",
+      normal: "Normale modus"
     },
 
     description: {
       advanced: "Semantisch zoeken met diepere context",
-      normal: "Snelle filter-gebaseerde zoekfunctie",
-    },
+      normal: "Snelle filter-gebaseerde zoekfunctie"
+    }
   },
 
   navbar: {
@@ -75,19 +75,19 @@ export default {
         islamicHistory: "Islamitische geschiedenis",
         prayerInIslam: "Gebed in de Islam",
         womenInIslam: "Vrouwen in de Islam",
-        purification: "Reiniging en wassing",
+        purification: "Reiniging en wassing"
       },
 
       learn: "Leren",
 
       learnNested: {
         quranTajweed: "Koran & Tajwid leren",
-        arabic: "Arabisch leren",
+        arabic: "Arabisch leren"
       },
 
       dashboard: "Dashboard",
-      aiAssistant: "AI-assistent",
-    },
+      aiAssistant: "AI-assistent"
+    }
   },
   hero: {
     // translations/heroTexts.js
@@ -95,7 +95,7 @@ export default {
     title: {
       explore: "Ontdek de islam met",
       clarity: "Duidelijkheid",
-      peace: "& Vrede",
+      peace: "& Vrede"
     },
 
     description:
@@ -104,25 +104,25 @@ export default {
     actions: {
       introductionToIslam: "Leer over de islam",
       islamQA: "Islam Q&A (AI-assistent)",
-      continueWebsite: "Ga verder naar de website",
-    },
+      continueWebsite: "Ga verder naar de website"
+    }
   },
   learning: {
     quran: {
       title: "Leer de Koran en Tajweed",
       subtitle:
-        "Verbeter je Koranrecitatie en begrijp de regels van Tajweed stap voor stap.",
+        "Verbeter je Koranrecitatie en begrijp de regels van Tajweed stap voor stap."
     },
     arabic: {
       title: "Arabisch leren",
       subtitle:
-        "Ontwikkel je Arabische taalvaardigheden met duidelijke en gestructureerde lessen.",
+        "Ontwikkel je Arabische taalvaardigheden met duidelijke en gestructureerde lessen."
     },
     default: {
       title: "Leersectie",
       subtitle:
-        "Ontdek educatieve inhoud die is ontworpen om je kennis en begrip te versterken.",
-    },
+        "Ontdek educatieve inhoud die is ontworpen om je kennis en begrip te versterken."
+    }
   },
   explore: {
     searchBar: {
@@ -133,13 +133,12 @@ export default {
 
       placeholder: "Voorbeeld: hadith over vriendelijkheid voor ouders",
 
-      button: "Zoeken",
+      button: "Zoeken"
     },
 
     header: {
       title: "Hadith-zoekbibliotheek",
-      subtitle:
-        "Ontdek direct authentieke hadith met een moderne leeservaring.",
+      subtitle: "Ontdek direct authentieke hadith met een moderne leeservaring."
     },
 
     content: {
@@ -147,44 +146,44 @@ export default {
         "Ontdek authentieke hadith-collecties met krachtige zoekfunctie",
 
       loading: {
-        label: "Hadith-collecties worden doorzocht...",
+        label: "Hadith-collecties worden doorzocht..."
       },
 
       error: {
         title: "Hadith kan niet worden geladen",
         message:
-          "We konden de overleveringen op dit moment niet ophalen. Controleer je verbinding en probeer opnieuw.",
+          "We konden de overleveringen op dit moment niet ophalen. Controleer je verbinding en probeer opnieuw."
       },
 
       empty: {
-        title: "Geen overeenkomende hadith gevonden",
+        title: "Geen overeenkomende hadith gevonden"
       },
 
       card: {
         reference: "Hadith-referentie",
-        readMore: "Lees volledige hadith",
-      },
-    },
+        readMore: "Lees volledige hadith"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Updates van de moslimgemeenschap",
       subtitle:
-        "Blijf op de hoogte van belangrijke updates uit de islamitische wereld",
+        "Blijf op de hoogte van belangrijke updates uit de islamitische wereld"
     },
 
     prayer: {
       title: "Aftellen naar gebed",
       subtitle: "Bereid je voor op het volgende gebed",
       button: "Bekijk gebedstijden",
-      nextPrayerLabel: "Volgend gebed om:",
+      nextPrayerLabel: "Volgend gebed om:"
     },
 
     athkar: {
       title: "Ochtend- en avond-adhkar",
       subtitle: "Dagelijkse herinneringen om je hart verbonden te houden",
-      button: "Bekijk meer adhkar",
+      button: "Bekijk meer adhkar"
     },
 
     qibla: {
@@ -197,8 +196,8 @@ export default {
       warning:
         "Als je apparaat geen oriëntatiesensoren ondersteunt, kan de nauwkeurigheid van het kompas worden beïnvloed.",
 
-      errorTitle: "Toegang geweigerd",
-    },
+      errorTitle: "Toegang geweigerd"
+    }
   },
 
   prayers: {
@@ -206,7 +205,7 @@ export default {
 
     header: {
       title: "Gebedstijden",
-      subtitle: "Een dagelijks moment van verbinding met je Schepper",
+      subtitle: "Een dagelijks moment van verbinding met je Schepper"
     },
 
     times: {
@@ -214,7 +213,7 @@ export default {
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
 
     qibla: {
@@ -223,50 +222,50 @@ export default {
         "Als je besturingssysteem geen oriëntatie ondersteunt, beïnvloedt dit de kompasberekeningen.",
       errorTitle: "Toegang geweigerd",
       enableLocation: "Locatie inschakelen",
-      refreshLocation: "Qibla-richting vernieuwen",
+      refreshLocation: "Qibla-richting vernieuwen"
     },
 
     list: {
-      warning: "Tijden kunnen licht variëren afhankelijk van de rekenmethode.",
-    },
+      warning: "Tijden kunnen licht variëren afhankelijk van de rekenmethode."
+    }
   },
 
   quran: {
     header: {
       title: "Koran",
-      subtitle: "Je dagelijkse metgezel voor recitatie en reflectie",
+      subtitle: "Je dagelijkse metgezel voor recitatie en reflectie"
     },
 
     search: {
       noResultTitle: "Geen gegevens",
-      noResultMessage: "Geen gegevens om weer te geven",
-    },
+      noResultMessage: "Geen gegevens om weer te geven"
+    }
   },
 
   athkar: {
     title: "Dagelijkse herinneringen",
-    subtitle: "Blijf consistent in je dagelijkse dhikr en reflectie",
+    subtitle: "Blijf consistent in je dagelijkse dhikr en reflectie"
   },
 
   ai: {
     header: {
       title: "Wereldwijde islamitische AI-assistent",
       subtitle:
-        "Ontvang duidelijke islamitische antwoorden gebaseerd op de Koran, de Sunnah en betrouwbare geleerden",
+        "Ontvang duidelijke islamitische antwoorden gebaseerd op de Koran, de Sunnah en betrouwbare geleerden"
     },
 
     loading: {
-      label: "Laden...",
+      label: "Laden..."
     },
 
     error: {
       title: "Limiet bereikt",
       message:
-        "Kan de kennisdienst momenteel niet bereiken. Probeer het later opnieuw.",
+        "Kan de kennisdienst momenteel niet bereiken. Probeer het later opnieuw."
     },
 
     input: {
-      placeholder: "Stel een vraag over de islam...",
+      placeholder: "Stel een vraag over de islam..."
     },
 
     suggestions: [
@@ -276,28 +275,28 @@ export default {
       "Mag ik bidden tijdens het reizen?",
       "Is parfum tijdens het gebed toegestaan?",
       "Wat maakt het gebed ongeldig?",
-      "Regel over het uitstellen van gebed door werk",
+      "Regel over het uitstellen van gebed door werk"
     ],
 
     footer: {
       disclaimer:
         "Deze AI-assistent is ontworpen om antwoorden te geven op basis van betrouwbare en geselecteerde kennisbronnen, inclusief islamitische referenties en geverifieerd educatief materiaal.",
 
-      note: "Antwoorden zijn alleen voor informatieve doeleinden en vervangen waar nodig geen geleerdenadvies.",
-    },
+      note: "Antwoorden zijn alleen voor informatieve doeleinden en vervangen waar nodig geen geleerdenadvies."
+    }
   },
 
   footer: {
     disclaimer:
       "Alle weergegeven inhoud is afkomstig uit originele betrouwbare bronnen. Feedback en foutmeldingen zijn welkom en worden beoordeeld.",
 
-    tagline: "Met zorg gebouwd om authentieke islamitische inhoud te dienen",
+    tagline: "Met zorg gebouwd om authentieke islamitische inhoud te dienen"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadith",
-      backButton: "Terug",
+      backButton: "Terug"
     },
 
     sections: {
@@ -305,8 +304,8 @@ export default {
       arabicText: "Arabische tekst",
       explanation: "Uitleg",
       authentication: "Authenticiteit",
-      lessons: "Voordelen & lessen",
-    },
+      lessons: "Voordelen & lessen"
+    }
   },
   other: {
     part: "Deel",
@@ -314,12 +313,12 @@ export default {
     verse: "Vers",
     chapter: "Hoofdstuk",
     page: "Pagina",
-    breakingNews: "Laatste nieuws",
+    breakingNews: "Laatste nieuws"
   },
   dailyRemined: {
     title: "Licht voor Vandaag",
     subtitle:
-      "Neem een moment om stil te staan bij een vers en hadith gekozen voor jouw dag.",
+      "Neem een moment om stil te staan bij een vers en hadith gekozen voor jouw dag."
   },
   baseFooter: {
     contact: {
@@ -327,16 +326,17 @@ export default {
       name: "Uw naam",
       email: "Uw e-mail",
       msg: "Uw bericht",
-      sendMsg: "Bericht verzenden",
+      sendMsg: "Bericht verzenden"
     },
     followUs: "Volg ons",
     QA: "Snelle toegang",
     logoB:
       "Koran, Hadith, gebedstijden, AI-assistent en dagelijkse islamitische tools—all op één modern platform.",
     whatsapp: "Chat op WhatsApp",
-    rsr: "Alle rechten voorbehouden",
+    rsr: "Alle rechten voorbehouden"
   },
   compareRelg: {
+    note: `Deze pagina biedt een vergelijkend overzicht van de belangrijkste wereldreligies. Vanuit een islamitisch perspectief bevestigt de Koran dat eerdere goddelijke openbaringen naar eerdere naties werden gezonden, maar dat deze in de loop der tijd menselijke vervalsingen (tahrif) hebben ondergaan. De Koran stelt: "Voorwaar, Wij hebben de Vermaning neergezonden, und voorwaar, Wij zijn daarover de Waker" (15:9). Deze pagina onderzoekt deze verschillen in het licht van historisch en tekstueel bewijs.`,
     mainTitle: "Een rationele reis langs religies",
     headerTitle: "Vragen die het menselijk bestaan definiëren",
     story: `
@@ -399,8 +399,8 @@ In hindoeïstische tradities die goddelijke incarnaties en fysieke afbeeldingen 
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -420,8 +420,8 @@ Bovendien gebruiken sommige passages menselijke taal om God te beschrijven, zoal
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -440,8 +440,8 @@ De uitdaging ontstaat wanneer volledige goddelijkheid en volledige menselijkheid
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -473,10 +473,10 @@ Vanuit islamitisch filosofisch perspectief streeft dit concept ernaar de absolut
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -510,8 +510,8 @@ Sommigen betogen ook dat de sterke nadruk op terugtrekking uit het wereldse leve
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -531,8 +531,8 @@ Vanuit tekstanalyse betogen sommige geleerden – waaronder Richard Elliott Frie
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -552,8 +552,8 @@ Critici betogen ook dat het christendom historisch gezien meer nadruk legde op s
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -585,10 +585,10 @@ De islamitische wet (Sharia) wordt ook gepresenteerd als een ethisch en juridisc
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -620,8 +620,8 @@ Vanuit dit perspectief lijkt verantwoordelijkheid zonder bewust geheugen losgeko
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -640,8 +640,8 @@ Voorstanders van seculiere ethiek betogen echter dat moraal nog steeds kan ontst
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -660,8 +660,8 @@ Christelijke theologen antwoorden vaak dat redding zowel oprecht geloof als auth
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -699,11 +699,11 @@ Dit kader streeft ernaar zowel individuele verantwoordelijkheid als absolute rec
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -715,7 +715,7 @@ Dit kader streeft ernaar zowel individuele verantwoordelijkheid als absolute rec
         subtitleHighlight:
           "de Schepper, het doel van het bestaan, moraal en wat ons wacht na de dood.",
 
-        scrollIndicator: "Scroll naar beneden om de reis te beginnen",
+        scrollIndicator: "Scroll naar beneden om de reis te beginnen"
       },
 
       storySection: {
@@ -728,7 +728,7 @@ Dit kader streeft ernaar zowel individuele verantwoordelijkheid als absolute rec
           "Elk mens bereikt uiteindelijk een moment van stilte wanneer de afleiding verdwijnt – en de diepste vragen eindelijk naar de oppervlakte komen.",
 
         ending: "Deze trein is de planeet Aarde,",
-        ending2: "en de reis is je eigen leven.",
+        ending2: "en de reis is je eigen leven."
       },
 
       coreQuestions: {
@@ -739,7 +739,7 @@ Dit kader streeft ernaar zowel individuele verantwoordelijkheid als absolute rec
 
         philosophicalDiscussionTitle: "Filosofische discussie",
 
-        referencesTitle: "Referenties",
+        referencesTitle: "Referenties"
       },
 
       futureResearch: {
@@ -767,15 +767,15 @@ Dit kader streeft ernaar zowel individuele verantwoordelijkheid als absolute rec
           "Menselijke natuur",
           "Betekenis",
           "Beschaving",
-          "Ethiek",
+          "Ethiek"
         ],
 
-        footer: "Nieuwe secties worden binnenkort toegevoegd",
+        footer: "Nieuwe secties worden binnenkort toegevoegd"
       },
 
       imageAlt: {
-        hero: "Religievergelijking",
-      },
-    },
-  },
+        hero: "Religievergelijking"
+      }
+    }
+  }
 };

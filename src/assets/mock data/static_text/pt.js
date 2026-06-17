@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "O idioma atual ainda não é suportado",
       msg: "Este idioma ainda não é suportado pela base de dados de hadiths.",
       description:
-        "O inglês foi selecionado automaticamente como idioma de reserva para que você ainda possa pesquisar e navegar pelos hadiths sem problemas. Você também pode experimentar o Modo Avançado para um suporte multilíngue mais amplo e melhores resultados.",
+        "O inglês foi selecionado automaticamente como idioma de reserva para que você ainda possa pesquisar e navegar pelos hadiths sem problemas. Você também pode experimentar o Modo Avançado para um suporte multilíngue mais amplo e melhores resultados."
     },
 
     initialPlaceholder:
       "Pesquise um hadith para ver detalhes como classificação, narradores e referência",
 
     loading: {
-      label: "Carregando hadiths...",
+      label: "Carregando hadiths..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Referências",
         referenceLabel: "Referência",
         inBookReference: "Referência no livro",
-        arabicReference: "Referência árabe",
-      },
+        arabicReference: "Referência árabe"
+      }
     },
 
     emptyState: "Nenhum hadith encontrado",
 
     pagination: {
       prev: "Anterior",
-      next: "Próximo",
-    },
+      next: "Próximo"
+    }
   },
 
   switch: {
     title: {
       advanced: "Modo avançado",
-      normal: "Modo normal",
+      normal: "Modo normal"
     },
 
     description: {
       advanced: "Pesquisa semântica com compreensão mais profunda",
-      normal: "Pesquisa rápida baseada em filtros",
-    },
+      normal: "Pesquisa rápida baseada em filtros"
+    }
   },
 
   navbar: {
@@ -75,19 +75,19 @@ export default {
         islamicHistory: "História islâmica",
         prayerInIslam: "A oração no Islã",
         womenInIslam: "As mulheres no Islã",
-        purification: "Purificação e ablução",
+        purification: "Purificação e ablução"
       },
 
       learn: "Aprender",
 
       learnNested: {
         quranTajweed: "Aprender Alcorão e Tajwid",
-        arabic: "Aprender árabe",
+        arabic: "Aprender árabe"
       },
 
       dashboard: "Painel",
-      aiAssistant: "Assistente de IA",
-    },
+      aiAssistant: "Assistente de IA"
+    }
   },
 
   hero: {
@@ -96,7 +96,7 @@ export default {
     title: {
       explore: "Explore o Islã com",
       clarity: "Clareza",
-      peace: "& Paz",
+      peace: "& Paz"
     },
 
     description:
@@ -105,26 +105,26 @@ export default {
     actions: {
       introductionToIslam: "Aprender sobre o Islã",
       islamQA: "Perguntas e Respostas Islâmicas (Assistente de IA)",
-      continueWebsite: "Continuar para o site",
-    },
+      continueWebsite: "Continuar para o site"
+    }
   },
 
   learning: {
     quran: {
       title: "Aprender o Alcorão e Tajwid",
       subtitle:
-        "Melhore sua recitação do Alcorão e entenda as regras do Tajwid passo a passo.",
+        "Melhore sua recitação do Alcorão e entenda as regras do Tajwid passo a passo."
     },
     arabic: {
       title: "Aprender árabe",
       subtitle:
-        "Desenvolva suas habilidades em árabe através de aulas claras e estruturadas.",
+        "Desenvolva suas habilidades em árabe através de aulas claras e estruturadas."
     },
     default: {
       title: "Seção de aprendizado",
       subtitle:
-        "Explore conteúdos educacionais projetados para fortalecer seu conhecimento e compreensão.",
-    },
+        "Explore conteúdos educacionais projetados para fortalecer seu conhecimento e compreensão."
+    }
   },
   explore: {
     searchBar: {
@@ -135,13 +135,13 @@ export default {
 
       placeholder: "Exemplo: Hadith sobre bondade com os pais",
 
-      button: "Pesquisar",
+      button: "Pesquisar"
     },
 
     header: {
       title: "Biblioteca de Pesquisa de Hadith",
       subtitle:
-        "Explore instantaneamente Hadith autênticos com uma experiência de leitura moderna.",
+        "Explore instantaneamente Hadith autênticos com uma experiência de leitura moderna."
     },
 
     content: {
@@ -149,44 +149,44 @@ export default {
         "Descubra coleções autênticas de Hadith com uma busca poderosa",
 
       loading: {
-        label: "Pesquisando nas coleções de Hadith...",
+        label: "Pesquisando nas coleções de Hadith..."
       },
 
       error: {
         title: "Não foi possível carregar o Hadith",
         message:
-          "Não conseguimos recuperar as narrações no momento. Verifique sua conexão e tente novamente.",
+          "Não conseguimos recuperar as narrações no momento. Verifique sua conexão e tente novamente."
       },
 
       empty: {
-        title: "Nenhum Hadith correspondente encontrado",
+        title: "Nenhum Hadith correspondente encontrado"
       },
 
       card: {
         reference: "Referência do Hadith",
-        readMore: "Ler o hadith completo",
-      },
-    },
+        readMore: "Ler o hadith completo"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Atualizações da comunidade muçulmana",
       subtitle:
-        "Mantenha-se informado com atualizações importantes do mundo muçulmano",
+        "Mantenha-se informado com atualizações importantes do mundo muçulmano"
     },
 
     prayer: {
       title: "Contagem regressiva para a oração",
       subtitle: "Prepare-se para a próxima oração",
       button: "Ver horários de oração",
-      nextPrayerLabel: "Próxima oração às:",
+      nextPrayerLabel: "Próxima oração às:"
     },
 
     athkar: {
       title: "Athkar da manhã e da noite",
       subtitle: "Recordações diárias para manter seu coração conectado",
-      button: "Ver mais athkar",
+      button: "Ver mais athkar"
     },
 
     qibla: {
@@ -199,8 +199,8 @@ export default {
       warning:
         "Se seu dispositivo não suportar sensores de orientação, a precisão da bússola pode ser afetada.",
 
-      errorTitle: "Permissão negada",
-    },
+      errorTitle: "Permissão negada"
+    }
   },
 
   prayers: {
@@ -208,7 +208,7 @@ export default {
 
     header: {
       title: "Horários de oração",
-      subtitle: "Um momento diário de conexão com o seu Criador",
+      subtitle: "Um momento diário de conexão com o seu Criador"
     },
 
     times: {
@@ -216,7 +216,7 @@ export default {
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
 
     qibla: {
@@ -225,51 +225,51 @@ export default {
         "Se o seu sistema operacional não suportar orientação, isso afetará os cálculos da bússola.",
       errorTitle: "Permissão negada",
       enableLocation: "Ativar localização",
-      refreshLocation: "Atualizar direção da Qibla",
+      refreshLocation: "Atualizar direção da Qibla"
     },
 
     list: {
       warning:
-        "Os horários podem variar ligeiramente dependendo do método de cálculo.",
-    },
+        "Os horários podem variar ligeiramente dependendo do método de cálculo."
+    }
   },
 
   quran: {
     header: {
       title: "Alcorão",
-      subtitle: "Seu companheiro diário para recitação e reflexão",
+      subtitle: "Seu companheiro diário para recitação e reflexão"
     },
 
     search: {
       noResultTitle: "Dados vazios",
-      noResultMessage: "Nenhum dado para exibir",
-    },
+      noResultMessage: "Nenhum dado para exibir"
+    }
   },
 
   athkar: {
     title: "Lembranças diárias",
-    subtitle: "Mantenha consistência em suas lembranças e reflexões diárias",
+    subtitle: "Mantenha consistência em suas lembranças e reflexões diárias"
   },
 
   ai: {
     header: {
       title: "Assistente de IA Islâmica Global",
       subtitle:
-        "Receba respostas islâmicas claras baseadas no Alcorão, Sunnah e estudiosos confiáveis",
+        "Receba respostas islâmicas claras baseadas no Alcorão, Sunnah e estudiosos confiáveis"
     },
 
     loading: {
-      label: "Carregando...",
+      label: "Carregando..."
     },
 
     error: {
       title: "Limite de solicitações atingido",
       message:
-        "Não foi possível acessar o serviço de conhecimento no momento. Tente novamente em breve.",
+        "Não foi possível acessar o serviço de conhecimento no momento. Tente novamente em breve."
     },
 
     input: {
-      placeholder: "Faça uma pergunta sobre o Islã...",
+      placeholder: "Faça uma pergunta sobre o Islã..."
     },
 
     suggestions: [
@@ -279,28 +279,28 @@ export default {
       "Posso rezar durante uma viagem?",
       "É permitido usar perfume durante a oração?",
       "O que invalida a oração?",
-      "Regra sobre atrasar as orações por causa do trabalho",
+      "Regra sobre atrasar as orações por causa do trabalho"
     ],
 
     footer: {
       disclaimer:
         "Este assistente de IA foi projetado para fornecer respostas baseadas em fontes de conhecimento confiáveis e selecionadas, incluindo referências islâmicas e materiais educacionais verificados.",
 
-      note: "As respostas são apenas para fins informativos e não substituem a orientação de estudiosos quando necessário.",
-    },
+      note: "As respostas são apenas para fins informativos e não substituem a orientação de estudiosos quando necessário."
+    }
   },
 
   footer: {
     disclaimer:
       "Todo o conteúdo exibido provém de suas fontes originais confiáveis. Agradecemos qualquer feedback ou relato de erros para que possam ser revisados e corrigidos.",
 
-    tagline: "Construído com cuidado para servir conteúdo islâmico autêntico",
+    tagline: "Construído com cuidado para servir conteúdo islâmico autêntico"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadith",
-      backButton: "Voltar",
+      backButton: "Voltar"
     },
 
     sections: {
@@ -308,8 +308,8 @@ export default {
       arabicText: "Texto em árabe",
       explanation: "Explicação",
       authentication: "Autenticação",
-      lessons: "Benefícios e lições",
-    },
+      lessons: "Benefícios e lições"
+    }
   },
   other: {
     part: "Parte",
@@ -317,12 +317,12 @@ export default {
     verse: "Versículo",
     chapter: "Capítulo",
     page: "Página",
-    breakingNews: "Últimas notícias",
+    breakingNews: "Últimas notícias"
   },
   dailyRemined: {
     title: "Luz para Hoje",
     subtitle:
-      "Faça uma pausa e reflita sobre um versículo e um Hadith escolhidos para o seu dia.",
+      "Faça uma pausa e reflita sobre um versículo e um Hadith escolhidos para o seu dia."
   },
   baseFooter: {
     contact: {
@@ -330,16 +330,17 @@ export default {
       name: "Seu nome",
       email: "Seu e-mail",
       msg: "Sua mensagem",
-      sendMsg: "Enviar mensagem",
+      sendMsg: "Enviar mensagem"
     },
     followUs: "Siga-nos",
     QA: "Acesso rápido",
     logoB:
       "Alcorão, Hadith, horários de oração, assistente de IA e ferramentas islâmicas diárias — tudo em uma plataforma moderna.",
     whatsapp: "Conversar no WhatsApp",
-    rsr: "Todos os direitos reservados",
+    rsr: "Todos os direitos reservados"
   },
   compareRelg: {
+    note: 'Esta página apresenta uma visão comparativa das principais religiões do mundo. Sob a perspectiva islâmica, o Alcorão afirma que revelações divinas anteriores foram enviadas a nações passadas, mas que, ao longo do tempo, sofreram alterações humanas (tahrif). O Alcorão declara: "Certamente Nós enviamos a Mensagem e, certamente, Nós a preservaremos" (15:9). Esta página examina essas diferenças à luz de evidências históricas e textuais.',
     mainTitle: "Uma jornada racional pelas religiões",
     headerTitle: "Perguntas que definem a existência humana",
     story: `
@@ -402,8 +403,8 @@ Nas tradições hinduístas que aceitam encarnações divinas e representações
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -423,8 +424,8 @@ Além disso, algumas passagens usam linguagem humana para descrever Deus, como "
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -443,8 +444,8 @@ O desafio surge quando a divindade plena e a humanidade plena são unidas em uma
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -476,10 +477,10 @@ De uma perspectiva filosófica islâmica, esse conceito busca preservar a transc
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -513,8 +514,8 @@ Alguns também argumentam que a forte ênfase no retiro da vida mundana, no mona
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -534,8 +535,8 @@ De uma perspectiva de análise textual, alguns estudiosos – incluindo Richard 
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -555,8 +556,8 @@ Críticos também argumentam que o cristianismo historicamente colocou mais ênf
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -588,10 +589,10 @@ A lei islâmica (Sharia) também é apresentada como uma estrutura ética e jur�
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -623,8 +624,8 @@ Dessa perspectiva, a responsabilidade sem memória consciente parece desconectad
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -643,8 +644,8 @@ Defensores da ética secular argumentam, contudo, que a moralidade ainda pode su
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -663,8 +664,8 @@ Teólogos cristãos frequentemente respondem que a salvação envolve tanto uma 
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -702,11 +703,11 @@ Essa estrutura busca preservar tanto a responsabilidade individual quanto a just
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -718,7 +719,7 @@ Essa estrutura busca preservar tanto a responsabilidade individual quanto a just
         subtitleHighlight:
           "o Criador, o propósito da existência, a moralidade e o que nos espera após a morte.",
 
-        scrollIndicator: "Role para baixo para começar a jornada",
+        scrollIndicator: "Role para baixo para começar a jornada"
       },
 
       storySection: {
@@ -731,7 +732,7 @@ Essa estrutura busca preservar tanto a responsabilidade individual quanto a just
           "Todo ser humano atinge eventualmente um momento de silêncio quando as distrações desaparecem – e as perguntas mais profundas finalmente vêm à tona.",
 
         ending: "Este trem é o planeta Terra,",
-        ending2: "e a viagem é a sua própria vida.",
+        ending2: "e a viagem é a sua própria vida."
       },
 
       coreQuestions: {
@@ -742,7 +743,7 @@ Essa estrutura busca preservar tanto a responsabilidade individual quanto a just
 
         philosophicalDiscussionTitle: "Discussão filosófica",
 
-        referencesTitle: "Referências",
+        referencesTitle: "Referências"
       },
 
       futureResearch: {
@@ -770,15 +771,15 @@ Essa estrutura busca preservar tanto a responsabilidade individual quanto a just
           "Natureza humana",
           "Sentido",
           "Civilização",
-          "Ética",
+          "Ética"
         ],
 
-        footer: "Novas seções serão adicionadas em breve",
+        footer: "Novas seções serão adicionadas em breve"
       },
 
       imageAlt: {
-        hero: "Comparação de religiões",
-      },
-    },
-  },
+        hero: "Comparação de religiões"
+      }
+    }
+  }
 };

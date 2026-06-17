@@ -11,23 +11,23 @@ export default {
           tirmidhi: "티르미디",
           abudawood: "아부 다우드",
           nasai: "나사이",
-          ibnmajah: "이븐 마자",
-        },
-      },
+          ibnmajah: "이븐 마자"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "현재 언어는 아직 지원되지 않습니다",
       msg: "이 언어는 현재 하디스 데이터셋에서 아직 지원되지 않습니다.",
       description:
-        "하디스를 원활하게 검색하고 탐색할 수 있도록 영어가 자동으로 대체 언어로 선택되었습니다. 더 넓은 다국어 지원과 향상된 결과를 위해 고급 모드를 사용해볼 수도 있습니다.",
+        "하디스를 원활하게 검색하고 탐색할 수 있도록 영어가 자동으로 대체 언어로 선택되었습니다. 더 넓은 다국어 지원과 향상된 결과를 위해 고급 모드를 사용해볼 수도 있습니다."
     },
 
     initialPlaceholder:
       "하디스를 검색하여 등급, 전승자 및 참고 정보 등의 세부 정보를 확인하세요",
 
     loading: {
-      label: "하디스 불러오는 중...",
+      label: "하디스 불러오는 중..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "참고 자료",
         referenceLabel: "참고",
         inBookReference: "도서 내 참고",
-        arabicReference: "아랍어 참고",
-      },
+        arabicReference: "아랍어 참고"
+      }
     },
 
     emptyState: "하디스를 찾을 수 없습니다",
 
     pagination: {
       prev: "이전",
-      next: "다음",
-    },
+      next: "다음"
+    }
   },
 
   switch: {
     title: {
       advanced: "고급 모드",
-      normal: "일반 모드",
+      normal: "일반 모드"
     },
 
     description: {
       advanced: "더 깊은 이해를 제공하는 의미 기반 검색",
-      normal: "필터 기반의 빠른 검색",
-    },
+      normal: "필터 기반의 빠른 검색"
+    }
   },
 
   navbar: {
@@ -75,19 +75,19 @@ export default {
         islamicHistory: "이슬람 역사",
         prayerInIslam: "이슬람의 기도",
         womenInIslam: "이슬람의 여성",
-        purification: "정결과 우두",
+        purification: "정결과 우두"
       },
 
       learn: "배우기",
 
       learnNested: {
         quranTajweed: "꾸란과 타즈위드 배우기",
-        arabic: "아랍어 배우기",
+        arabic: "아랍어 배우기"
       },
 
       dashboard: "대시보드",
-      aiAssistant: "AI 어시스턴트",
-    },
+      aiAssistant: "AI 어시스턴트"
+    }
   },
 
   hero: {
@@ -96,7 +96,7 @@ export default {
     title: {
       explore: "다음과 함께 이슬람을 탐구하세요",
       clarity: "명확성",
-      peace: "& 평화",
+      peace: "& 평화"
     },
 
     description:
@@ -105,22 +105,22 @@ export default {
     actions: {
       introductionToIslam: "이슬람 알아보기",
       islamQA: "이슬람 Q&A (AI 어시스턴트)",
-      continueWebsite: "웹사이트로 계속하기",
-    },
+      continueWebsite: "웹사이트로 계속하기"
+    }
   },
   learning: {
     quran: {
       title: "꾸란과 타즈위드 배우기",
-      subtitle: "꾸란 암송을 향상시키고 타즈위드 규칙을 단계별로 이해하세요.",
+      subtitle: "꾸란 암송을 향상시키고 타즈위드 규칙을 단계별로 이해하세요."
     },
     arabic: {
       title: "아랍어 배우기",
-      subtitle: "명확하고 체계적인 수업을 통해 아랍어 실력을 키워보세요.",
+      subtitle: "명확하고 체계적인 수업을 통해 아랍어 실력을 키워보세요."
     },
     default: {
       title: "학습 섹션",
-      subtitle: "지식과 이해를 강화하기 위해 설계된 교육 콘텐츠를 탐색하세요.",
-    },
+      subtitle: "지식과 이해를 강화하기 위해 설계된 교육 콘텐츠를 탐색하세요."
+    }
   },
   explore: {
     searchBar: {
@@ -130,55 +130,55 @@ export default {
 
       placeholder: "예: 부모에 대한 친절에 관한 하디스",
 
-      button: "검색",
+      button: "검색"
     },
 
     header: {
       title: "하디스 검색 라이브러리",
-      subtitle: "현대적인 읽기 경험으로 정통 하디스를 즉시 탐색하세요.",
+      subtitle: "현대적인 읽기 경험으로 정통 하디스를 즉시 탐색하세요."
     },
 
     content: {
       heroTitle: "강력한 검색으로 정통 하디스 컬렉션을 발견하세요",
 
       loading: {
-        label: "하디스 컬렉션 검색 중...",
+        label: "하디스 컬렉션 검색 중..."
       },
 
       error: {
         title: "하디스를 불러올 수 없습니다",
         message:
-          "현재 전승을 가져올 수 없습니다. 연결을 확인하고 다시 시도하세요.",
+          "현재 전승을 가져올 수 없습니다. 연결을 확인하고 다시 시도하세요."
       },
 
       empty: {
-        title: "일치하는 하디스를 찾을 수 없습니다",
+        title: "일치하는 하디스를 찾을 수 없습니다"
       },
 
       card: {
         reference: "하디스 참고",
-        readMore: "전체 하디스 읽기",
-      },
-    },
+        readMore: "전체 하디스 읽기"
+      }
+    }
   },
 
   home: {
     news: {
       title: "무슬림 커뮤니티 소식",
-      subtitle: "이슬람 세계의 주요 업데이트를 확인하세요",
+      subtitle: "이슬람 세계의 주요 업데이트를 확인하세요"
     },
 
     prayer: {
       title: "예배 카운트다운",
       subtitle: "다음 예배를 준비하세요",
       button: "예배 시간 보기",
-      nextPrayerLabel: "다음 예배 시간:",
+      nextPrayerLabel: "다음 예배 시간:"
     },
 
     athkar: {
       title: "아침 & 저녁 아즈카르",
       subtitle: "마음을 연결하는 매일의 기억",
-      button: "더 보기",
+      button: "더 보기"
     },
 
     qibla: {
@@ -191,8 +191,8 @@ export default {
       warning:
         "기기가 방향 센서를 지원하지 않으면 나침반 정확도가 영향을 받을 수 있습니다.",
 
-      errorTitle: "권한 거부됨",
-    },
+      errorTitle: "권한 거부됨"
+    }
   },
 
   prayers: {
@@ -200,7 +200,7 @@ export default {
 
     header: {
       title: "예배 시간",
-      subtitle: "창조주와의 매일의 연결 순간",
+      subtitle: "창조주와의 매일의 연결 순간"
     },
 
     times: {
@@ -208,7 +208,7 @@ export default {
       Dhuhr: "주흐르",
       Asr: "아스르",
       Maghrib: "마그리브",
-      Isha: "이샤",
+      Isha: "이샤"
     },
 
     qibla: {
@@ -217,50 +217,49 @@ export default {
         "OS가 방향을 지원하지 않으면 나침반 계산에 영향을 줄 수 있습니다.",
       errorTitle: "권한 거부됨",
       enableLocation: "위치 활성화",
-      refreshLocation: "키블라 방향 새로고침",
+      refreshLocation: "키블라 방향 새로고침"
     },
 
     list: {
-      warning: "시간은 계산 방식에 따라 약간 다를 수 있습니다.",
-    },
+      warning: "시간은 계산 방식에 따라 약간 다를 수 있습니다."
+    }
   },
 
   quran: {
     header: {
       title: "꾸란",
-      subtitle: "낭송과 성찰을 위한 일상의 동반자",
+      subtitle: "낭송과 성찰을 위한 일상의 동반자"
     },
 
     search: {
       noResultTitle: "데이터 없음",
-      noResultMessage: "표시할 데이터가 없습니다",
-    },
+      noResultMessage: "표시할 데이터가 없습니다"
+    }
   },
 
   athkar: {
     title: "일일 기억",
-    subtitle: "매일의 기억과 성찰을 꾸준히 유지하세요",
+    subtitle: "매일의 기억과 성찰을 꾸준히 유지하세요"
   },
 
   ai: {
     header: {
       title: "글로벌 이슬람 AI 어시스턴트",
       subtitle:
-        "꾸란, 순나, 신뢰할 수 있는 학자에 기반한 명확한 이슬람 답변을 제공합니다",
+        "꾸란, 순나, 신뢰할 수 있는 학자에 기반한 명확한 이슬람 답변을 제공합니다"
     },
 
     loading: {
-      label: "로딩 중...",
+      label: "로딩 중..."
     },
 
     error: {
       title: "요청 한도 초과",
-      message:
-        "현재 지식 서비스에 연결할 수 없습니다. 잠시 후 다시 시도하세요.",
+      message: "현재 지식 서비스에 연결할 수 없습니다. 잠시 후 다시 시도하세요."
     },
 
     input: {
-      placeholder: "이슬람에 대해 질문하세요...",
+      placeholder: "이슬람에 대해 질문하세요..."
     },
 
     suggestions: [
@@ -270,28 +269,28 @@ export default {
       "여행 중 기도할 수 있나요?",
       "기도 중 향수를 사용하는 것이 허용되나요?",
       "기도를 무효화하는 것은 무엇인가요?",
-      "일 때문에 기도를 지연시키는 규정",
+      "일 때문에 기도를 지연시키는 규정"
     ],
 
     footer: {
       disclaimer:
         "이 AI 어시스턴트는 꾸란, 순나 및 검증된 교육 자료를 포함한 신뢰할 수 있는 지식 소스를 기반으로 답변을 제공합니다.",
 
-      note: "답변은 정보 제공용이며 필요한 경우 학자의 조언을 대체하지 않습니다.",
-    },
+      note: "답변은 정보 제공용이며 필요한 경우 학자의 조언을 대체하지 않습니다."
+    }
   },
 
   footer: {
     disclaimer:
       "모든 콘텐츠는 신뢰할 수 있는 원본 출처에서 제공됩니다. 오류나 피드백은 검토 및 수정됩니다.",
 
-    tagline: "정통 이슬람 콘텐츠를 위해 정성스럽게 제작됨",
+    tagline: "정통 이슬람 콘텐츠를 위해 정성스럽게 제작됨"
   },
 
   hadith: {
     header: {
       hadithLabel: "하디스",
-      backButton: "뒤로",
+      backButton: "뒤로"
     },
 
     sections: {
@@ -299,8 +298,8 @@ export default {
       arabicText: "아랍어 본문",
       explanation: "해설",
       authentication: "검증",
-      lessons: "교훈 및 فوائد",
-    },
+      lessons: "교훈 및 فوائد"
+    }
   },
   other: {
     part: "부분",
@@ -308,11 +307,11 @@ export default {
     verse: "절",
     chapter: "장",
     page: "페이지",
-    breakingNews: "속보",
+    breakingNews: "속보"
   },
   dailyRemined: {
     title: "오늘의 빛",
-    subtitle: "오늘을 위해 선택된 성구와 하디스를 잠시 멈추고 묵상해보세요.",
+    subtitle: "오늘을 위해 선택된 성구와 하디스를 잠시 멈추고 묵상해보세요."
   },
   baseFooter: {
     contact: {
@@ -320,16 +319,17 @@ export default {
       name: "이름",
       email: "이메일",
       msg: "메시지",
-      sendMsg: "메시지 보내기",
+      sendMsg: "메시지 보내기"
     },
     followUs: "팔로우하기",
     QA: "빠른 접근",
     logoB:
       "꾸란, 하디스, 기도 시간, AI 도우미 및 일일 이슬람 도구—all 를 하나의 현대적인 플랫폼에서 제공합니다.",
     whatsapp: "WhatsApp으로 채팅",
-    rsr: "모든 권리 보유",
+    rsr: "모든 권리 보유"
   },
   compareRelg: {
+    note: '이 페이지는 세계 주요 종교에 대한 비교 개요를 제공합니다. 이슬람적 관점에서 꾸란은 이전의 신성한 계시가 과거의 민족들에게 보내졌으나, 시간이 흐르면서 인간에 의한 변개(타흐리프)를 겪었다고 확언합니다. 꾸란에는 다음과 같이 기록되어 있습니다. "실로 우리가 꾸란을 내렸으며, 실로 우리가 그것을 수호하리라" (15:9). 이 페이지는 역사적 및 문헌적 증거에 비추어 이러한 차이점들을 검토합니다.',
     mainTitle: "종교를 가로지르는 이성적인 여정",
     headerTitle: "인간의 존재를 정의하는 질문들",
     story: `
@@ -392,8 +392,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -413,8 +413,8 @@ export default {
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -433,8 +433,8 @@ export default {
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -466,10 +466,10 @@ export default {
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -503,8 +503,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -524,8 +524,8 @@ export default {
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -545,8 +545,8 @@ export default {
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -578,10 +578,10 @@ export default {
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -613,8 +613,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -633,8 +633,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -653,8 +653,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -692,11 +692,11 @@ export default {
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -708,7 +708,7 @@ export default {
         subtitleHighlight:
           "창조주, 존재의 목적, 도덕, 그리고 사후에는 무엇이 기다리고 있는가.",
 
-        scrollIndicator: "아래로 스크롤하여 여행을 시작하세요",
+        scrollIndicator: "아래로 스크롤하여 여행을 시작하세요"
       },
 
       storySection: {
@@ -721,7 +721,7 @@ export default {
           "모든 인간은 결국 유흥이 사라지는 고요한 순간에 도달합니다. 그리고 가장 심오한 질문들이 마침내 표면 위로 떠오릅니다.",
 
         ending: "이 열차는 지구이고,",
-        ending2: "그 여행은 당신의 삶 그 자체입니다.",
+        ending2: "그 여행은 당신의 삶 그 자체입니다."
       },
 
       coreQuestions: {
@@ -732,7 +732,7 @@ export default {
 
         philosophicalDiscussionTitle: "철학적 논의",
 
-        referencesTitle: "참고 문헌",
+        referencesTitle: "참고 문헌"
       },
 
       futureResearch: {
@@ -760,15 +760,15 @@ export default {
           "인간 본성",
           "의미",
           "문명",
-          "윤리",
+          "윤리"
         ],
 
-        footer: "새로운 섹션이 곧 추가될 예정입니다",
+        footer: "새로운 섹션이 곧 추가될 예정입니다"
       },
 
       imageAlt: {
-        hero: "종교 비교",
-      },
-    },
-  },
+        hero: "종교 비교"
+      }
+    }
+  }
 };

@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Praegust keelt veel ei toetata",
       msg: "Seda keelt ei toetata hetkel hadithide andmestikus.",
       description:
-        "Inglise keel valiti automaatselt varukeelena, et saaksite jätkata hadithide otsimist ja sirvimist. Võite proovida ka Täpsemat režiimi laiemaks mitmekeelseks otsinguks ja paremate tulemuste saamiseks.",
+        "Inglise keel valiti automaatselt varukeelena, et saaksite jätkata hadithide otsimist ja sirvimist. Võite proovida ka Täpsemat režiimi laiemaks mitmekeelseks otsinguks ja paremate tulemuste saamiseks."
     },
 
     initialPlaceholder:
       "Otsi hadithi, et näha detaile nagu hinnang, edastajad ja viited",
 
     loading: {
-      label: "Hadithide laadimine...",
+      label: "Hadithide laadimine..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Viited",
         referenceLabel: "Viide",
         inBookReference: "Viide raamatus",
-        arabicReference: "Araabia viide",
-      },
+        arabicReference: "Araabia viide"
+      }
     },
 
     emptyState: "Hadithe ei leitud",
 
     pagination: {
       prev: "Eelmine",
-      next: "Järgmine",
-    },
+      next: "Järgmine"
+    }
   },
 
   switch: {
     title: {
       advanced: "Täpsem režiim",
-      normal: "Tavaline režiim",
+      normal: "Tavaline režiim"
     },
 
     description: {
       advanced: "Semantiline otsing sügavama mõistmisega",
-      normal: "Kiire filtripõhine otsing",
-    },
+      normal: "Kiire filtripõhine otsing"
+    }
   },
 
   navbar: {
@@ -75,24 +75,24 @@ export default {
         islamicHistory: "Islami ajalugu",
         prayerInIslam: "Palve islamis",
         womenInIslam: "Naised islamis",
-        purification: "Puhastumine ja ablutsioon",
+        purification: "Puhastumine ja ablutsioon"
       },
 
       learn: "Õpi",
       learnNested: {
         quranTajweed: "Õpi Koraani ja tajviidi",
-        arabic: "Õpi araabia keelt",
+        arabic: "Õpi araabia keelt"
       },
 
       dashboard: "Töölaud",
-      aiAssistant: "AI assistent",
-    },
+      aiAssistant: "AI assistent"
+    }
   },
   hero: {
     title: {
       explore: "Avasta islamit koos",
       clarity: "Selgusega",
-      peace: "& rahu",
+      peace: "& rahu"
     },
 
     description:
@@ -101,25 +101,25 @@ export default {
     actions: {
       introductionToIslam: "Õpi islami kohta",
       islamQA: "Islam Q&A (tehisintellekti assistent)",
-      continueWebsite: "Jätka veebilehele",
-    },
+      continueWebsite: "Jätka veebilehele"
+    }
   },
   learning: {
     quran: {
       title: "Õpi Koraani ja Tadžwiidi",
       subtitle:
-        "Paranda oma Koraani retsiteerimist ja mõista Tadžwiidi reegleid samm-sammult.",
+        "Paranda oma Koraani retsiteerimist ja mõista Tadžwiidi reegleid samm-sammult."
     },
     arabic: {
       title: "Õpi araabia keelt",
       subtitle:
-        "Arenda oma araabia keele oskusi selgete ja struktureeritud õppetundide kaudu.",
+        "Arenda oma araabia keele oskusi selgete ja struktureeritud õppetundide kaudu."
     },
     default: {
       title: "Õppimise jaotis",
       subtitle:
-        "Avasta hariduslikku sisu, mis on loodud sinu teadmiste ja arusaamise tugevdamiseks.",
-    },
+        "Avasta hariduslikku sisu, mis on loodud sinu teadmiste ja arusaamise tugevdamiseks."
+    }
   },
   explore: {
     searchBar: {
@@ -129,55 +129,55 @@ export default {
 
       placeholder: "Näide: hadith vanemate vastu lahkuse kohta",
 
-      button: "Otsi",
+      button: "Otsi"
     },
 
     header: {
       title: "Hadithi otsingu raamatukogu",
-      subtitle: "Uuri autentseid hadithe koheselt kaasaegse lugemiskogemusega.",
+      subtitle: "Uuri autentseid hadithe koheselt kaasaegse lugemiskogemusega."
     },
 
     content: {
       heroTitle: "Avasta autentseid hadithi kogusid võimsa otsinguga",
 
       loading: {
-        label: "Hadithi kogude otsimine...",
+        label: "Hadithi kogude otsimine..."
       },
 
       error: {
         title: "Hadithe ei õnnestunud laadida",
         message:
-          "Me ei suutnud narratiive praegu laadida. Kontrolli ühendust ja proovi uuesti.",
+          "Me ei suutnud narratiive praegu laadida. Kontrolli ühendust ja proovi uuesti."
       },
 
       empty: {
-        title: "Vastavaid hadithe ei leitud",
+        title: "Vastavaid hadithe ei leitud"
       },
 
       card: {
         reference: "Hadithi viide",
-        readMore: "Loe täielikku hadithit",
-      },
-    },
+        readMore: "Loe täielikku hadithit"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Moslemi kogukonna uuendused",
-      subtitle: "Ole kursis oluliste uuendustega moslemimaailmast",
+      subtitle: "Ole kursis oluliste uuendustega moslemimaailmast"
     },
 
     prayer: {
       title: "Palve loendus",
       subtitle: "Valmistu järgmiseks palveks",
       button: "Vaata palveaegu",
-      nextPrayerLabel: "Järgmine palve kell:",
+      nextPrayerLabel: "Järgmine palve kell:"
     },
 
     athkar: {
       title: "Hommiku- ja õhtused athkar",
       subtitle: "Igapäevane meenutamine südame ühendamiseks",
-      button: "Vaata rohkem athkari",
+      button: "Vaata rohkem athkari"
     },
 
     qibla: {
@@ -190,22 +190,22 @@ export default {
       warning:
         "Kui sinu seade ei toeta orientatsiooniandureid, võib kompassi täpsus olla mõjutatud.",
 
-      errorTitle: "Luba keelatud",
-    },
+      errorTitle: "Luba keelatud"
+    }
   },
 
   prayers: {
     nextLabel: "Järgmine palve kell",
     header: {
       title: "Palveajad",
-      subtitle: "Igapäevane hetk ühenduseks oma Loojaga",
+      subtitle: "Igapäevane hetk ühenduseks oma Loojaga"
     },
     times: {
       Fajr: "Fadžr",
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Iša",
+      Isha: "Iša"
     },
     qibla: {
       loading: "Asukoha hankimine...",
@@ -213,49 +213,49 @@ export default {
         "Kui operatsioonisüsteem ei toeta orientatsiooni, mõjutab see kompassi suuna arvutusi.",
       errorTitle: "Luba keelatud",
       enableLocation: "Luba asukoht",
-      refreshLocation: "Värskenda kibla suunda",
+      refreshLocation: "Värskenda kibla suunda"
     },
 
     list: {
-      warning: "Ajad võivad veidi erineda sõltuvalt arvutusmeetodist.",
-    },
+      warning: "Ajad võivad veidi erineda sõltuvalt arvutusmeetodist."
+    }
   },
 
   quran: {
     header: {
       title: "Koraan",
-      subtitle: "Sinu igapäevane kaaslane lugemiseks ja mõtiskluseks",
+      subtitle: "Sinu igapäevane kaaslane lugemiseks ja mõtiskluseks"
     },
 
     search: {
       noResultTitle: "Andmed puuduvad",
-      noResultMessage: "Kuvatavaid andmeid pole",
-    },
+      noResultMessage: "Kuvatavaid andmeid pole"
+    }
   },
 
   athkar: {
     title: "Igapäevased mälestused",
-    subtitle: "Ole järjepidev oma igapäevase meenutamise ja mõtisklusega",
+    subtitle: "Ole järjepidev oma igapäevase meenutamise ja mõtisklusega"
   },
 
   ai: {
     header: {
       title: "Globaalne islami AI-assistent",
       subtitle:
-        "Saa selgeid islami vastuseid Koraani, Sunnat ja usaldusväärset õpetust kasutades",
+        "Saa selgeid islami vastuseid Koraani, Sunnat ja usaldusväärset õpetust kasutades"
     },
 
     loading: {
-      label: "Laadimine...",
+      label: "Laadimine..."
     },
 
     error: {
       title: "Päringulimiit täis",
-      message: "Teenusele ei pääse praegu ligi. Palun proovi varsti uuesti.",
+      message: "Teenusele ei pääse praegu ligi. Palun proovi varsti uuesti."
     },
 
     input: {
-      placeholder: "Küsi küsimus islami kohta...",
+      placeholder: "Küsi küsimus islami kohta..."
     },
 
     suggestions: [
@@ -265,28 +265,28 @@ export default {
       "Kas ma võin palvetada reisides?",
       "Kas palve ajal võib kasutada parfüümi?",
       "Mis muudab palve kehtetuks?",
-      "Palvete edasilükkamine töö tõttu",
+      "Palvete edasilükkamine töö tõttu"
     ],
 
     footer: {
       disclaimer:
         "See AI-assistent on loodud vastuste andmiseks, mis põhinevad kureeritud ja usaldusväärsetel teadmisteallikatel, sealhulgas islami viidetel ja kontrollitud hariduslikul materjalil.",
 
-      note: "Vastused on informatiivsed ega asenda vajadusel teadlaste nõuandeid.",
-    },
+      note: "Vastused on informatiivsed ega asenda vajadusel teadlaste nõuandeid."
+    }
   },
 
   footer: {
     disclaimer:
       "Kogu kuvatav sisu pärineb algsetest usaldusväärsetest allikatest. Ootame tagasisidet või vigadest teatamist, et neid saaks üle vaadata ja parandada.",
 
-    tagline: "Loodud hoolikalt autentse islami sisu teenimiseks",
+    tagline: "Loodud hoolikalt autentse islami sisu teenimiseks"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadith",
-      backButton: "Mine tagasi",
+      backButton: "Mine tagasi"
     },
 
     sections: {
@@ -294,8 +294,8 @@ export default {
       arabicText: "Araabia tekst",
       explanation: "Selgitus",
       authentication: "Autentsus",
-      lessons: "Õppetunnid ja kasud",
-    },
+      lessons: "Õppetunnid ja kasud"
+    }
   },
   other: {
     part: "Osa",
@@ -303,12 +303,12 @@ export default {
     verse: "Salm",
     chapter: "Peatükk",
     page: "Leht",
-    breakingNews: "Värsked uudised",
+    breakingNews: "Värsked uudised"
   },
   dailyRemined: {
     title: "Tänase Päeva Valgus",
     subtitle:
-      "Peatu hetkeks ja mõtiskle salmi ja hadiithi üle, mis on valitud sinu päevaks.",
+      "Peatu hetkeks ja mõtiskle salmi ja hadiithi üle, mis on valitud sinu päevaks."
   },
   baseFooter: {
     contact: {
@@ -316,16 +316,17 @@ export default {
       name: "Sinu nimi",
       email: "Sinu e-post",
       msg: "Sinu sõnum",
-      sendMsg: "Saada sõnum",
+      sendMsg: "Saada sõnum"
     },
     followUs: "Jälgi meid",
     QA: "Kiire juurdepääs",
     logoB:
       "Koraan, Hadith, palveajad, AI assistent ja igapäevased islami tööriistad—all ühel kaasaegsel platvormil.",
     whatsapp: "Vestle WhatsAppis",
-    rsr: "Kõik õigused kaitstud",
+    rsr: "Kõik õigused kaitstud"
   },
   compareRelg: {
+    note: `See lehekülg esitab võrdleva ülevaate maailma peamistest usunditest. Islami vaatepunktist kinnitab Koraan, et varasemad jumalikud ilmutused saadeti varasematele rahvastele, kuid aja jooksul tegid inimesed neis muudatusi (tahrif). Koraanis on öeldud: "Tõesti, Meie saatsime alla Meeldetuletuse ja tõesti, Meie oleme selle kaitsjad" (15:9). See lehekülg uurib neid erinevusi ajalooliste ja tekstiliste tõendite valguses.`,
     mainTitle: "Ratsionaalne rännak läbi religioonide",
     headerTitle: "Küsimused, mis määratlevad inimese eksistentsi",
     story: `
@@ -388,8 +389,8 @@ Hindu traditsioonides, mis hõlmavad jumalikku kehastumist ja füüsilisi esitus
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -409,8 +410,8 @@ Lisaks kirjeldavad mõned lõigud Jumalat väga inimsarnases keeles, näiteks "k
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -429,8 +430,8 @@ Väljakutse tekib siis, kui nii täielik jumalikkus kui ka täielik inimlikkus o
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -462,10 +463,10 @@ Islami filosoofilisest vaatenurgast püüab see arusaam säilitada absoluutset t
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -499,8 +500,8 @@ Mõned väidavad ka, et tugev rõhk maailmaelust irdumisel, munklusel ja lahtiü
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -520,8 +521,8 @@ Tekstikriitika vaatenurgast väidavad mõned õpetlased – sealhulgas Richard E
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -541,8 +542,8 @@ Kriitikud väidavad ka, et kristlus on ajalooliselt pööranud rohkem tähelepan
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -574,10 +575,10 @@ Islami seadus (Šariaat) esitleb end samuti kui laiaulatuslikku eetilist ja õig
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -609,8 +610,8 @@ Sellest vaatenurgast võib vastutus ilma teadliku mäluta tunduda lahtiühendatu
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -629,8 +630,8 @@ Ilmaliku eetika toetajad väidavad aga, et moraal võib siiski tekkida mõistuse
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -649,8 +650,8 @@ Kristlikud teoloogid vastavad sageli, et pääste eeldab nii siirast usku kui ka
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -688,11 +689,11 @@ Selle raamistiku eesmärk on säilitada nii individuaalne vastutus kui ka absolu
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -704,7 +705,7 @@ Selle raamistiku eesmärk on säilitada nii individuaalne vastutus kui ka absolu
         subtitleHighlight:
           "Loojat, eksistentsi eesmärki, moraali ja seda, mis ootab ees pärast surma.",
 
-        scrollIndicator: "Rulli alla, et alustada teekonda",
+        scrollIndicator: "Rulli alla, et alustada teekonda"
       },
 
       storySection: {
@@ -717,7 +718,7 @@ Selle raamistiku eesmärk on säilitada nii individuaalne vastutus kui ka absolu
           "Iga inimene jõuab lõpuks vaikusehetkeni, kus segajad hääbuvad – ja kõige sügavamad küsimused kerkivad lõpuks esile.",
 
         ending: "See rong on planeet Maa,",
-        ending2: "ja teekond on sinu elu.",
+        ending2: "ja teekond on sinu elu."
       },
 
       coreQuestions: {
@@ -728,7 +729,7 @@ Selle raamistiku eesmärk on säilitada nii individuaalne vastutus kui ka absolu
 
         philosophicalDiscussionTitle: "Filosoofiline arutelu",
 
-        referencesTitle: "Viited",
+        referencesTitle: "Viited"
       },
 
       futureResearch: {
@@ -756,15 +757,15 @@ Selle raamistiku eesmärk on säilitada nii individuaalne vastutus kui ka absolu
           "Inimloomus",
           "Tähendus",
           "Tsivilisatsioonid",
-          "Eetika",
+          "Eetika"
         ],
 
-        footer: "Uued sektsioonid lisatakse peagi",
+        footer: "Uued sektsioonid lisatakse peagi"
       },
 
       imageAlt: {
-        hero: "Religioonide võrdlus",
-      },
-    },
-  },
+        hero: "Religioonide võrdlus"
+      }
+    }
+  }
 };

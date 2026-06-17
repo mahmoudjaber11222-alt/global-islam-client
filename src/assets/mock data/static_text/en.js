@@ -3,7 +3,7 @@ export default {
     title: {
       explore: "Explore Islam with",
       clarity: "Clarity",
-      peace: "& Peace",
+      peace: "& Peace"
     },
 
     description:
@@ -12,8 +12,8 @@ export default {
     actions: {
       introductionToIslam: "Learn About Islam",
       islamQA: "Islam Q&A (AI Assistant)",
-      continueWebsite: "Continue to Website",
-    },
+      continueWebsite: "Continue to Website"
+    }
   },
 
   explore: {
@@ -25,37 +25,37 @@ export default {
 
       placeholder: "Example: Hadith about kindness to parents",
 
-      button: "Search",
+      button: "Search"
     },
 
     header: {
       title: "Hadith Search Library",
       subtitle:
-        "Instantly explore authentic Hadith with a modern reading experience.",
+        "Instantly explore authentic Hadith with a modern reading experience."
     },
 
     content: {
       heroTitle: "Discover authentic Hadith collections with powerful search",
 
       loading: {
-        label: "Searching Hadith collections...",
+        label: "Searching Hadith collections..."
       },
 
       error: {
         title: "Unable to load Hadith",
         message:
-          "We couldn't retrieve the narrations right now. Please check your connection and try again.",
+          "We couldn't retrieve the narrations right now. Please check your connection and try again."
       },
 
       empty: {
-        title: "No matching Hadith found",
+        title: "No matching Hadith found"
       },
 
       card: {
         reference: "Hadith Reference",
-        readMore: "Read full hadith",
-      },
-    },
+        readMore: "Read full hadith"
+      }
+    }
   },
 
   contentNormal: {
@@ -70,23 +70,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Current language is not supported yet",
       msg: "This language is not currently supported by the hadith dataset yet.",
       description:
-        "English has been selected automatically as a fallback language so you can still search and browse hadiths seamlessly. You can also try Advanced Mode for broader multilingual search support and improved results.",
+        "English has been selected automatically as a fallback language so you can still search and browse hadiths seamlessly. You can also try Advanced Mode for broader multilingual search support and improved results."
     },
 
     initialPlaceholder:
       "Search for a hadith to view details like grading, narrators, and reference",
 
     loading: {
-      label: "Loading hadiths...",
+      label: "Loading hadiths..."
     },
 
     hadithCard: {
@@ -98,27 +98,27 @@ export default {
         referencesTitle: "References",
         referenceLabel: "Reference",
         inBookReference: "In-book reference",
-        arabicReference: "Arabic reference",
-      },
+        arabicReference: "Arabic reference"
+      }
     },
 
     emptyState: "No hadiths found",
 
     pagination: {
       prev: "Prev",
-      next: "Next",
-    },
+      next: "Next"
+    }
   },
   switch: {
     title: {
       advanced: "Advanced Mode",
-      normal: "Normal Mode",
+      normal: "Normal Mode"
     },
 
     description: {
       advanced: "Semantic search with deeper understanding",
-      normal: "Fast filter-based search",
-    },
+      normal: "Fast filter-based search"
+    }
   },
   navbar: {
     routes: {
@@ -132,37 +132,37 @@ export default {
         islamicHistory: "Islamic History",
         prayerInIslam: "Prayer in Islam",
         womenInIslam: "Women in Islam",
-        purification: "Purification & Ablution",
+        purification: "Purification & Ablution"
       },
 
       learn: "Learn",
       learnNested: {
         quranTajweed: "Learn Quran & Tajweed",
-        arabic: "Learn Arabic",
+        arabic: "Learn Arabic"
       },
 
       dashboard: "Dashboard",
-      aiAssistant: "AI Assistant",
-    },
+      aiAssistant: "AI Assistant"
+    }
   },
 
   home: {
     news: {
       title: "Muslim Community Updates",
-      subtitle: "Stay informed with important updates from the Muslim world",
+      subtitle: "Stay informed with important updates from the Muslim world"
     },
 
     prayer: {
       title: "Prayer Countdown",
       subtitle: "Prepare yourself for the next prayer",
       button: "View Prayer Times",
-      nextPrayerLabel: "Next prayer at:",
+      nextPrayerLabel: "Next prayer at:"
     },
 
     athkar: {
       title: "Morning & Evening Athkar",
       subtitle: "Daily remembrance to keep your heart connected",
-      button: "See more athkar",
+      button: "See more athkar"
     },
 
     qibla: {
@@ -173,22 +173,22 @@ export default {
       refreshLocation: "Refresh Qibla Direction",
       warning:
         "If your device doesn't support orientation sensors, compass accuracy may be affected.",
-      errorTitle: "Permission Denied",
-    },
+      errorTitle: "Permission Denied"
+    }
   },
 
   prayers: {
     nextLabel: "Next prayer at",
     header: {
       title: "Prayer Times",
-      subtitle: "A daily moment of connection with your Creator",
+      subtitle: "A daily moment of connection with your Creator"
     },
     times: {
       Fajr: "Fajr",
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
     qibla: {
       loading: "Getting your location...",
@@ -196,67 +196,67 @@ export default {
         "If OS doesn't support orientation, this affects compass calculation.",
       errorTitle: "Permission Denied",
       enableLocation: "Enable Location",
-      refreshLocation: "Refresh Qibla Direction",
+      refreshLocation: "Refresh Qibla Direction"
     },
     list: {
-      warning: "Times may vary slightly depending on calculation method.",
-    },
+      warning: "Times may vary slightly depending on calculation method."
+    }
   },
 
   quran: {
     header: {
       title: "Quran",
-      subtitle: "Your daily companion for recitation and reflection",
+      subtitle: "Your daily companion for recitation and reflection"
     },
 
     search: {
       noResultTitle: "No data",
-      noResultMessage: "No data to display",
-    },
+      noResultMessage: "No data to display"
+    }
   },
 
   athkar: {
     title: "Daily Athkar",
-    subtitle: "Stay consistent with daily remembrance and reflection",
+    subtitle: "Stay consistent with daily remembrance and reflection"
   },
   learning: {
     quran: {
       title: "Learn Quran & Tajweed",
       subtitle:
-        "Improve your Quran recitation and understand the rules of Tajweed step by step.",
+        "Improve your Quran recitation and understand the rules of Tajweed step by step."
     },
 
     arabic: {
       title: "Learn Arabic",
       subtitle:
-        "Build your Arabic language skills through clear and structured lessons.",
+        "Build your Arabic language skills through clear and structured lessons."
     },
 
     default: {
       title: "Learning Section",
       subtitle:
-        "Explore educational content designed to strengthen your knowledge and understanding.",
-    },
+        "Explore educational content designed to strengthen your knowledge and understanding."
+    }
   },
   ai: {
     header: {
       title: "Global Islam AI Assistant",
       subtitle:
-        "Receive clear Islamic answers grounded in Qur’an, Sunnah, and trusted knowledge",
+        "Receive clear Islamic answers grounded in Qur’an, Sunnah, and trusted knowledge"
     },
 
     loading: {
-      label: "Loading...",
+      label: "Loading..."
     },
 
     error: {
       title: "Request limit reached",
       message:
-        "Knowledge service is currently unavailable. Please try again shortly.",
+        "Knowledge service is currently unavailable. Please try again shortly."
     },
 
     input: {
-      placeholder: "Ask a question about Islam...",
+      placeholder: "Ask a question about Islam..."
     },
 
     suggestions: [
@@ -266,28 +266,28 @@ export default {
       "Can I pray while traveling?",
       "Is wearing perfume during prayer allowed?",
       "What invalidates prayer?",
-      "Ruling on delaying prayers due to work",
+      "Ruling on delaying prayers due to work"
     ],
 
     footer: {
       disclaimer:
         "This AI assistant is designed to provide responses based on curated and reliable knowledge sources, including Islamic references and verified educational material.",
 
-      note: "Responses are for informational purposes and should not replace scholarly advice where required.",
-    },
+      note: "Responses are for informational purposes and should not replace scholarly advice where required."
+    }
   },
 
   footer: {
     disclaimer:
       "All displayed content is sourced from its original trusted references. We welcome feedback and error reports for review and correction.",
 
-    tagline: "Built with care to serve authentic Islamic content",
+    tagline: "Built with care to serve authentic Islamic content"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadith",
-      backButton: "Go back",
+      backButton: "Go back"
     },
 
     sections: {
@@ -295,8 +295,8 @@ export default {
       arabicText: "Arabic Text",
       explanation: "Explanation",
       authentication: "Authentication",
-      lessons: "Benefits & Lessons",
-    },
+      lessons: "Benefits & Lessons"
+    }
   },
   other: {
     part: "Part",
@@ -304,11 +304,11 @@ export default {
     verse: "Verse",
     chapter: "Chapter",
     page: "Page",
-    breakingNews: "Breaking News",
+    breakingNews: "Breaking News"
   },
   dailyRemined: {
     title: "Light for Today",
-    subtitle: "Pause and reflect on a verse and Hadith chosen for your day.",
+    subtitle: "Pause and reflect on a verse and Hadith chosen for your day."
   },
   baseFooter: {
     contact: {
@@ -316,14 +316,14 @@ export default {
       name: "Your Name",
       email: "Your Email",
       msg: "Your Message",
-      sendMsg: "Send Message",
+      sendMsg: "Send Message"
     },
     followUs: "Follow Us",
     QA: "Quick Access",
     logoB:
       "Quran, Hadith, Prayer times, AI assistant, and daily Islamic tools—all in one modern platform.",
     whatsapp: "Chat on WhatsApp",
-    rsr: "All rights reserved",
+    rsr: "All rights reserved"
   },
   relg: {
     "Who or what is God in this religion?": {
@@ -346,7 +346,7 @@ export default {
       Shinto:
         "No single God; focuses on millions of Kami (sacred spirits and energies found within nature).",
       Taoism:
-        "The ultimate reality is the Tao (The Way)—an impersonal, cosmic force that flows through the universe.",
+        "The ultimate reality is the Tao (The Way)—an impersonal, cosmic force that flows through the universe."
     },
     "Where did the holy book come from, and can it be trusted?": {
       Islam:
@@ -368,7 +368,7 @@ export default {
       Shinto:
         "No official holy book; relies on ancient historical chronicles like the Kojiki and Nihon Shoki.",
       Taoism:
-        "The Tao Te Ching; a collection of poetic philosophical verses written by the ancient sage Laozi.",
+        "The Tao Te Ching; a collection of poetic philosophical verses written by the ancient sage Laozi."
     },
     "Why did God create humans, and what is our purpose?": {
       Islam:
@@ -390,7 +390,7 @@ export default {
       Shinto:
         "To maintain harmony with nature and the Kami, and to preserve ancestral and national purity.",
       Taoism:
-        "To stop fighting the natural flow of the universe and live in perfect, effortless alignment with nature.",
+        "To stop fighting the natural flow of the universe and live in perfect, effortless alignment with nature."
     },
     "What is 'wrong' with humanity according to this faith?": {
       Islam:
@@ -412,7 +412,7 @@ export default {
       Shinto:
         "Kegare (impurity); spiritual pollution accumulated through contact with illness, death, or bad actions.",
       Taoism:
-        "Resistance; forcing ego, human desires, and rigid rules onto a universe that works through balance.",
+        "Resistance; forcing ego, human desires, and rigid rules onto a universe that works through balance."
     },
     "How does a person get saved or reach paradise?": {
       Islam:
@@ -434,7 +434,7 @@ export default {
       Shinto:
         "No concept of sin or damnation; regular ritual purification (Harae) restores blessings and luck.",
       Taoism:
-        "Practicing Wu-Wei (effortless action); letting go of control and desires to align with the Tao.",
+        "Practicing Wu-Wei (effortless action); letting go of control and desires to align with the Tao."
     },
     "Why does God allow bad things and suffering to happen to innocent people?":
       {
@@ -457,7 +457,7 @@ export default {
         Shinto:
           "Happens when the relationship with the Kami is broken or natural spiritual forces are out of balance.",
         Taoism:
-          "Suffering is just part of the cosmic cycle of balance (Yin/Yang); pain exists because humans label things.",
+          "Suffering is just part of the cosmic cycle of balance (Yin/Yang); pain exists because humans label things."
       },
     "How does this religion tell me to live my daily life and treat society?": {
       Islam:
@@ -479,7 +479,7 @@ export default {
       Shinto:
         "Ritualistic; centers on visiting neighborhood shrines, nature festivals, and ancestral respect.",
       Taoism:
-        "Emphasizes simplicity, flexibility, spontaneity, and internal energy practices like Tai Chi.",
+        "Emphasizes simplicity, flexibility, spontaneity, and internal energy practices like Tai Chi."
     },
     "Does this religion believe in life after death, and what exactly happens to me when I die?":
       {
@@ -502,10 +502,11 @@ export default {
         Shinto:
           "Spirits of the dead become ancestors and blend into the natural world as protective Kami.",
         Taoism:
-          "Death is a transition where your personal energy changes form and returns to the pool of the Tao.",
-      },
+          "Death is a transition where your personal energy changes form and returns to the pool of the Tao."
+      }
   },
   compareRelg: {
+    note: `This page presents a comparative overview of major world religions. From an Islamic perspective, the Qur'an affirms that previous divine revelations were sent to earlier nations, but over time underwent human alteration (tahrif). The Qur'an states: 'Indeed, it is We who sent down the Qur'an, and indeed, We will be its guardian' (15:9). This page examines these differences in light of historical and textual evidence.`,
     mainTitle: "A Rational Journey Through Religions",
     headerTitle: "Questions That Define Human Existence",
     story: `
@@ -568,8 +569,8 @@ In Hindu traditions that embrace divine incarnation and physical representations
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -589,8 +590,8 @@ Additionally, some passages describe God using highly human-like language, such 
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -609,8 +610,8 @@ The challenge arises when both complete divinity and complete humanity are unite
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -642,10 +643,10 @@ From an Islamic philosophical perspective, this understanding seeks to preserve 
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -679,8 +680,8 @@ Some also argue that strong emphasis on detachment from worldly life, monasticis
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -700,8 +701,8 @@ From the perspective of textual criticism, some scholars — including Richard E
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -721,8 +722,8 @@ Critics also argue that Christianity historically placed greater emphasis on spi
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -754,10 +755,10 @@ Islamic law (Sharia) also presents itself as a comprehensive ethical and legal f
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -789,8 +790,8 @@ From this perspective, accountability without conscious memory may appear discon
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -809,8 +810,8 @@ Supporters of secular ethics, however, argue that morality can still arise throu
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -829,8 +830,8 @@ Christian theologians often respond that salvation involves both sincere faith a
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -868,11 +869,11 @@ This framework seeks to preserve both individual responsibility and absolute jus
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -884,7 +885,7 @@ This framework seeks to preserve both individual responsibility and absolute jus
         subtitleHighlight:
           "the Creator, the purpose of existence, morality, and what awaits beyond death.",
 
-        scrollIndicator: "Scroll To Begin The Journey",
+        scrollIndicator: "Scroll To Begin The Journey"
       },
 
       storySection: {
@@ -897,7 +898,7 @@ This framework seeks to preserve both individual responsibility and absolute jus
           "Every human being eventually reaches a moment of silence where distractions fade — and the deepest questions finally emerge.",
 
         ending: "That train is Planet Earth,",
-        ending2: "and the journey is your life.",
+        ending2: "and the journey is your life."
       },
 
       coreQuestions: {
@@ -908,7 +909,7 @@ This framework seeks to preserve both individual responsibility and absolute jus
 
         philosophicalDiscussionTitle: "Philosophical Discussion",
 
-        referencesTitle: "References",
+        referencesTitle: "References"
       },
 
       futureResearch: {
@@ -936,15 +937,15 @@ This framework seeks to preserve both individual responsibility and absolute jus
           "Human Nature",
           "Meaning",
           "Civilizations",
-          "Ethics",
+          "Ethics"
         ],
 
-        footer: "New Sections Will Be Added Soon",
+        footer: "New Sections Will Be Added Soon"
       },
 
       imageAlt: {
-        hero: "Religions comparison",
-      },
-    },
-  },
+        hero: "Religions comparison"
+      }
+    }
+  }
 };

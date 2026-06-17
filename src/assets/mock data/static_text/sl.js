@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmizi",
           abudawood: "Abu Davud",
           nasai: "Nasai",
-          ibnmajah: "Ibn Madža",
-        },
-      },
+          ibnmajah: "Ibn Madža"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Trenutni jezik še ni podprt",
       msg: "Ta jezik trenutno ni podprt v zbirki hadisov.",
       description:
-        "Angleščina je bila samodejno izbrana kot nadomestni jezik, da lahko še naprej nemoteno iščete in brskate po hadisih. Prav tako lahko preizkusite Napredni način za širšo večjezično podporo in boljše rezultate.",
+        "Angleščina je bila samodejno izbrana kot nadomestni jezik, da lahko še naprej nemoteno iščete in brskate po hadisih. Prav tako lahko preizkusite Napredni način za širšo večjezično podporo in boljše rezultate."
     },
 
     initialPlaceholder:
       "Poiščite hadis za prikaz podrobnosti, kot so ocena, prenašalci in reference",
 
     loading: {
-      label: "Nalaganje hadisov...",
+      label: "Nalaganje hadisov..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Reference",
         referenceLabel: "Referenca",
         inBookReference: "Referenca v knjigi",
-        arabicReference: "Arabska referenca",
-      },
+        arabicReference: "Arabska referenca"
+      }
     },
 
     emptyState: "Ni najdenih hadisov",
 
     pagination: {
       prev: "Nazaj",
-      next: "Naprej",
-    },
+      next: "Naprej"
+    }
   },
 
   switch: {
     title: {
       advanced: "Napredni način",
-      normal: "Običajni način",
+      normal: "Običajni način"
     },
 
     description: {
       advanced: "Semantično iskanje z globljim razumevanjem",
-      normal: "Hitro iskanje na podlagi filtrov",
-    },
+      normal: "Hitro iskanje na podlagi filtrov"
+    }
   },
 
   navbar: {
@@ -75,24 +75,24 @@ export default {
         islamicHistory: "Islamska zgodovina",
         prayerInIslam: "Molitev v islamu",
         womenInIslam: "Ženske v islamu",
-        purification: "Čiščenje in umivanje",
+        purification: "Čiščenje in umivanje"
       },
 
       learn: "Uči se",
       learnNested: {
         quranTajweed: "Uči se Koran in tajvid",
-        arabic: "Uči se arabščino",
+        arabic: "Uči se arabščino"
       },
 
       dashboard: "Nadzorna plošča",
-      aiAssistant: "UI pomočnik",
-    },
+      aiAssistant: "UI pomočnik"
+    }
   },
   hero: {
     title: {
       explore: "Razišči islam z",
       clarity: "jasnostjo",
-      peace: "& mirom",
+      peace: "& mirom"
     },
 
     description:
@@ -101,25 +101,25 @@ export default {
     actions: {
       introductionToIslam: "Spoznaj islam",
       islamQA: "Islamska vprašanja in odgovori (AI pomočnik)",
-      continueWebsite: "Nadaljuj na spletno stran",
-    },
+      continueWebsite: "Nadaljuj na spletno stran"
+    }
   },
   learning: {
     quran: {
       title: "Naučite se Koran in Tadžvid",
       subtitle:
-        "Izboljšajte svoje recitiranje Korana in razumite pravila Tadžvida korak za korakom.",
+        "Izboljšajte svoje recitiranje Korana in razumite pravila Tadžvida korak za korakom."
     },
     arabic: {
       title: "Naučite se arabščine",
       subtitle:
-        "Razvijajte svoje znanje arabskega jezika s pomočjo jasnih in strukturiranih lekcij.",
+        "Razvijajte svoje znanje arabskega jezika s pomočjo jasnih in strukturiranih lekcij."
     },
     default: {
       title: "Učni razdelek",
       subtitle:
-        "Raziščite izobraževalne vsebine, zasnovane za krepitev vašega znanja in razumevanja.",
-    },
+        "Raziščite izobraževalne vsebine, zasnovane za krepitev vašega znanja in razumevanja."
+    }
   },
   explore: {
     searchBar: {
@@ -129,55 +129,55 @@ export default {
 
       placeholder: "Primer: hadis o dobroti do staršev",
 
-      button: "Išči",
+      button: "Išči"
     },
 
     header: {
       title: "Knjižnica iskanja hadisov",
-      subtitle: "Takoj razišči verodostojne hadise z moderno bralno izkušnjo.",
+      subtitle: "Takoj razišči verodostojne hadise z moderno bralno izkušnjo."
     },
 
     content: {
       heroTitle: "Odkrij verodostojne zbirke hadisov z zmogljivim iskanjem",
 
       loading: {
-        label: "Iskanje zbirk hadisov...",
+        label: "Iskanje zbirk hadisov..."
       },
 
       error: {
         title: "Hadisov ni bilo mogoče naložiti",
         message:
-          "Trenutno nismo mogli pridobiti pripovedi. Preveri povezavo in poskusi znova.",
+          "Trenutno nismo mogli pridobiti pripovedi. Preveri povezavo in poskusi znova."
       },
 
       empty: {
-        title: "Ni najdenih ustreznih hadisov",
+        title: "Ni najdenih ustreznih hadisov"
       },
 
       card: {
         reference: "Referenca hadisa",
-        readMore: "Preberi celoten hadis",
-      },
-    },
+        readMore: "Preberi celoten hadis"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Novosti muslimanske skupnosti",
-      subtitle: "Ostani obveščen o pomembnih novicah iz muslimanskega sveta",
+      subtitle: "Ostani obveščen o pomembnih novicah iz muslimanskega sveta"
     },
 
     prayer: {
       title: "Odštevanje do molitve",
       subtitle: "Pripravi se na naslednjo molitev",
       button: "Prikaži čase molitev",
-      nextPrayerLabel: "Naslednja molitev ob:",
+      nextPrayerLabel: "Naslednja molitev ob:"
     },
 
     athkar: {
       title: "Jutranji in večerni zikr",
       subtitle: "Dnevni spomin za povezavo srca",
-      button: "Poglej več zikra",
+      button: "Poglej več zikra"
     },
 
     qibla: {
@@ -190,22 +190,22 @@ export default {
       warning:
         "Če naprava ne podpira senzorjev orientacije, se lahko natančnost kompasa zmanjša.",
 
-      errorTitle: "Dovoljenje zavrnjeno",
-    },
+      errorTitle: "Dovoljenje zavrnjeno"
+    }
   },
 
   prayers: {
     nextLabel: "Naslednja molitev ob",
     header: {
       title: "Časi molitev",
-      subtitle: "Dnevni trenutek povezave s tvojim Stvarnikom",
+      subtitle: "Dnevni trenutek povezave s tvojim Stvarnikom"
     },
     times: {
       Fajr: "Fadžr",
       Dhuhr: "Duhar",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Iša",
+      Isha: "Iša"
     },
     qibla: {
       loading: "Pridobivanje lokacije...",
@@ -213,49 +213,49 @@ export default {
         "Če operacijski sistem ne podpira orientacije, to vpliva na izračun kompasa.",
       errorTitle: "Dovoljenje zavrnjeno",
       enableLocation: "Omogoči lokacijo",
-      refreshLocation: "Osveži smer kible",
+      refreshLocation: "Osveži smer kible"
     },
 
     list: {
-      warning: "Časi se lahko rahlo razlikujejo glede na metodo izračuna.",
-    },
+      warning: "Časi se lahko rahlo razlikujejo glede na metodo izračuna."
+    }
   },
 
   quran: {
     header: {
       title: "Koran",
-      subtitle: "Tvoj dnevni spremljevalec za branje in razmislek",
+      subtitle: "Tvoj dnevni spremljevalec za branje in razmislek"
     },
 
     search: {
       noResultTitle: "Ni podatkov",
-      noResultMessage: "Ni podatkov za prikaz",
-    },
+      noResultMessage: "Ni podatkov za prikaz"
+    }
   },
 
   athkar: {
     title: "Dnevni zikr",
-    subtitle: "Ostani dosleden v vsakodnevnem spominu in razmisleku",
+    subtitle: "Ostani dosleden v vsakodnevnem spominu in razmisleku"
   },
 
   ai: {
     header: {
       title: "Globalni islamski AI pomočnik",
       subtitle:
-        "Prejmi jasne islamske odgovore na podlagi Korana, Sunne in zaupanja vrednega znanja",
+        "Prejmi jasne islamske odgovore na podlagi Korana, Sunne in zaupanja vrednega znanja"
     },
 
     loading: {
-      label: "Nalaganje...",
+      label: "Nalaganje..."
     },
 
     error: {
       title: "Dosežena omejitev zahtev",
-      message: "Storitev znanja trenutno ni na voljo. Poskusi znova kasneje.",
+      message: "Storitev znanja trenutno ni na voljo. Poskusi znova kasneje."
     },
 
     input: {
-      placeholder: "Postavi vprašanje o islamu...",
+      placeholder: "Postavi vprašanje o islamu..."
     },
 
     suggestions: [
@@ -265,28 +265,28 @@ export default {
       "Ali lahko molim med potovanjem?",
       "Ali je dovoljeno uporabljati parfum med molitvijo?",
       "Kaj razveljavi molitev?",
-      "Odlašanje molitve zaradi dela",
+      "Odlašanje molitve zaradi dela"
     ],
 
     footer: {
       disclaimer:
         "Ta AI pomočnik nudi odgovore na podlagi preverjenih virov znanja, vključno z islamskimi referencami in izobraževalnimi materiali.",
 
-      note: "Odgovori so informativni in ne nadomeščajo nasveta učenjakov, kjer je to potrebno.",
-    },
+      note: "Odgovori so informativni in ne nadomeščajo nasveta učenjakov, kjer je to potrebno."
+    }
   },
 
   footer: {
     disclaimer:
       "Vsa prikazana vsebina izvira iz zanesljivih originalnih virov. Veseli bomo povratnih informacij in prijav napak za pregled in popravek.",
 
-    tagline: "Ustvarjeno skrbno za avtentično islamsko vsebino",
+    tagline: "Ustvarjeno skrbno za avtentično islamsko vsebino"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadis",
-      backButton: "Nazaj",
+      backButton: "Nazaj"
     },
 
     sections: {
@@ -294,8 +294,8 @@ export default {
       arabicText: "Arabsko besedilo",
       explanation: "Pojasnilo",
       authentication: "Avtentičnost",
-      lessons: "Lekcije in koristi",
-    },
+      lessons: "Lekcije in koristi"
+    }
   },
   other: {
     part: "Del",
@@ -303,12 +303,12 @@ export default {
     verse: "Verz",
     chapter: "Poglavje",
     page: "Stran",
-    breakingNews: "Najnovejše novice",
+    breakingNews: "Najnovejše novice"
   },
   dailyRemined: {
     title: "Svetloba Dana",
     subtitle:
-      "Za trenutek se ustavite in razmislite o verzu in hadisu, izbranih za vaš dan.",
+      "Za trenutek se ustavite in razmislite o verzu in hadisu, izbranih za vaš dan."
   },
   baseFooter: {
     contact: {
@@ -316,16 +316,17 @@ export default {
       name: "Vaše ime",
       email: "Vaš e-poštni naslov",
       msg: "Vaše sporočilo",
-      sendMsg: "Pošlji sporočilo",
+      sendMsg: "Pošlji sporočilo"
     },
     followUs: "Spremljajte nas",
     QA: "Hitri dostop",
     logoB:
       "Koran, Hadisi, časi molitev, AI pomočnik in vsakodnevna islamska orodja—all na eni sodobni platformi.",
     whatsapp: "Klepet na WhatsAppu",
-    rsr: "Vse pravice pridržane",
+    rsr: "Vse pravice pridržane"
   },
   compareRelg: {
+    note: `Ta stran predstavlja primerjalni pregled glavnih svetovnih religij. Z islamskega vidika Koran potrjuje, da so bila prejšnja božanska razodetja poslana zgodnejšim ljudstvom, vendar so se z leti zaradi človeških posegov spremenila (tahrif). Koran navaja: "Resnično, Mi smo poslali Opomin in resnično, Mi ga bomo varovali" (15:9). Ta stran preučuje te razlike v luči zgodovinskih in tekstovnih dokazov.`,
     mainTitle: "Racionalno popotovanje po religijah",
     headerTitle: "Vprašanja, ki opredeljujejo človeški obstoj",
     story: `
@@ -388,8 +389,8 @@ V hindujskih tradicijah, ki sprejemajo božanske inkarnacije in fizične podobe,
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -409,8 +410,8 @@ Poleg tega nekateri odlomki uporabljajo človeški jezik za opisovanje Boga, kot
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -429,8 +430,8 @@ Problem nastane, ko sta polna božanskost in polna človeškost združeni v eni 
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -462,10 +463,10 @@ Z islamskega filozofskega vidika ta koncept stremi k ohranitvi absolutne transce
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -499,8 +500,8 @@ Nekateri tudi trdijo, da lahko močan poudarek na umiku iz posvetnega življenja
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -520,8 +521,8 @@ Z vidika tekstualne analize nekateri učenjaki – vključno z Richardom Elliott
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -541,8 +542,8 @@ Kritiki tudi trdijo, da je krščanstvo zgodovinsko dajalo večji poudarek duhov
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -574,10 +575,10 @@ Islamsko pravo (Šeriat) je prav tako predstavljeno kot etični in pravni okvir,
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -609,8 +610,8 @@ S tega vidika se zdi odgovornost brez zavestnega spomina odrezana od pomembne mo
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -629,8 +630,8 @@ Zagovorniki sekularne etike pa trdijo, da morala lahko še vedno nastane prek ra
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -649,8 +650,8 @@ Krščanski teologi pogosto odgovarjajo, da odrešitev vključuje tako iskreno v
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -688,11 +689,11 @@ Ta okvir si prizadeva ohraniti tako individualno odgovornost kot absolutno pravi
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -704,7 +705,7 @@ Ta okvir si prizadeva ohraniti tako individualno odgovornost kot absolutno pravi
         subtitleHighlight:
           "Stvarnik, namen obstoja, morala in kaj nas čaka po smrti.",
 
-        scrollIndicator: "Pomaknite se navzdol, da začnete potovanje",
+        scrollIndicator: "Pomaknite se navzdol, da začnete potovanje"
       },
 
       storySection: {
@@ -717,7 +718,7 @@ Ta okvir si prizadeva ohraniti tako individualno odgovornost kot absolutno pravi
           "Vsak človek sčasoma doseže trenutek tišine, ko moteči dejavniki izginejo – in najgloblja vprašanja končno pridejo na površje.",
 
         ending: "Ta vlak je planet Zemlja,",
-        ending2: "potovanje pa je vaše življenje.",
+        ending2: "potovanje pa je vaše življenje."
       },
 
       coreQuestions: {
@@ -728,7 +729,7 @@ Ta okvir si prizadeva ohraniti tako individualno odgovornost kot absolutno pravi
 
         philosophicalDiscussionTitle: "Filozofska razprava",
 
-        referencesTitle: "Reference",
+        referencesTitle: "Reference"
       },
 
       futureResearch: {
@@ -756,15 +757,15 @@ Ta okvir si prizadeva ohraniti tako individualno odgovornost kot absolutno pravi
           "Človeška narava",
           "Smisel",
           "Civilizacija",
-          "Etika",
+          "Etika"
         ],
 
-        footer: "Novi razdelki bodo dodani kmalu",
+        footer: "Novi razdelki bodo dodani kmalu"
       },
 
       imageAlt: {
-        hero: "Primerjava religij",
-      },
-    },
-  },
+        hero: "Primerjava religij"
+      }
+    }
+  }
 };

@@ -11,16 +11,16 @@ export default {
           tirmidhi: "Тірмізі",
           abudawood: "Абу Дауд",
           nasai: "Насаї",
-          ibnmajah: "Ібн Маджа",
-        },
-      },
+          ibnmajah: "Ібн Маджа"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Поточна мова ще не підтримується",
       msg: "Ця мова наразі не підтримується базою даних хадисів.",
       description:
-        "Англійська мова була вибрана автоматично як запасна, щоб ви могли продовжувати пошук і перегляд. Також доступний розширений режим.",
+        "Англійська мова була вибрана автоматично як запасна, щоб ви могли продовжувати пошук і перегляд. Також доступний розширений режим."
     },
 
     initialPlaceholder:
@@ -36,27 +36,27 @@ export default {
         referencesTitle: "Посилання",
         referenceLabel: "Посилання",
         inBookReference: "Посилання в книзі",
-        arabicReference: "Арабське посилання",
-      },
+        arabicReference: "Арабське посилання"
+      }
     },
 
     emptyState: "Хадиси не знайдено",
 
     pagination: {
       prev: "Попередня",
-      next: "Наступна",
-    },
+      next: "Наступна"
+    }
   },
 
   switch: {
     title: {
       advanced: "Розширений режим",
-      normal: "Звичайний режим",
+      normal: "Звичайний режим"
     },
     description: {
       advanced: "Семантичний пошук з глибшим розумінням",
-      normal: "Швидкий пошук за фільтрами",
-    },
+      normal: "Швидкий пошук за фільтрами"
+    }
   },
 
   navbar: {
@@ -70,23 +70,23 @@ export default {
         islamicHistory: "Історія ісламу",
         prayerInIslam: "Молитва в ісламі",
         womenInIslam: "Жінки в ісламі",
-        purification: "Очищення",
+        purification: "Очищення"
       },
       learn: "Навчання",
       learnNested: {
         quranTajweed: "Коран і таджвід",
-        arabic: "Арабська мова",
+        arabic: "Арабська мова"
       },
       dashboard: "Панель",
-      aiAssistant: "AI помічник",
-    },
+      aiAssistant: "AI помічник"
+    }
   },
 
   hero: {
     title: {
       explore: "Досліджуй іслам з",
       clarity: "ясністю",
-      peace: "& миром",
+      peace: "& миром"
     },
 
     description:
@@ -95,25 +95,25 @@ export default {
     actions: {
       introductionToIslam: "Дізнайся про іслам",
       islamQA: "Ісламські запитання та відповіді (AI асистент)",
-      continueWebsite: "Перейти на сайт",
-    },
+      continueWebsite: "Перейти на сайт"
+    }
   },
   learning: {
     quran: {
       title: "Вивчення Корану та таджвіду",
       subtitle:
-        "Покращуйте своє читання Корану та розумійте правила таджвіду крок за кроком.",
+        "Покращуйте своє читання Корану та розумійте правила таджвіду крок за кроком."
     },
     arabic: {
       title: "Вивчення арабської мови",
       subtitle:
-        "Розвивайте свої навички арабської мови за допомогою чітких і структурованих уроків.",
+        "Розвивайте свої навички арабської мови за допомогою чітких і структурованих уроків."
     },
     default: {
       title: "Розділ навчання",
       subtitle:
-        "Досліджуйте освітній контент, створений для зміцнення ваших знань і розуміння.",
-    },
+        "Досліджуйте освітній контент, створений для зміцнення ваших знань і розуміння."
+    }
   },
   explore: {
     searchBar: {
@@ -123,56 +123,56 @@ export default {
 
       placeholder: "Приклад: хадис про доброту до батьків",
 
-      button: "Пошук",
+      button: "Пошук"
     },
 
     header: {
       title: "Бібліотека пошуку хадисів",
       subtitle:
-        "Миттєво досліджуй автентичні хадиси з сучасним досвідом читання.",
+        "Миттєво досліджуй автентичні хадиси з сучасним досвідом читання."
     },
 
     content: {
       heroTitle: "Відкрий автентичні збірки хадисів із потужним пошуком",
 
       loading: {
-        label: "Пошук збірок хадисів...",
+        label: "Пошук збірок хадисів..."
       },
 
       error: {
         title: "Не вдалося завантажити хадиси",
         message:
-          "Наразі не вдалося отримати передання. Перевір з’єднання та спробуй ще раз.",
+          "Наразі не вдалося отримати передання. Перевір з’єднання та спробуй ще раз."
       },
 
       empty: {
-        title: "Відповідних хадисів не знайдено",
+        title: "Відповідних хадисів не знайдено"
       },
 
       card: {
         reference: "Посилання на хадис",
-        readMore: "Читати повний хадис",
-      },
-    },
+        readMore: "Читати повний хадис"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Оновлення мусульманської спільноти",
-      subtitle: "Будь в курсі важливих новин мусульманського світу",
+      subtitle: "Будь в курсі важливих новин мусульманського світу"
     },
 
     prayer: {
       title: "Зворотний відлік до молитви",
       subtitle: "Підготуйся до наступної молитви",
       button: "Переглянути часи молитов",
-      nextPrayerLabel: "Наступна молитва о:",
+      nextPrayerLabel: "Наступна молитва о:"
     },
 
     athkar: {
       title: "Ранкові та вечірні азкари",
       subtitle: "Щоденне нагадування для зв’язку серця",
-      button: "Переглянути більше азкарів",
+      button: "Переглянути більше азкарів"
     },
 
     qibla: {
@@ -185,22 +185,22 @@ export default {
       warning:
         "Якщо пристрій не підтримує датчики орієнтації, точність компаса може бути знижена.",
 
-      errorTitle: "Доступ заборонено",
-    },
+      errorTitle: "Доступ заборонено"
+    }
   },
 
   prayers: {
     nextLabel: "Наступна молитва о",
     header: {
       title: "Часи молитов",
-      subtitle: "Щоденний момент зв’язку з Творцем",
+      subtitle: "Щоденний момент зв’язку з Творцем"
     },
     times: {
       Fajr: "Фаджр",
       Dhuhr: "Зухр",
       Asr: "Аср",
       Maghrib: "Магріб",
-      Isha: "Іша",
+      Isha: "Іша"
     },
     qibla: {
       loading: "Отримання місцезнаходження...",
@@ -208,50 +208,50 @@ export default {
         "Якщо ОС не підтримує орієнтацію, це вплине на розрахунок компаса.",
       errorTitle: "Доступ заборонено",
       enableLocation: "Увімкнути місцезнаходження",
-      refreshLocation: "Оновити напрям Кібли",
+      refreshLocation: "Оновити напрям Кібли"
     },
 
     list: {
       warning:
-        "Часи можуть незначно відрізнятися залежно від методу розрахунку.",
-    },
+        "Часи можуть незначно відрізнятися залежно від методу розрахунку."
+    }
   },
 
   quran: {
     header: {
       title: "Коран",
-      subtitle: "Твій щоденний супутник для читання та роздумів",
+      subtitle: "Твій щоденний супутник для читання та роздумів"
     },
 
     search: {
       noResultTitle: "Немає даних",
-      noResultMessage: "Немає даних для відображення",
-    },
+      noResultMessage: "Немає даних для відображення"
+    }
   },
 
   athkar: {
     title: "Щоденні азкари",
-    subtitle: "Будь послідовним у щоденному згадуванні та роздумах",
+    subtitle: "Будь послідовним у щоденному згадуванні та роздумах"
   },
 
   ai: {
     header: {
       title: "Глобальний ісламський AI асистент",
       subtitle:
-        "Отримуй чіткі ісламські відповіді на основі Корану, Сунни та надійних знань",
+        "Отримуй чіткі ісламські відповіді на основі Корану, Сунни та надійних знань"
     },
 
     loading: {
-      label: "Завантаження...",
+      label: "Завантаження..."
     },
 
     error: {
       title: "Досягнуто ліміт запитів",
-      message: "Сервіс знань наразі недоступний. Спробуй пізніше.",
+      message: "Сервіс знань наразі недоступний. Спробуй пізніше."
     },
 
     input: {
-      placeholder: "Задай питання про іслам...",
+      placeholder: "Задай питання про іслам..."
     },
 
     suggestions: [
@@ -261,28 +261,28 @@ export default {
       "Чи можна молитися в подорожі?",
       "Чи дозволено парфуми під час молитви?",
       "Що анулює молитву?",
-      "Відкладання молитви через роботу",
+      "Відкладання молитви через роботу"
     ],
 
     footer: {
       disclaimer:
         "Цей AI асистент надає відповіді на основі перевірених джерел знань, включаючи ісламські посилання та навчальні матеріали.",
 
-      note: "Відповіді є інформаційними і не замінюють поради вчених, коли це необхідно.",
-    },
+      note: "Відповіді є інформаційними і не замінюють поради вчених, коли це необхідно."
+    }
   },
 
   footer: {
     disclaimer:
       "Весь контент походить з оригінальних надійних джерел. Ми вітаємо відгуки та повідомлення про помилки для перевірки та виправлення.",
 
-    tagline: "Створено з турботою для автентичного ісламського контенту",
+    tagline: "Створено з турботою для автентичного ісламського контенту"
   },
 
   hadith: {
     header: {
       hadithLabel: "Хадис",
-      backButton: "Назад",
+      backButton: "Назад"
     },
 
     sections: {
@@ -290,8 +290,8 @@ export default {
       arabicText: "Арабський текст",
       explanation: "Пояснення",
       authentication: "Достовірність",
-      lessons: "Уроки та користь",
-    },
+      lessons: "Уроки та користь"
+    }
   },
   other: {
     part: "Частина",
@@ -299,12 +299,12 @@ export default {
     verse: "Вірш",
     chapter: "Розділ",
     page: "Сторінка",
-    breakingNews: "Термінові новини",
+    breakingNews: "Термінові новини"
   },
   dailyRemined: {
     title: "Світло Сьогодні",
     subtitle:
-      "Зупиніться на мить і поміркуйте над аятом та хадисом, обраними для вашого дня.",
+      "Зупиніться на мить і поміркуйте над аятом та хадисом, обраними для вашого дня."
   },
   baseFooter: {
     contact: {
@@ -312,16 +312,17 @@ export default {
       name: "Ваше ім'я",
       email: "Ваш email",
       msg: "Ваше повідомлення",
-      sendMsg: "Надіслати повідомлення",
+      sendMsg: "Надіслати повідомлення"
     },
     followUs: "Слідкуйте за нами",
     QA: "Швидкий доступ",
     logoB:
       "Коран, хадиси, часи молитви, AI-помічник та щоденні ісламські інструменти—all на одній сучасній платформі.",
     whatsapp: "Чат у WhatsApp",
-    rsr: "Усі права захищені",
+    rsr: "Усі права захищені"
   },
   compareRelg: {
+    note: `На цій сторінці представлено порівняльний огляд основних світових релігій. З ісламської точки зору, Коран підтверджує, що попередні божественні одкровення надсилалися раннім народам, але з часом вони зазнали людських спотворень (тахріф). У Корані зазначено: «Воістину, Ми ниспослали Нагадування, і Ми його оберігаємо» (15:9). На цій сторінці дані відмінності розглядаються у світлі історичних та текстологічних свідчень.`,
     mainTitle: "Раціональна подорож крізь релігії",
     headerTitle: "Питання, що визначають людське буття",
     story: `
@@ -384,8 +385,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -405,8 +406,8 @@ export default {
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -425,8 +426,8 @@ export default {
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -458,10 +459,10 @@ export default {
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -495,8 +496,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -516,8 +517,8 @@ export default {
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -537,8 +538,8 @@ export default {
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -570,10 +571,10 @@ export default {
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -605,8 +606,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -625,8 +626,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -645,8 +646,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -684,11 +685,11 @@ export default {
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -700,7 +701,7 @@ export default {
         subtitleHighlight:
           "Творець, мета існування, мораль і те, що чекає на нас після смерті.",
 
-        scrollIndicator: "Гортайте вниз, щоб почати подорож",
+        scrollIndicator: "Гортайте вниз, щоб почати подорож"
       },
 
       storySection: {
@@ -713,7 +714,7 @@ export default {
           "Кожна людина врешті-решт досягає моменту тиші, коли відволікаючі фактори зникають — і найглибші питання нарешті виходять на поверхню.",
 
         ending: "Цей потяг — планета Земля,",
-        ending2: "а подорож — ваше власне життя.",
+        ending2: "а подорож — ваше власне життя."
       },
 
       coreQuestions: {
@@ -724,7 +725,7 @@ export default {
 
         philosophicalDiscussionTitle: "Філософська дискусія",
 
-        referencesTitle: "Посилання",
+        referencesTitle: "Посилання"
       },
 
       futureResearch: {
@@ -752,15 +753,15 @@ export default {
           "Людська природа",
           "Сенс",
           "Цивілізація",
-          "Етика",
+          "Етика"
         ],
 
-        footer: "Нові розділи будуть додані незабаром",
+        footer: "Нові розділи будуть додані незабаром"
       },
 
       imageAlt: {
-        hero: "Порівняння релігій",
-      },
-    },
-  },
+        hero: "Порівняння релігій"
+      }
+    }
+  }
 };

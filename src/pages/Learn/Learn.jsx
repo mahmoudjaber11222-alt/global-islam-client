@@ -12,6 +12,7 @@ import Badge from "../../components/common/Badge";
 import LearnCard from "../../components/Learn/LearnCard";
 import { getTranslationFile } from "../../utils/filter";
 import useStaticText from "../../hooks/useStaticText";
+import LearnCustom from "./LearnCustom";
 const avalibleLearningResources = ["quran", "arabic"];
 function Learn() {
   const { languages, handleLanguage, selectedLanguage } = useLanguage();
@@ -90,46 +91,70 @@ function Learn() {
 
   return (
     <>
-      <div className="w-full h-fit">
-        <Navbar
-          logo={
-            <img
-              className="h-14 md:h-16 lg:h-15 w-auto object-contain transition-all duration-300 hover:scale-105"
-              src={logo}
+      {/* Page Wrapper */}
+      <div className="min-h-screen flex flex-col bg-white text-slate-900">
+        {/* Navbar */}
+        <header className="w-full border-b border-slate-100 bg-white sticky top-0 z-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Navbar
+              logo={
+                <img
+                  className="h-12 md:h-14 w-auto object-contain transition-transform duration-200 hover:scale-105"
+                  src={logo}
+                  alt="Logo"
+                />
+              }
+              navItems={{}}
+              languageSelector={
+                <SelectInput
+                  data={languages.map((item) => ({
+                    key: item.code,
+                    label: item.name
+                  }))}
+                  value={value}
+                  theme="subtle"
+                  onChange={handleLanguageChange}
+                  placeholder={selectedLanguage}
+                />
+              }
             />
-          }
-          navItems={{}}
-          languageSelector={
-            <SelectInput
-              data={languages.map((item) => {
-                return { key: item.code, label: item.name };
-              })}
-              value={value}
-              theme="subtle"
-              onChange={handleLanguageChange}
-              placeholder={selectedLanguage}
-            />
-          }
-        />
-      </div>{" "}
-      <div className="flex flex-col gap-12 py-12">
-        <SectionTitle
-          align="center"
-          title={titleTexts?.title}
-          subtitle={titleTexts?.subtitle}
-        />
-
-        <div>
-          <div className="max-h-180 overflow-auto  max-w-350 mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 py-4">
-            {data?.map((card, i) => (
-              <LearnCard
-                key={i}
-                card={card}
-                selectedLanguage={selectedLanguage}
-              />
-            ))}
           </div>
-        </div>
+        </header>
+
+        {/* Main Content */}
+        <main className="flex-1">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-10">
+            {/* Title */}
+            <SectionTitle
+              align="center"
+              title={titleTexts?.title}
+              subtitle={titleTexts?.subtitle}
+            />
+
+            {/* Grid + Custom Section */}
+            <div className="flex flex-col gap-10">
+              {/* Cards Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                {data?.length ? (
+                  data.map((card, i) => (
+                    <LearnCard
+                      key={i}
+                      card={card}
+                      selectedLanguage={selectedLanguage}
+                    />
+                  ))
+                ) : (
+                  <div className="col-span-full text-center text-slate-500 py-10">
+                    No cards available
+                  </div>
+                )}
+              </div>
+
+              {/* Custom Section */}
+              <LearnCustom type={learnType} />
+            </div>
+          </div>
+        </main>
       </div>
     </>
   );

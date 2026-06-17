@@ -11,16 +11,16 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Dabartinė kalba dar nepalaikoma",
       msg: "Ši kalba dar nepalaikoma haditų duomenų bazėje.",
       description:
-        "Anglų kalba pasirinkta automatiškai kaip atsarginė, kad galėtumėte tęsti naršymą ir paiešką. Taip pat galite išbandyti išplėstinį režimą.",
+        "Anglų kalba pasirinkta automatiškai kaip atsarginė, kad galėtumėte tęsti naršymą ir paiešką. Taip pat galite išbandyti išplėstinį režimą."
     },
 
     initialPlaceholder:
@@ -36,27 +36,27 @@ export default {
         referencesTitle: "Nuorodos",
         referenceLabel: "Nuoroda",
         inBookReference: "Nuoroda knygoje",
-        arabicReference: "Arabiška nuoroda",
-      },
+        arabicReference: "Arabiška nuoroda"
+      }
     },
 
     emptyState: "Haditų nerasta",
 
     pagination: {
       prev: "Ankstesnis",
-      next: "Kitas",
-    },
+      next: "Kitas"
+    }
   },
 
   switch: {
     title: {
       advanced: "Išplėstinis režimas",
-      normal: "Paprastas režimas",
+      normal: "Paprastas režimas"
     },
     description: {
       advanced: "Semantinė paieška su gilesniu supratimu",
-      normal: "Greita filtrų paieška",
-    },
+      normal: "Greita filtrų paieška"
+    }
   },
 
   navbar: {
@@ -70,23 +70,23 @@ export default {
         islamicHistory: "Islamo istorija",
         prayerInIslam: "Malda islame",
         womenInIslam: "Moterys islame",
-        purification: "Apsivalymas",
+        purification: "Apsivalymas"
       },
       learn: "Mokytis",
       learnNested: {
         quranTajweed: "Koranas ir tajvidas",
-        arabic: "Arabų kalba",
+        arabic: "Arabų kalba"
       },
       dashboard: "Valdymo skydas",
-      aiAssistant: "AI asistentas",
-    },
+      aiAssistant: "AI asistentas"
+    }
   },
 
   hero: {
     title: {
       explore: "Tyrinėkite islamą su",
       clarity: "Aiškumu",
-      peace: "ir Ramybe",
+      peace: "ir Ramybe"
     },
 
     description:
@@ -95,25 +95,25 @@ export default {
     actions: {
       introductionToIslam: "Sužinok apie islamą",
       islamQA: "Islamo klausimai ir atsakymai (AI asistentas)",
-      continueWebsite: "Tęsti į svetainę",
-    },
+      continueWebsite: "Tęsti į svetainę"
+    }
   },
   learning: {
     quran: {
       title: "Mokykitės Korano ir Tadžvido",
       subtitle:
-        "Tobulinkite savo Korano skaitymą ir žingsnis po žingsnio supraskite Tadžvido taisykles.",
+        "Tobulinkite savo Korano skaitymą ir žingsnis po žingsnio supraskite Tadžvido taisykles."
     },
     arabic: {
       title: "Mokykitės arabų kalbos",
       subtitle:
-        "Tobulinkite savo arabų kalbos įgūdžius aiškių ir struktūruotų pamokų pagalba.",
+        "Tobulinkite savo arabų kalbos įgūdžius aiškių ir struktūruotų pamokų pagalba."
     },
     default: {
       title: "Mokymosi skyrius",
       subtitle:
-        "Tyrinėkite edukacinį turinį, skirtą stiprinti jūsų žinias ir supratimą.",
-    },
+        "Tyrinėkite edukacinį turinį, skirtą stiprinti jūsų žinias ir supratimą."
+    }
   },
   explore: {
     searchBar: {
@@ -124,56 +124,56 @@ export default {
 
       placeholder: "Pavyzdys: haditas apie gerumą tėvams",
 
-      button: "Ieškoti",
+      button: "Ieškoti"
     },
 
     header: {
       title: "Haditų paieškos biblioteka",
       subtitle:
-        "Iš karto tyrinėkite autentiškus haditus su modernia skaitymo patirtimi.",
+        "Iš karto tyrinėkite autentiškus haditus su modernia skaitymo patirtimi."
     },
 
     content: {
       heroTitle: "Atraskite autentiškus haditų rinkinius su galinga paieška",
 
       loading: {
-        label: "Ieškoma haditų rinkiniuose...",
+        label: "Ieškoma haditų rinkiniuose..."
       },
 
       error: {
         title: "Nepavyko įkelti haditų",
         message:
-          "Šiuo metu nepavyko gauti pasakojimų. Patikrinkite interneto ryšį ir bandykite dar kartą.",
+          "Šiuo metu nepavyko gauti pasakojimų. Patikrinkite interneto ryšį ir bandykite dar kartą."
       },
 
       empty: {
-        title: "Nerasta atitinkančių haditų",
+        title: "Nerasta atitinkančių haditų"
       },
 
       card: {
         reference: "Hadito nuoroda",
-        readMore: "Skaityti visą haditą",
-      },
-    },
+        readMore: "Skaityti visą haditą"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Musulmonų bendruomenės naujienos",
-      subtitle: "Sekite svarbiausius atnaujinimus iš musulmonų pasaulio",
+      subtitle: "Sekite svarbiausius atnaujinimus iš musulmonų pasaulio"
     },
 
     prayer: {
       title: "Maldos atgalinis skaičiavimas",
       subtitle: "Pasiruoškite kitai maldai",
       button: "Peržiūrėti maldos laikus",
-      nextPrayerLabel: "Kita malda:",
+      nextPrayerLabel: "Kita malda:"
     },
 
     athkar: {
       title: "Ryto ir vakaro atskhar",
       subtitle: "Kasdienis prisiminimas, kad širdis būtų arti",
-      button: "Žiūrėti daugiau atskhar",
+      button: "Žiūrėti daugiau atskhar"
     },
 
     qibla: {
@@ -184,22 +184,22 @@ export default {
       refreshLocation: "Atnaujinti kiblės kryptį",
       warning:
         "Jei įrenginys nepalaiko orientacijos jutiklių, kompaso tikslumas gali būti sumažėjęs.",
-      errorTitle: "Leidimas atmestas",
-    },
+      errorTitle: "Leidimas atmestas"
+    }
   },
 
   prayers: {
     nextLabel: "Kita malda:",
     header: {
       title: "Maldos laikai",
-      subtitle: "Kasdienis ryšio su Kūrėju momentas",
+      subtitle: "Kasdienis ryšio su Kūrėju momentas"
     },
     times: {
       Fajr: "Fadžr",
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Iša",
+      Isha: "Iša"
     },
     qibla: {
       loading: "Gaunama jūsų vieta...",
@@ -207,49 +207,49 @@ export default {
         "Jei OS nepalaiko orientacijos, tai gali paveikti kompaso skaičiavimą.",
       errorTitle: "Leidimas atmestas",
       enableLocation: "Įjungti vietą",
-      refreshLocation: "Atnaujinti kiblės kryptį",
+      refreshLocation: "Atnaujinti kiblės kryptį"
     },
     list: {
       warning:
-        "Laikai gali šiek tiek skirtis priklausomai nuo skaičiavimo metodo.",
-    },
+        "Laikai gali šiek tiek skirtis priklausomai nuo skaičiavimo metodo."
+    }
   },
 
   quran: {
     header: {
       title: "Koranas",
-      subtitle: "Jūsų kasdienis palydovas skaitymui ir apmąstymams",
+      subtitle: "Jūsų kasdienis palydovas skaitymui ir apmąstymams"
     },
 
     search: {
       noResultTitle: "Duomenų nėra",
-      noResultMessage: "Nėra ką rodyti",
-    },
+      noResultMessage: "Nėra ką rodyti"
+    }
   },
 
   athkar: {
     title: "Kasdieniai atskhar",
-    subtitle: "Išlaikykite nuoseklumą prisiminimuose ir apmąstymuose",
+    subtitle: "Išlaikykite nuoseklumą prisiminimuose ir apmąstymuose"
   },
 
   ai: {
     header: {
       title: "Globalus islamo AI asistentas",
       subtitle:
-        "Gaukite aiškius islamo atsakymus, pagrįstus Koranu, Sunna ir patikimomis žiniomis",
+        "Gaukite aiškius islamo atsakymus, pagrįstus Koranu, Sunna ir patikimomis žiniomis"
     },
 
     loading: {
-      label: "Kraunama...",
+      label: "Kraunama..."
     },
 
     error: {
       title: "Pasiektas užklausų limitas",
-      message: "Žinių paslauga šiuo metu nepasiekiama. Bandykite vėliau.",
+      message: "Žinių paslauga šiuo metu nepasiekiama. Bandykite vėliau."
     },
 
     input: {
-      placeholder: "Užduok klausimą apie islamą...",
+      placeholder: "Užduok klausimą apie islamą..."
     },
 
     suggestions: [
@@ -259,15 +259,15 @@ export default {
       "Ar galiu melstis keliaujant?",
       "Ar leidžiama naudoti kvepalus maldos metu?",
       "Kas panaikina maldą?",
-      "Maldų atidėliojimo dėl darbo taisyklės",
+      "Maldų atidėliojimo dėl darbo taisyklės"
     ],
 
     footer: {
       disclaimer:
         "Šis AI asistentas pateikia atsakymus remdamasis atrinktais ir patikimais šaltiniais, įskaitant islamo tekstus ir patikrintą mokomąją medžiagą.",
 
-      note: "Atsakymai yra informacinio pobūdžio ir nepakeičia mokslininkų konsultacijų, kai jų reikia.",
-    },
+      note: "Atsakymai yra informacinio pobūdžio ir nepakeičia mokslininkų konsultacijų, kai jų reikia."
+    }
   },
 
   footer: {
@@ -275,13 +275,13 @@ export default {
       "Visa pateikta informacija yra iš jos originalių patikimų šaltinių. Laukiame atsiliepimų ir klaidų pranešimų peržiūrai ir taisymui.",
 
     tagline:
-      "Sukurta su rūpesčiu, kad būtų pateikiamas autentiškas islamo turinys",
+      "Sukurta su rūpesčiu, kad būtų pateikiamas autentiškas islamo turinys"
   },
 
   hadith: {
     header: {
       hadithLabel: "Haditas",
-      backButton: "Grįžti",
+      backButton: "Grįžti"
     },
 
     sections: {
@@ -289,8 +289,8 @@ export default {
       arabicText: "Arabiškas tekstas",
       explanation: "Paaiškinimas",
       authentication: "Autentiškumas",
-      lessons: "Pamokos ir nauda",
-    },
+      lessons: "Pamokos ir nauda"
+    }
   },
   other: {
     part: "Dalis",
@@ -298,12 +298,12 @@ export default {
     verse: "Eilutė",
     chapter: "Skyrius",
     page: "Puslapis",
-    breakingNews: "Naujausios žinios",
+    breakingNews: "Naujausios žinios"
   },
   dailyRemined: {
     title: "Šios Dienos Šviesa",
     subtitle:
-      "Sustokite akimirkai ir apmąstykite eilutę bei hadisą, parinktus jūsų dienai.",
+      "Sustokite akimirkai ir apmąstykite eilutę bei hadisą, parinktus jūsų dienai."
   },
   baseFooter: {
     contact: {
@@ -311,16 +311,17 @@ export default {
       name: "Jūsų vardas",
       email: "Jūsų el. paštas",
       msg: "Jūsų žinutė",
-      sendMsg: "Siųsti žinutę",
+      sendMsg: "Siųsti žinutę"
     },
     followUs: "Sekite mus",
     QA: "Greita prieiga",
     logoB:
       "Koranas, Hadisai, maldų laikai, AI asistentas ir kasdieniai islamo įrankiai—all vienoje modernioje platformoje.",
     whatsapp: "Pokalbis per WhatsApp",
-    rsr: "Visos teisės saugomos",
+    rsr: "Visos teisės saugomos"
   },
   compareRelg: {
+    note: `Šiame puslapyje pateikiama lyginamoji pagrindinių pasaulio religijų apžvalga. Islamo požiūriu, Koranas patvirtina, kad ankstesni dieviškieji apreiškimai buvo nusiųsti ankstyvosioms tautoms, tačiau laikui bėgant patyrė žmonių padarytus pakeitimus (tahrif). Korane teigiama: „Iš tiesų Mes nuleidome Priminimą ir iš tiesų Mes būsime jo saugotojai“ (15:9). Šiame puslapyje šie skirtumai nagrinėjami istorinių ir tekstinių įrodymų šviesoje.`,
     mainTitle: "Racionali kelionė per religijas",
     headerTitle: "Klausimai, apibrėžiantys žmogaus egzistenciją",
     story: `
@@ -383,8 +384,8 @@ Hinduizmo tradicijose, kurios priima dieviškąjį įsikūnijimą ir fizinius at
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -404,8 +405,8 @@ Be to, kai kuriose ištraukose Dievui apibūdinti naudojama labai žmogiška kal
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -424,8 +425,8 @@ Iššūkis kyla, kai pilna dieviškystė ir pilnas žmogiškumas sujungiami vien
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -457,10 +458,10 @@ Iš islamo filosofinės perspektyvos, ši samprata siekia išsaugoti absoliuči�
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -494,8 +495,8 @@ Kai kurie taip pat argumentuoja, kad stiprus akcentas į atsitraukimą nuo pasau
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -515,8 +516,8 @@ Tekstinės kritikos požiūriu, kai kurie mokslininkai – tarp jų Richardas El
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -536,8 +537,8 @@ Kritikai taip pat teigia, kad krikščionybė istoriškai teikė didesnę reikš
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -569,10 +570,10 @@ Islamo teisė (Šariatas) taip pat pateikiama kaip visapusiškas etinis ir teisi
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -604,8 +605,8 @@ Iš šios perspektyvos atsakomybė be sąmoningo prisiminimo gali atrodyti atski
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -624,8 +625,8 @@ Vis dėlto pasaulietinės etikos šalininkai argumentuoja, kad moralumas vis tie
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -644,8 +645,8 @@ Krikščionybės teologai dažnai atsako, kad išgelbėjimas apima tiek nuošird
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -683,11 +684,11 @@ Korane teigiama:
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -699,7 +700,7 @@ Korane teigiama:
         subtitleHighlight:
           "Kūrėją, egzistencijos tikslą, moralę ir tai, kas laukia po mirties.",
 
-        scrollIndicator: "Slinkite žemyn, kad pradėtumėte kelionę",
+        scrollIndicator: "Slinkite žemyn, kad pradėtumėte kelionę"
       },
 
       storySection: {
@@ -712,7 +713,7 @@ Korane teigiama:
           "Kiekvienas žmogus galiausiai pasiekia tylos akimirką, kai išsisklaido blaškymai – ir giliausi klausimai pagaliau iškyla į paviršių.",
 
         ending: "Šis traukinys yra Žemės planeta,",
-        ending2: "o kelionė – tai jūsų gyvenimas.",
+        ending2: "o kelionė – tai jūsų gyvenimas."
       },
 
       coreQuestions: {
@@ -723,7 +724,7 @@ Korane teigiama:
 
         philosophicalDiscussionTitle: "Filosofinė diskusija",
 
-        referencesTitle: "Nuorodos",
+        referencesTitle: "Nuorodos"
       },
 
       futureResearch: {
@@ -751,15 +752,15 @@ Korane teigiama:
           "Žmogaus prigimtis",
           "Prasmė",
           "Civilizacija",
-          "Etika",
+          "Etika"
         ],
 
-        footer: "Naujos dalys bus pridėtos netrukus",
+        footer: "Naujos dalys bus pridėtos netrukus"
       },
 
       imageAlt: {
-        hero: "Religijų palyginimas",
-      },
-    },
-  },
+        hero: "Religijų palyginimas"
+      }
+    }
+  }
 };

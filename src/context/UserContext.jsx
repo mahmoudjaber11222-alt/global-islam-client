@@ -56,7 +56,7 @@ export function UserContext({ children }) {
         success,
         loading,
         user,
-        handleLogout
+        handleLogout,
       }}
     >
       {children}

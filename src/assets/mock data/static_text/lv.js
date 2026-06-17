@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Davud",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Pašreizējā valoda vēl netiek atbalstīta",
       msg: "Šī valoda pašlaik nav atbalstīta hadīsu datu kopā.",
       description:
-        "Angļu valoda tika automātiski izvēlēta kā rezerves valoda, lai jūs joprojām varētu netraucēti meklēt un pārlūkot hadīsus. Varat arī izmēģināt Paplašināto režīmu plašākam daudzvalodu atbalstam un labākiem rezultātiem.",
+        "Angļu valoda tika automātiski izvēlēta kā rezerves valoda, lai jūs joprojām varētu netraucēti meklēt un pārlūkot hadīsus. Varat arī izmēģināt Paplašināto režīmu plašākam daudzvalodu atbalstam un labākiem rezultātiem."
     },
 
     initialPlaceholder:
       "Meklējiet hadīsu, lai redzētu detaļas, piemēram, vērtējumu, pārsūtītājus un atsauces",
 
     loading: {
-      label: "Hadīsu ielāde...",
+      label: "Hadīsu ielāde..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Atsauces",
         referenceLabel: "Atsauce",
         inBookReference: "Atsauce grāmatā",
-        arabicReference: "Arābu atsauce",
-      },
+        arabicReference: "Arābu atsauce"
+      }
     },
 
     emptyState: "Hadīsi nav atrasti",
 
     pagination: {
       prev: "Iepriekšējais",
-      next: "Nākamais",
-    },
+      next: "Nākamais"
+    }
   },
 
   switch: {
     title: {
       advanced: "Paplašinātais režīms",
-      normal: "Normālais režīms",
+      normal: "Normālais režīms"
     },
 
     description: {
       advanced: "Semantiskā meklēšana ar dziļāku izpratni",
-      normal: "Ātra filtrēta meklēšana",
-    },
+      normal: "Ātra filtrēta meklēšana"
+    }
   },
 
   navbar: {
@@ -75,24 +75,24 @@ export default {
         islamicHistory: "Islāma vēsture",
         prayerInIslam: "Lūgšana islāmā",
         womenInIslam: "Sievietes islāmā",
-        purification: "Attīrīšana un mazgāšanās",
+        purification: "Attīrīšana un mazgāšanās"
       },
 
       learn: "Mācīties",
       learnNested: {
         quranTajweed: "Mācīties Korānu un tajvīdu",
-        arabic: "Mācīties arābu valodu",
+        arabic: "Mācīties arābu valodu"
       },
 
       dashboard: "Panelis",
-      aiAssistant: "AI asistents",
-    },
+      aiAssistant: "AI asistents"
+    }
   },
   hero: {
     title: {
       explore: "Izpēti islāmu ar",
       clarity: "skaidrību",
-      peace: "& mieru",
+      peace: "& mieru"
     },
 
     description:
@@ -101,25 +101,25 @@ export default {
     actions: {
       introductionToIslam: "Uzzini par islāmu",
       islamQA: "Islāma jautājumi un atbildes (AI asistents)",
-      continueWebsite: "Turpināt uz vietni",
-    },
+      continueWebsite: "Turpināt uz vietni"
+    }
   },
   learning: {
     quran: {
       title: "Mācies Korānu un Tadžvīdu",
       subtitle:
-        "Uzlabojiet savu Korāna lasīšanu un soli pa solim izprotiet Tadžvīda noteikumus.",
+        "Uzlabojiet savu Korāna lasīšanu un soli pa solim izprotiet Tadžvīda noteikumus."
     },
     arabic: {
       title: "Mācies arābu valodu",
       subtitle:
-        "Attīstiet savas arābu valodas prasmes ar skaidrām un strukturētām nodarbībām.",
+        "Attīstiet savas arābu valodas prasmes ar skaidrām un strukturētām nodarbībām."
     },
     default: {
       title: "Mācību sadaļa",
       subtitle:
-        "Izpētiet izglītojošu saturu, kas paredzēts jūsu zināšanu un izpratnes stiprināšanai.",
-    },
+        "Izpētiet izglītojošu saturu, kas paredzēts jūsu zināšanu un izpratnes stiprināšanai."
+    }
   },
   explore: {
     searchBar: {
@@ -129,56 +129,56 @@ export default {
 
       placeholder: "Piemērs: hadiss par laipnību pret vecākiem",
 
-      button: "Meklēt",
+      button: "Meklēt"
     },
 
     header: {
       title: "Hadisu meklēšanas bibliotēka",
       subtitle:
-        "Tūlīt izpēti autentiskus hadīsus ar mūsdienīgu lasīšanas pieredzi.",
+        "Tūlīt izpēti autentiskus hadīsus ar mūsdienīgu lasīšanas pieredzi."
     },
 
     content: {
       heroTitle: "Atklāj autentiskas hadisu kolekcijas ar jaudīgu meklēšanu",
 
       loading: {
-        label: "Meklē hadisu kolekcijas...",
+        label: "Meklē hadisu kolekcijas..."
       },
 
       error: {
         title: "Nevar ielādēt hadīsus",
         message:
-          "Šobrīd nevarējām iegūt nostāstus. Pārbaudi savienojumu un mēģini vēlreiz.",
+          "Šobrīd nevarējām iegūt nostāstus. Pārbaudi savienojumu un mēģini vēlreiz."
       },
 
       empty: {
-        title: "Nav atrasti atbilstoši hadīsi",
+        title: "Nav atrasti atbilstoši hadīsi"
       },
 
       card: {
         reference: "Hadisa atsauce",
-        readMore: "Lasīt pilnu hadīsu",
-      },
-    },
+        readMore: "Lasīt pilnu hadīsu"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Musulmaņu kopienas jaunumi",
-      subtitle: "Esi informēts par svarīgākajiem jaunumiem musulmaņu pasaulē",
+      subtitle: "Esi informēts par svarīgākajiem jaunumiem musulmaņu pasaulē"
     },
 
     prayer: {
       title: "Lūgšanu atskaite",
       subtitle: "Sagatavojies nākamajai lūgšanai",
       button: "Skatīt lūgšanu laikus",
-      nextPrayerLabel: "Nākamā lūgšana:",
+      nextPrayerLabel: "Nākamā lūgšana:"
     },
 
     athkar: {
       title: "Rīta un vakara zikri",
       subtitle: "Ikdienas atcerēšanās sirds savienojumam",
-      button: "Skatīt vairāk zikru",
+      button: "Skatīt vairāk zikru"
     },
 
     qibla: {
@@ -191,22 +191,22 @@ export default {
       warning:
         "Ja ierīce neatbalsta orientācijas sensorus, kompasa precizitāte var tikt ietekmēta.",
 
-      errorTitle: "Atļauja liegta",
-    },
+      errorTitle: "Atļauja liegta"
+    }
   },
 
   prayers: {
     nextLabel: "Nākamā lūgšana:",
     header: {
       title: "Lūgšanu laiki",
-      subtitle: "Ikdienas saiknes brīdis ar Radītāju",
+      subtitle: "Ikdienas saiknes brīdis ar Radītāju"
     },
     times: {
       Fajr: "Fadžrs",
       Dhuhr: "Duhra",
       Asr: "Asrs",
       Maghrib: "Magribs",
-      Isha: "Iša",
+      Isha: "Iša"
     },
     qibla: {
       loading: "Iegūst atrašanās vietu...",
@@ -214,50 +214,49 @@ export default {
         "Ja operētājsistēma neatbalsta orientāciju, tas ietekmēs kompasa aprēķinus.",
       errorTitle: "Atļauja liegta",
       enableLocation: "Iespējot atrašanās vietu",
-      refreshLocation: "Atjaunot kiblas virzienu",
+      refreshLocation: "Atjaunot kiblas virzienu"
     },
 
     list: {
-      warning: "Laiki var nedaudz atšķirties atkarībā no aprēķina metodes.",
-    },
+      warning: "Laiki var nedaudz atšķirties atkarībā no aprēķina metodes."
+    }
   },
 
   quran: {
     header: {
       title: "Korāns",
-      subtitle: "Tavs ikdienas lasīšanas un pārdomu pavadonis",
+      subtitle: "Tavs ikdienas lasīšanas un pārdomu pavadonis"
     },
 
     search: {
       noResultTitle: "Nav datu",
-      noResultMessage: "Nav ko parādīt",
-    },
+      noResultMessage: "Nav ko parādīt"
+    }
   },
 
   athkar: {
     title: "Ikdienas zikri",
-    subtitle: "Esi konsekvents ikdienas atcerēšanās un pārdomās",
+    subtitle: "Esi konsekvents ikdienas atcerēšanās un pārdomās"
   },
 
   ai: {
     header: {
       title: "Globālais islāma AI asistents",
       subtitle:
-        "Saņem skaidras islāma atbildes, balstītas Korānā, Sunnā un uzticamās zināšanās",
+        "Saņem skaidras islāma atbildes, balstītas Korānā, Sunnā un uzticamās zināšanās"
     },
 
     loading: {
-      label: "Ielādē...",
+      label: "Ielādē..."
     },
 
     error: {
       title: "Sasniegts pieprasījumu limits",
-      message:
-        "Zināšanu pakalpojums šobrīd nav pieejams. Mēģini vēlreiz vēlāk.",
+      message: "Zināšanu pakalpojums šobrīd nav pieejams. Mēģini vēlreiz vēlāk."
     },
 
     input: {
-      placeholder: "Uzdod jautājumu par islāmu...",
+      placeholder: "Uzdod jautājumu par islāmu..."
     },
 
     suggestions: [
@@ -267,28 +266,28 @@ export default {
       "Vai varu lūgt ceļojuma laikā?",
       "Vai drīkst lietot smaržas lūgšanas laikā?",
       "Kas anulē lūgšanu?",
-      "Lūgšanu atlikšana darba dēļ",
+      "Lūgšanu atlikšana darba dēļ"
     ],
 
     footer: {
       disclaimer:
         "Šis AI asistents sniedz atbildes, kas balstītas uz atlasītiem un uzticamiem zināšanu avotiem, tostarp islāma atsaucēm un pārbaudītiem izglītības materiāliem.",
 
-      note: "Atbildes ir informatīvas un neaizstāj zinātnieku padomu, ja tas nepieciešams.",
-    },
+      note: "Atbildes ir informatīvas un neaizstāj zinātnieku padomu, ja tas nepieciešams."
+    }
   },
 
   footer: {
     disclaimer:
       "Visi attēlotie dati nāk no oriģināliem uzticamiem avotiem. Mēs gaidām atsauksmes un kļūdu ziņojumus pārskatīšanai un labošanai.",
 
-    tagline: "Veidots ar rūpību autentiska islāma satura sniegšanai",
+    tagline: "Veidots ar rūpību autentiska islāma satura sniegšanai"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadīss",
-      backButton: "Atpakaļ",
+      backButton: "Atpakaļ"
     },
 
     sections: {
@@ -296,8 +295,8 @@ export default {
       arabicText: "Arābu teksts",
       explanation: "Paskaidrojums",
       authentication: "Autentiskums",
-      lessons: "Mācības un ieguvumi",
-    },
+      lessons: "Mācības un ieguvumi"
+    }
   },
   other: {
     part: "Daļa",
@@ -305,12 +304,12 @@ export default {
     verse: "Pants",
     chapter: "Nodaļa",
     page: "Lapa",
-    breakingNews: "Jaunākās ziņas",
+    breakingNews: "Jaunākās ziņas"
   },
   dailyRemined: {
     title: "Šodienas Gaisma",
     subtitle:
-      "Apstājieties uz brīdi un pārdomājiet pantu un hadītu, kas izvēlēti jūsu dienai.",
+      "Apstājieties uz brīdi un pārdomājiet pantu un hadītu, kas izvēlēti jūsu dienai."
   },
   baseFooter: {
     contact: {
@@ -318,16 +317,17 @@ export default {
       name: "Jūsu vārds",
       email: "Jūsu e-pasts",
       msg: "Jūsu ziņojums",
-      sendMsg: "Sūtīt ziņojumu",
+      sendMsg: "Sūtīt ziņojumu"
     },
     followUs: "Sekojiet mums",
     QA: "Ātrā piekļuve",
     logoB:
       "Korāns, Hadīti, lūgšanu laiki, AI asistents un ikdienas islāma rīki—all vienā modernā platformā.",
     whatsapp: "Tērzēt WhatsApp",
-    rsr: "Visas tiesības aizsargātas",
+    rsr: "Visas tiesības aizsargātas"
   },
   compareRelg: {
+    note: `Šajā lapā ir sniegts salīdzinošs pārskats par galvenajām pasaules reliģijām. No islāma perspektīvas Korāns apstiprina, ka iepriekšējās dievišķās atklāsmes tika sūtītas agrākām tautām, taču laika gaitā tās piedzīvoja cilvēka veiktas izmaiņas (tahrif). Korānā ir teikts: "Patiesi, Mēs esam sūtījuši lejā Atgādinājumu, un patiesi, Mēs būsim tā sargātāji" (15:9). Šajā lapā šīs atšķirības tiek pētītas, balstoties uz vēsturiskiem un tekstuāliem pierādījumiem.`,
     mainTitle: "Racionāls ceļojums caur reliģijām",
     headerTitle: "Jautājumi, kas definē cilvēka eksistenci",
     story: `
@@ -390,8 +390,8 @@ Induisma tradīcijās, kas pieņem dievišķo iemiesošanos un fiziskus atveidus
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -411,8 +411,8 @@ Turklāt dažos fragmentos Dieva raksturošanai tiek izmantota ļoti cilvēciska
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -431,8 +431,8 @@ Izaicinājums rodas, kad pilnīga dievišķība un pilnīgs cilvēciskums tiek a
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -464,10 +464,10 @@ No islāma filozofiskās perspektīvas šī koncepcija cenšas saglabāt absolū
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -501,8 +501,8 @@ Daži arī argumentē, ka spēcīgais uzsvars uz atiešanu no laicīgās dzīves
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -522,8 +522,8 @@ Teksta kritikas skatījumā daži zinātnieki – tostarp Ričards Eliots Frīdm
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -543,8 +543,8 @@ Kritiķi arī apgalvo, ka kristietība vēsturiski piešķīrusi lielāku nozīm
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -576,10 +576,10 @@ Islāma likums (Šariats) arī tiek pasniegts kā visaptverošs ētisks un jurid
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -611,8 +611,8 @@ No šīs perspektīvas atbildība bez apzinātas atmiņas var šķist atdalīta 
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -631,8 +631,8 @@ Tomēr laicīgās ētikas atbalstītāji argumentē, ka morāle joprojām var ra
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -651,8 +651,8 @@ Kristietības teologi bieži atbild, ka pestīšana ietver gan sirsnīgu ticību
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -690,11 +690,11 @@ Korānā teikts:
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -706,7 +706,7 @@ Korānā teikts:
         subtitleHighlight:
           "Radītāju, eksistences mērķi, morāli un to, kas sagaida pēc nāves.",
 
-        scrollIndicator: "Ritiniet uz leju, lai sāktu ceļojumu",
+        scrollIndicator: "Ritiniet uz leju, lai sāktu ceļojumu"
       },
 
       storySection: {
@@ -719,7 +719,7 @@ Korānā teikts:
           "Ikviens cilvēks galu galā sasniedz klusuma mirkli, kad izklīst izklaidēšanās – un dziļākie jautājumi beidzot iznirst virspusē.",
 
         ending: "Šis vilciens ir Zemes planēta,",
-        ending2: "bet ceļojums – tā ir jūsu dzīve.",
+        ending2: "bet ceļojums – tā ir jūsu dzīve."
       },
 
       coreQuestions: {
@@ -730,7 +730,7 @@ Korānā teikts:
 
         philosophicalDiscussionTitle: "Filozofiska diskusija",
 
-        referencesTitle: "Atsauces",
+        referencesTitle: "Atsauces"
       },
 
       futureResearch: {
@@ -758,15 +758,15 @@ Korānā teikts:
           "Cilvēka daba",
           "Jēga",
           "Civilizācija",
-          "Ētika",
+          "Ētika"
         ],
 
-        footer: "Jaunas sadaļas tiks pievienotas drīzumā",
+        footer: "Jaunas sadaļas tiks pievienotas drīzumā"
       },
 
       imageAlt: {
-        hero: "Reliģiju salīdzinājums",
-      },
-    },
-  },
+        hero: "Reliģiju salīdzinājums"
+      }
+    }
+  }
 };

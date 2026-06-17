@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Det aktuella språket stöds inte ännu",
       msg: "Detta språk stöds för närvarande inte av hadith-databasen.",
       description:
-        "Engelska har valts automatiskt som reservspråk så att du fortfarande kan söka och bläddra smidigt. Du kan också prova Avancerat läge för bredare flerspråkigt stöd och bättre resultat.",
+        "Engelska har valts automatiskt som reservspråk så att du fortfarande kan söka och bläddra smidigt. Du kan också prova Avancerat läge för bredare flerspråkigt stöd och bättre resultat."
     },
 
     initialPlaceholder:
       "Sök efter en hadith för att se detaljer som klassificering, berättare och referens",
 
     loading: {
-      label: "Laddar hadither...",
+      label: "Laddar hadither..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Referenser",
         referenceLabel: "Referens",
         inBookReference: "Referens i bok",
-        arabicReference: "Arabisk referens",
-      },
+        arabicReference: "Arabisk referens"
+      }
     },
 
     emptyState: "Inga hadither hittades",
 
     pagination: {
       prev: "Föregående",
-      next: "Nästa",
-    },
+      next: "Nästa"
+    }
   },
 
   switch: {
     title: {
       advanced: "Avancerat läge",
-      normal: "Normalt läge",
+      normal: "Normalt läge"
     },
 
     description: {
       advanced: "Semantisk sökning med djupare förståelse",
-      normal: "Snabb filtreringsbaserad sökning",
-    },
+      normal: "Snabb filtreringsbaserad sökning"
+    }
   },
 
   navbar: {
@@ -75,18 +75,18 @@ export default {
         islamicHistory: "Islamisk historia",
         prayerInIslam: "Bön i islam",
         womenInIslam: "Kvinnor i islam",
-        purification: "Rening och tvagning",
+        purification: "Rening och tvagning"
       },
 
       learn: "Lär dig",
       learnNested: {
         quranTajweed: "Lär dig Koranen och tajwid",
-        arabic: "Lär dig arabiska",
+        arabic: "Lär dig arabiska"
       },
 
       dashboard: "Instrumentpanel",
-      aiAssistant: "AI-assistent",
-    },
+      aiAssistant: "AI-assistent"
+    }
   },
 
   hero: {
@@ -95,7 +95,7 @@ export default {
     title: {
       explore: "Utforska islam med",
       clarity: "Tydlighet",
-      peace: "& Frid",
+      peace: "& Frid"
     },
 
     description:
@@ -104,25 +104,25 @@ export default {
     actions: {
       introductionToIslam: "Lär dig om islam",
       islamQA: "Islam Frågor & Svar (AI-assistent)",
-      continueWebsite: "Fortsätt till webbplatsen",
-    },
+      continueWebsite: "Fortsätt till webbplatsen"
+    }
   },
   learning: {
     quran: {
       title: "Lär dig Koranen och Tajweed",
       subtitle:
-        "Förbättra din Koranrecitation och förstå Tajweed-regler steg för steg.",
+        "Förbättra din Koranrecitation och förstå Tajweed-regler steg för steg."
     },
     arabic: {
       title: "Lär dig arabiska",
       subtitle:
-        "Bygg upp dina kunskaper i arabiska genom tydliga och strukturerade lektioner.",
+        "Bygg upp dina kunskaper i arabiska genom tydliga och strukturerade lektioner."
     },
     default: {
       title: "Lärsektion",
       subtitle:
-        "Utforska utbildningsinnehåll utformat för att stärka din kunskap och förståelse.",
-    },
+        "Utforska utbildningsinnehåll utformat för att stärka din kunskap och förståelse."
+    }
   },
   explore: {
     searchBar: {
@@ -132,57 +132,57 @@ export default {
 
       placeholder: "Exempel: hadith om vänlighet mot föräldrar",
 
-      button: "Sök",
+      button: "Sök"
     },
 
     header: {
       title: "Hadith-sökbibliotek",
       subtitle:
-        "Utforska autentiska hadither direkt med en modern läsupplevelse.",
+        "Utforska autentiska hadither direkt med en modern läsupplevelse."
     },
 
     content: {
       heroTitle: "Upptäck autentiska hadith-samlingar med kraftfull sökning",
 
       loading: {
-        label: "Söker i hadith-samlingar...",
+        label: "Söker i hadith-samlingar..."
       },
 
       error: {
         title: "Kunde inte ladda hadith",
         message:
-          "Vi kunde inte hämta berättelserna just nu. Kontrollera din anslutning och försök igen.",
+          "Vi kunde inte hämta berättelserna just nu. Kontrollera din anslutning och försök igen."
       },
 
       empty: {
-        title: "Inga matchande hadither hittades",
+        title: "Inga matchande hadither hittades"
       },
 
       card: {
         reference: "Hadithreferens",
-        readMore: "Läs hela hadithen",
-      },
-    },
+        readMore: "Läs hela hadithen"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Uppdateringar från muslimska gemenskapen",
       subtitle:
-        "Håll dig informerad med viktiga uppdateringar från den muslimska världen",
+        "Håll dig informerad med viktiga uppdateringar från den muslimska världen"
     },
 
     prayer: {
       title: "Nedräkning till bön",
       subtitle: "Förbered dig för nästa bön",
       button: "Visa bönetider",
-      nextPrayerLabel: "Nästa bön:",
+      nextPrayerLabel: "Nästa bön:"
     },
 
     athkar: {
       title: "Morgon- och kvällsadhkar",
       subtitle: "Dagliga åkallelser för att hålla ditt hjärta anslutet",
-      button: "Se fler adhkar",
+      button: "Se fler adhkar"
     },
 
     qibla: {
@@ -195,8 +195,8 @@ export default {
       warning:
         "Om din enhet inte stöder orienteringssensorer kan kompassens noggrannhet påverkas.",
 
-      errorTitle: "Åtkomst nekad",
-    },
+      errorTitle: "Åtkomst nekad"
+    }
   },
 
   prayers: {
@@ -204,7 +204,7 @@ export default {
 
     header: {
       title: "Bönetider",
-      subtitle: "En daglig stund av kontakt med din Skapare",
+      subtitle: "En daglig stund av kontakt med din Skapare"
     },
 
     times: {
@@ -212,7 +212,7 @@ export default {
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
 
     qibla: {
@@ -221,49 +221,49 @@ export default {
         "Om ditt operativsystem inte stöder orientering påverkas kompassberäkningar.",
       errorTitle: "Åtkomst nekad",
       enableLocation: "Aktivera plats",
-      refreshLocation: "Uppdatera qibla-riktning",
+      refreshLocation: "Uppdatera qibla-riktning"
     },
 
     list: {
-      warning: "Tider kan variera något beroende på beräkningsmetod.",
-    },
+      warning: "Tider kan variera något beroende på beräkningsmetod."
+    }
   },
 
   quran: {
     header: {
       title: "Koranen",
-      subtitle: "Din dagliga följeslagare för recitation och reflektion",
+      subtitle: "Din dagliga följeslagare för recitation och reflektion"
     },
 
     search: {
       noResultTitle: "Ingen data",
-      noResultMessage: "Ingen data att visa",
-    },
+      noResultMessage: "Ingen data att visa"
+    }
   },
 
   athkar: {
     title: "Dagliga åkallelser",
-    subtitle: "Behåll kontinuitet i din dagliga dhikr och reflektion",
+    subtitle: "Behåll kontinuitet i din dagliga dhikr och reflektion"
   },
 
   ai: {
     header: {
       title: "Global islamisk AI-assistent",
       subtitle:
-        "Få tydliga islamiska svar baserade på Koranen, sunnan och pålitliga lärda",
+        "Få tydliga islamiska svar baserade på Koranen, sunnan och pålitliga lärda"
     },
 
     loading: {
-      label: "Laddar...",
+      label: "Laddar..."
     },
 
     error: {
       title: "Förfrågningsgräns nådd",
-      message: "Kan inte nå kunskapstjänsten just nu. Försök igen senare.",
+      message: "Kan inte nå kunskapstjänsten just nu. Försök igen senare."
     },
 
     input: {
-      placeholder: "Ställ en fråga om islam...",
+      placeholder: "Ställ en fråga om islam..."
     },
 
     suggestions: [
@@ -273,28 +273,28 @@ export default {
       "Kan jag be under resa?",
       "Är parfym tillåtet under bön?",
       "Vad gör bönen ogiltig?",
-      "Regler för att fördröja bön på grund av arbete",
+      "Regler för att fördröja bön på grund av arbete"
     ],
 
     footer: {
       disclaimer:
         "Denna AI-assistent är utformad för att ge svar baserade på pålitliga kunskapskällor, inklusive islamiska referenser och verifierat utbildningsmaterial.",
 
-      note: "Svar är endast för informationsändamål och ersätter inte vid behov lärdas vägledning.",
-    },
+      note: "Svar är endast för informationsändamål och ersätter inte vid behov lärdas vägledning."
+    }
   },
 
   footer: {
     disclaimer:
       "Allt innehåll kommer från dess ursprungliga pålitliga källor. Feedback och felrapporter välkomnas.",
 
-    tagline: "Byggt med omsorg för autentiskt islamiskt innehåll",
+    tagline: "Byggt med omsorg för autentiskt islamiskt innehåll"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadith",
-      backButton: "Tillbaka",
+      backButton: "Tillbaka"
     },
 
     sections: {
@@ -302,8 +302,8 @@ export default {
       arabicText: "Arabisk text",
       explanation: "Förklaring",
       authentication: "Autenticitet",
-      lessons: "Fördelar & lärdomar",
-    },
+      lessons: "Fördelar & lärdomar"
+    }
   },
   other: {
     part: "Del",
@@ -311,12 +311,12 @@ export default {
     verse: "Vers",
     chapter: "Kapitel",
     page: "Sida",
-    breakingNews: "Senaste nytt",
+    breakingNews: "Senaste nytt"
   },
   dailyRemined: {
     title: "Dagens Ljus",
     subtitle:
-      "Stanna upp och reflektera över en vers och hadith utvalda för din dag.",
+      "Stanna upp och reflektera över en vers och hadith utvalda för din dag."
   },
   baseFooter: {
     contact: {
@@ -324,16 +324,17 @@ export default {
       name: "Ditt namn",
       email: "Din e-post",
       msg: "Ditt meddelande",
-      sendMsg: "Skicka meddelande",
+      sendMsg: "Skicka meddelande"
     },
     followUs: "Följ oss",
     QA: "Snabbåtkomst",
     logoB:
       "Koranen, Hadith, bönetider, AI-assistent och dagliga islamiska verktyg—all på en modern plattform.",
     whatsapp: "Chatta på WhatsApp",
-    rsr: "Alla rättigheter förbehållna",
+    rsr: "Alla rättigheter förbehållna"
   },
   compareRelg: {
+    note: `Denna sida presenterar en jämförande översikt över världens stora religioner. Ur ett islamiskt perspektiv bekräftar Koranen att tidigare gudomliga uppenbarelser sändes till äldre nationer, men att de med tiden undergick mänskliga förändringar (tahrif). Koranen slår fast: "Det är Vi som har uppenbarat denna påminnelse och Vi skall helt visst slå vakt om den" (15:9). Denna sida undersöker dessa skillnader i ljuset av historiska och textuella bevis.`,
     mainTitle: "En rationell resa genom religioner",
     headerTitle: "Frågorna som definierar mänsklig existens",
     story: `
@@ -396,8 +397,8 @@ I hinduistiska traditioner som accepterar gudomliga inkarnationer och fysiska av
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -417,8 +418,8 @@ Dessutom använder vissa passager mänskligt språk för att beskriva Gud, som t
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -437,8 +438,8 @@ Problemet uppstår när full gudomlighet och full mänsklighet förenas i en per
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -470,10 +471,10 @@ Ur ett islamskt filosofiskt perspektiv strävar detta koncept efter att bevara a
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -507,8 +508,8 @@ Vissa argumenterar också att den starka betoningen på tillbakadragande från v
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -528,8 +529,8 @@ Ur ett textanalytiskt perspektiv hävdar vissa forskare – inklusive Richard El
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -549,8 +550,8 @@ Kritiker hävdar också att kristendomen historiskt sett lagt större vikt vid a
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -582,10 +583,10 @@ Islamsk lag (Sharia) presenteras också som ett etiskt och juridiskt ramverk som
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -617,8 +618,8 @@ Ur detta perspektiv verkar ansvar utan medvetet minne vara avskuret från ett me
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -637,8 +638,8 @@ Förespråkare för sekulär etik argumenterar dock för att moral fortfarande k
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -657,8 +658,8 @@ Kristna teologer svarar ofta att frälsning innefattar både uppriktig tro och a
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -696,11 +697,11 @@ Detta ramverk strävar efter att bevara både individuellt ansvar och absolut r�
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -712,7 +713,7 @@ Detta ramverk strävar efter att bevara både individuellt ansvar och absolut r�
         subtitleHighlight:
           "Skaparen, existensens syfte, moral och vad som väntar efter döden.",
 
-        scrollIndicator: "Skrolla ned för att påbörja resan",
+        scrollIndicator: "Skrolla ned för att påbörja resan"
       },
 
       storySection: {
@@ -725,7 +726,7 @@ Detta ramverk strävar efter att bevara både individuellt ansvar och absolut r�
           "Varje människa når till slut ett ögonblick av tystnad när de störande intrycken försvinner – och de djupaste frågorna äntligen kommer upp till ytan.",
 
         ending: "Detta tåg är planeten jorden,",
-        ending2: "och resan är ditt eget liv.",
+        ending2: "och resan är ditt eget liv."
       },
 
       coreQuestions: {
@@ -736,7 +737,7 @@ Detta ramverk strävar efter att bevara både individuellt ansvar och absolut r�
 
         philosophicalDiscussionTitle: "Filosofisk diskussion",
 
-        referencesTitle: "Referenser",
+        referencesTitle: "Referenser"
       },
 
       futureResearch: {
@@ -764,15 +765,15 @@ Detta ramverk strävar efter att bevara både individuellt ansvar och absolut r�
           "Mänsklig natur",
           "Mening",
           "Civilisation",
-          "Etik",
+          "Etik"
         ],
 
-        footer: "Nya avsnitt läggs till snart",
+        footer: "Nya avsnitt läggs till snart"
       },
 
       imageAlt: {
-        hero: "Religioner jämförda",
-      },
-    },
-  },
+        hero: "Religioner jämförda"
+      }
+    }
+  }
 };

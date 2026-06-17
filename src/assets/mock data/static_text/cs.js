@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmizi",
           abudawood: "Abú Dáwúd",
           nasai: "Nasáí",
-          ibnmajah: "Ibn Mádža",
-        },
-      },
+          ibnmajah: "Ibn Mádža"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Současný jazyk zatím není podporován",
       msg: "Tento jazyk momentálně není podporován v databázi hadísů.",
       description:
-        "Angličtina byla automaticky vybrána jako náhradní jazyk, abyste mohli nadále bez problémů vyhledávat a procházet hadísy. Můžete také vyzkoušet Pokročilý režim pro širší vícejazyčnou podporu a lepší výsledky.",
+        "Angličtina byla automaticky vybrána jako náhradní jazyk, abyste mohli nadále bez problémů vyhledávat a procházet hadísy. Můžete také vyzkoušet Pokročilý režim pro širší vícejazyčnou podporu a lepší výsledky."
     },
 
     initialPlaceholder:
       "Vyhledejte hadís pro zobrazení detailů, jako je hodnocení, vypravěči a odkazy",
 
     loading: {
-      label: "Načítání hadísů...",
+      label: "Načítání hadísů..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Odkazy",
         referenceLabel: "Odkaz",
         inBookReference: "Odkaz v knize",
-        arabicReference: "Arabský odkaz",
-      },
+        arabicReference: "Arabský odkaz"
+      }
     },
 
     emptyState: "Nebyly nalezeny žádné hadísy",
 
     pagination: {
       prev: "Předchozí",
-      next: "Další",
-    },
+      next: "Další"
+    }
   },
 
   switch: {
     title: {
       advanced: "Pokročilý režim",
-      normal: "Normální režim",
+      normal: "Normální režim"
     },
 
     description: {
       advanced: "Sémantické vyhledávání s hlubším porozuměním",
-      normal: "Rychlé filtrové vyhledávání",
-    },
+      normal: "Rychlé filtrové vyhledávání"
+    }
   },
 
   navbar: {
@@ -75,18 +75,18 @@ export default {
         islamicHistory: "Islámská historie",
         prayerInIslam: "Modlitba v islámu",
         womenInIslam: "Ženy v islámu",
-        purification: "Očištění a omytí",
+        purification: "Očištění a omytí"
       },
 
       learn: "Učit se",
       learnNested: {
         quranTajweed: "Učit se Korán a tajwíd",
-        arabic: "Učit se arabštinu",
+        arabic: "Učit se arabštinu"
       },
 
       dashboard: "Panel",
-      aiAssistant: "AI asistent",
-    },
+      aiAssistant: "AI asistent"
+    }
   },
   hero: {
     // translations/heroTexts.js
@@ -94,7 +94,7 @@ export default {
     title: {
       explore: "Objevujte islám s",
       clarity: "Jasností",
-      peace: "& Mírem",
+      peace: "& Mírem"
     },
 
     description:
@@ -103,25 +103,25 @@ export default {
     actions: {
       introductionToIslam: "Poznejte islám",
       islamQA: "Islám otázky a odpovědi (AI asistent)",
-      continueWebsite: "Pokračovat na web",
-    },
+      continueWebsite: "Pokračovat na web"
+    }
   },
   learning: {
     quran: {
       title: "Učte se Korán a Tadžwíd",
       subtitle:
-        "Zlepšete svou recitaci Koránu a pochopte pravidla Tadžwídu krok za krokem.",
+        "Zlepšete svou recitaci Koránu a pochopte pravidla Tadžwídu krok za krokem."
     },
     arabic: {
       title: "Učte se arabsky",
       subtitle:
-        "Rozvíjejte své znalosti arabského jazyka prostřednictvím jasných a strukturovaných lekcí.",
+        "Rozvíjejte své znalosti arabského jazyka prostřednictvím jasných a strukturovaných lekcí."
     },
     default: {
       title: "Sekce vzdělávání",
       subtitle:
-        "Prozkoumejte vzdělávací obsah navržený k posílení vašich znalostí a porozumění.",
-    },
+        "Prozkoumejte vzdělávací obsah navržený k posílení vašich znalostí a porozumění."
+    }
   },
   explore: {
     searchBar: {
@@ -131,13 +131,13 @@ export default {
 
       placeholder: "Příklad: hadís o laskavosti k rodičům",
 
-      button: "Hledat",
+      button: "Hledat"
     },
 
     header: {
       title: "Knihovna vyhledávání hadísů",
       subtitle:
-        "Okamžitě objevujte autentické hadísy v moderním čtecím prostředí.",
+        "Okamžitě objevujte autentické hadísy v moderním čtecím prostředí."
     },
 
     content: {
@@ -145,43 +145,43 @@ export default {
         "Objevte autentické sbírky hadísů pomocí výkonného vyhledávání",
 
       loading: {
-        label: "Vyhledávání hadísů...",
+        label: "Vyhledávání hadísů..."
       },
 
       error: {
         title: "Nelze načíst hadís",
         message:
-          "V tuto chvíli se nepodařilo načíst tradice. Zkontrolujte připojení a zkuste to znovu.",
+          "V tuto chvíli se nepodařilo načíst tradice. Zkontrolujte připojení a zkuste to znovu."
       },
 
       empty: {
-        title: "Žádné odpovídající hadísy nenalezeny",
+        title: "Žádné odpovídající hadísy nenalezeny"
       },
 
       card: {
         reference: "Odkaz na hadís",
-        readMore: "Přečíst celý hadís",
-      },
-    },
+        readMore: "Přečíst celý hadís"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Aktuality muslimské komunity",
-      subtitle: "Buďte informováni o důležitých zprávách z muslimského světa",
+      subtitle: "Buďte informováni o důležitých zprávách z muslimského světa"
     },
 
     prayer: {
       title: "Odpočet do modlitby",
       subtitle: "Připravte se na další modlitbu",
       button: "Zobrazit časy modliteb",
-      nextPrayerLabel: "Další modlitba:",
+      nextPrayerLabel: "Další modlitba:"
     },
 
     athkar: {
       title: "Ranní a večerní azkary",
       subtitle: "Každodenní připomínky pro spojení srdce",
-      button: "Zobrazit více azkarů",
+      button: "Zobrazit více azkarů"
     },
 
     qibla: {
@@ -194,8 +194,8 @@ export default {
       warning:
         "Pokud zařízení nepodporuje orientační senzory, může být přesnost kompasu snížena.",
 
-      errorTitle: "Přístup zamítnut",
-    },
+      errorTitle: "Přístup zamítnut"
+    }
   },
 
   prayers: {
@@ -203,7 +203,7 @@ export default {
 
     header: {
       title: "Časy modliteb",
-      subtitle: "Každodenní okamžik spojení s vaším Stvořitelem",
+      subtitle: "Každodenní okamžik spojení s vaším Stvořitelem"
     },
 
     times: {
@@ -211,7 +211,7 @@ export default {
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
 
     qibla: {
@@ -219,49 +219,49 @@ export default {
       warning: "Pokud OS nepodporuje orientaci, ovlivní to výpočty kompasu.",
       errorTitle: "Přístup zamítnut",
       enableLocation: "Povolit polohu",
-      refreshLocation: "Obnovit směr kibla",
+      refreshLocation: "Obnovit směr kibla"
     },
 
     list: {
-      warning: "Časy se mohou mírně lišit podle metody výpočtu.",
-    },
+      warning: "Časy se mohou mírně lišit podle metody výpočtu."
+    }
   },
 
   quran: {
     header: {
       title: "Korán",
-      subtitle: "Váš každodenní společník pro recitaci a zamyšlení",
+      subtitle: "Váš každodenní společník pro recitaci a zamyšlení"
     },
 
     search: {
       noResultTitle: "Žádná data",
-      noResultMessage: "Žádná data k zobrazení",
-    },
+      noResultMessage: "Žádná data k zobrazení"
+    }
   },
 
   athkar: {
     title: "Denní vzpomínání",
-    subtitle: "Udržujte pravidelnost v denním dhikru a zamyšlení",
+    subtitle: "Udržujte pravidelnost v denním dhikru a zamyšlení"
   },
 
   ai: {
     header: {
       title: "Globální islámský AI asistent",
       subtitle:
-        "Získejte jasné islámské odpovědi založené na Koránu, sunně a důvěryhodných učencích",
+        "Získejte jasné islámské odpovědi založené na Koránu, sunně a důvěryhodných učencích"
     },
 
     loading: {
-      label: "Načítání...",
+      label: "Načítání..."
     },
 
     error: {
       title: "Dosažen limit požadavků",
-      message: "Služba je momentálně nedostupná. Zkuste to prosím později.",
+      message: "Služba je momentálně nedostupná. Zkuste to prosím později."
     },
 
     input: {
-      placeholder: "Zeptejte se na islám...",
+      placeholder: "Zeptejte se na islám..."
     },
 
     suggestions: [
@@ -271,28 +271,28 @@ export default {
       "Mohu se modlit při cestování?",
       "Je parfém povolen během modlitby?",
       "Co ruší modlitbu?",
-      "Odkládání modlitby kvůli práci",
+      "Odkládání modlitby kvůli práci"
     ],
 
     footer: {
       disclaimer:
         "Tento AI asistent poskytuje odpovědi založené na důvěryhodných zdrojích znalostí, včetně islámských referencí a ověřených vzdělávacích materiálů.",
 
-      note: "Odpovědi slouží pouze pro informační účely a nenahrazují názor učenců, kde je to potřeba.",
-    },
+      note: "Odpovědi slouží pouze pro informační účely a nenahrazují názor učenců, kde je to potřeba."
+    }
   },
 
   footer: {
     disclaimer:
       "Veškerý obsah pochází z původních důvěryhodných zdrojů. Zpětná vazba a hlášení chyb jsou vítány.",
 
-    tagline: "Vytvořeno s péčí pro autentický islámský obsah",
+    tagline: "Vytvořeno s péčí pro autentický islámský obsah"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadís",
-      backButton: "Zpět",
+      backButton: "Zpět"
     },
 
     sections: {
@@ -300,8 +300,8 @@ export default {
       arabicText: "Arabský text",
       explanation: "Vysvětlení",
       authentication: "Autenticita",
-      lessons: "Přínosy a ponaučení",
-    },
+      lessons: "Přínosy a ponaučení"
+    }
   },
   other: {
     part: "Část",
@@ -309,12 +309,12 @@ export default {
     verse: "Verš",
     chapter: "Kapitola",
     page: "Stránka",
-    breakingNews: "Nejnovější zprávy",
+    breakingNews: "Nejnovější zprávy"
   },
   dailyRemined: {
     title: "Světlo Dne",
     subtitle:
-      "Zastavte se a zamyslete se nad veršem a hadísem vybranými pro váš den.",
+      "Zastavte se a zamyslete se nad veršem a hadísem vybranými pro váš den."
   },
   baseFooter: {
     contact: {
@@ -322,16 +322,17 @@ export default {
       name: "Vaše jméno",
       email: "Váš e-mail",
       msg: "Vaše zpráva",
-      sendMsg: "Odeslat zprávu",
+      sendMsg: "Odeslat zprávu"
     },
     followUs: "Sledujte nás",
     QA: "Rychlý přístup",
     logoB:
       "Korán, Hadísy, časy modliteb, AI asistent a každodenní islámské nástroje—all na jedné moderní platformě.",
     whatsapp: "Chat na WhatsApp",
-    rsr: "Všechna práva vyhrazena",
+    rsr: "Všechna práva vyhrazena"
   },
   compareRelg: {
+    note: `Tato stránka představuje srovnávací přehled hlavních světových náboženství. Z islámské perspektivy Korán potvrzuje, že dřívější božská zjevení byla seslána dřívějším národům, avšak v průběhu času prošla lidskými úpravami (tahríf). Korán uvádí: „A jmatrix jsme to My, kdo seslal Připomenutí, a My nad ním jistě budeme bdít“ (15:9). Tato stránka zkoumá tyto rozdíly ve světle historických a textových důkazů.`,
     mainTitle: "Racionální cesta napříč náboženstvími",
     headerTitle: "Otázky, které definují lidskou existenci",
     story: `
@@ -394,8 +395,8 @@ V hinduistických tradicích, které přijímají božské inkarnace a fyzická 
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -415,8 +416,8 @@ Navíc některé pasáže používají antropomorfní jazyk, například že Bů
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -435,8 +436,8 @@ Problém nastává, když se v jedné osobě spojuje plná božskost a plná lid
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -468,10 +469,10 @@ Z islámské filozofické perspektivy toto pojetí usiluje o zachování absolut
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -505,8 +506,8 @@ Také se uvádí, že důraz na odříkání může být v rozporu s přirozený
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -526,8 +527,8 @@ Někteří učenci také diskutují o redakci a sestavování Tóry v průběhu 
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -547,8 +548,8 @@ Kritici také tvrdí, že křesťanství více zdůrazňuje duchovní spásu ne�
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -578,10 +579,10 @@ Islámské právo (šaría) je prezentováno jako komplexní systém etiky, prá
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -611,8 +612,8 @@ Kritici zpochybňují spravedlnost systému, kde člověk trpí bez paměti na s
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -629,8 +630,8 @@ Kritici tvrdí, že bez posmrtné spravedlnosti je morálka relativní.
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -647,8 +648,8 @@ Kritici zpochybňují spravedlnost spásy založené na víře.
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -670,11 +671,11 @@ Důraz je na absolutní spravedlnost a odpovědnost.
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -686,7 +687,7 @@ Důraz je na absolutní spravedlnost a odpovědnost.
         subtitleHighlight:
           "Stvořitele, smysl existence, morálku a posmrtný život.",
 
-        scrollIndicator: "Posuň pro začátek cesty",
+        scrollIndicator: "Posuň pro začátek cesty"
       },
 
       storySection: {
@@ -699,7 +700,7 @@ Důraz je na absolutní spravedlnost a odpovědnost.
           "Každý člověk jednou dospěje k tichu, kde mizí rozptýlení a objevují se otázky.",
 
         ending: "Ten vlak je planeta Země,",
-        ending2: "a cesta je tvůj život.",
+        ending2: "a cesta je tvůj život."
       },
 
       coreQuestions: {
@@ -710,7 +711,7 @@ Důraz je na absolutní spravedlnost a odpovědnost.
 
         philosophicalDiscussionTitle: "Filozofická diskuse",
 
-        referencesTitle: "Reference",
+        referencesTitle: "Reference"
       },
 
       futureResearch: {
@@ -737,15 +738,15 @@ Důraz je na absolutní spravedlnost a odpovědnost.
           "Lidská přirozenost",
           "Smysl",
           "Civilizace",
-          "Etika",
+          "Etika"
         ],
 
-        footer: "Nové sekce budou brzy přidány",
+        footer: "Nové sekce budou brzy přidány"
       },
 
       imageAlt: {
-        hero: "Srovnání náboženství",
-      },
-    },
-  },
+        hero: "Srovnání náboženství"
+      }
+    }
+  }
 };

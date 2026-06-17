@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmizi",
           abudawood: "Abu Dáúd",
           nasai: "Naszaí",
-          ibnmajah: "Ibn Mádzsa",
-        },
-      },
+          ibnmajah: "Ibn Mádzsa"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "A jelenlegi nyelv még nem támogatott",
       msg: "Ez a nyelv jelenleg nem támogatott a hadísz adatbázisban.",
       description:
-        "Az angol nyelv automatikusan ki lett választva tartalék nyelvként, hogy továbbra is zavartalanul tudj hadíszokat keresni és böngészni. Kipróbálhatod a Speciális módot is a szélesebb többnyelvű támogatás és jobb találatok érdekében.",
+        "Az angol nyelv automatikusan ki lett választva tartalék nyelvként, hogy továbbra is zavartalanul tudj hadíszokat keresni és böngészni. Kipróbálhatod a Speciális módot is a szélesebb többnyelvű támogatás és jobb találatok érdekében."
     },
 
     initialPlaceholder:
       "Keress hadíszt a részletek megtekintéséhez, például minősítés, közvetítők és hivatkozások",
 
     loading: {
-      label: "Hadíszok betöltése...",
+      label: "Hadíszok betöltése..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Hivatkozások",
         referenceLabel: "Hivatkozás",
         inBookReference: "Könyvön belüli hivatkozás",
-        arabicReference: "Arab hivatkozás",
-      },
+        arabicReference: "Arab hivatkozás"
+      }
     },
 
     emptyState: "Nem található hadísz",
 
     pagination: {
       prev: "Előző",
-      next: "Következő",
-    },
+      next: "Következő"
+    }
   },
 
   switch: {
     title: {
       advanced: "Speciális mód",
-      normal: "Normál mód",
+      normal: "Normál mód"
     },
 
     description: {
       advanced: "Szemantikus keresés mélyebb megértéssel",
-      normal: "Gyors, szűrőkön alapuló keresés",
-    },
+      normal: "Gyors, szűrőkön alapuló keresés"
+    }
   },
 
   navbar: {
@@ -75,24 +75,24 @@ export default {
         islamicHistory: "Iszlám történelem",
         prayerInIslam: "Imádság az iszlámban",
         womenInIslam: "Nők az iszlámban",
-        purification: "Tisztulás és mosakodás",
+        purification: "Tisztulás és mosakodás"
       },
 
       learn: "Tanulás",
       learnNested: {
         quranTajweed: "Korán és tajvíd tanulás",
-        arabic: "Arab nyelv tanulás",
+        arabic: "Arab nyelv tanulás"
       },
 
       dashboard: "Vezérlőpult",
-      aiAssistant: "AI asszisztens",
-    },
+      aiAssistant: "AI asszisztens"
+    }
   },
   hero: {
     title: {
       explore: "Fedezd fel az iszlámot",
       clarity: "tisztán",
-      peace: "& békével",
+      peace: "& békével"
     },
 
     description:
@@ -101,25 +101,25 @@ export default {
     actions: {
       introductionToIslam: "Ismerd meg az iszlámot",
       islamQA: "Iszlám Kérdések és Válaszok (AI asszisztens)",
-      continueWebsite: "Tovább a weboldalra",
-    },
+      continueWebsite: "Tovább a weboldalra"
+    }
   },
   learning: {
     quran: {
       title: "Korán és Tadzsvid tanulása",
       subtitle:
-        "Fejleszd a Korán recitálását, és értsd meg a Tadzsvid szabályait lépésről lépésre.",
+        "Fejleszd a Korán recitálását, és értsd meg a Tadzsvid szabályait lépésről lépésre."
     },
     arabic: {
       title: "Arab nyelv tanulása",
       subtitle:
-        "Fejleszd arab nyelvi készségeidet világos és strukturált leckékkel.",
+        "Fejleszd arab nyelvi készségeidet világos és strukturált leckékkel."
     },
     default: {
       title: "Tanulási szekció",
       subtitle:
-        "Fedezz fel oktatási tartalmakat, amelyek tudásod és megértésed erősítésére készültek.",
-    },
+        "Fedezz fel oktatási tartalmakat, amelyek tudásod és megértésed erősítésére készültek."
+    }
   },
   explore: {
     searchBar: {
@@ -130,13 +130,12 @@ export default {
 
       placeholder: "Példa: hadísz a szülőkkel való kedvességről",
 
-      button: "Keresés",
+      button: "Keresés"
     },
 
     header: {
       title: "Hadísz kereső könyvtár",
-      subtitle:
-        "Fedezd fel az autentikus hadíszokat modern olvasási élménnyel.",
+      subtitle: "Fedezd fel az autentikus hadíszokat modern olvasási élménnyel."
     },
 
     content: {
@@ -144,43 +143,43 @@ export default {
         "Fedezd fel az autentikus hadísz gyűjteményeket erőteljes kereséssel",
 
       loading: {
-        label: "Hadísz gyűjtemények keresése...",
+        label: "Hadísz gyűjtemények keresése..."
       },
 
       error: {
         title: "Nem sikerült betölteni a hadíszokat",
         message:
-          "Jelenleg nem tudtuk lekérni a narrációkat. Ellenőrizd a kapcsolatot és próbáld újra.",
+          "Jelenleg nem tudtuk lekérni a narrációkat. Ellenőrizd a kapcsolatot és próbáld újra."
       },
 
       empty: {
-        title: "Nincs találat",
+        title: "Nincs találat"
       },
 
       card: {
         reference: "Hadísz hivatkozás",
-        readMore: "Teljes hadísz olvasása",
-      },
-    },
+        readMore: "Teljes hadísz olvasása"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Muszlim közösségi hírek",
-      subtitle: "Maradj naprakész a muszlim világból érkező fontos hírekkel",
+      subtitle: "Maradj naprakész a muszlim világból érkező fontos hírekkel"
     },
 
     prayer: {
       title: "Imaidő visszaszámlálás",
       subtitle: "Készülj fel a következő imára",
       button: "Imaidők megtekintése",
-      nextPrayerLabel: "Következő ima:",
+      nextPrayerLabel: "Következő ima:"
     },
 
     athkar: {
       title: "Reggeli és esti zikr",
       subtitle: "Napi emlékezés a szív kapcsolatának fenntartására",
-      button: "További zikr megtekintése",
+      button: "További zikr megtekintése"
     },
 
     qibla: {
@@ -193,22 +192,22 @@ export default {
       warning:
         "Ha az eszköz nem támogatja az orientációs szenzorokat, az iránytű pontossága csökkenhet.",
 
-      errorTitle: "Engedély megtagadva",
-    },
+      errorTitle: "Engedély megtagadva"
+    }
   },
 
   prayers: {
     nextLabel: "Következő ima:",
     header: {
       title: "Imádkozási idők",
-      subtitle: "Napi pillanat a Teremtőddel való kapcsolatra",
+      subtitle: "Napi pillanat a Teremtőddel való kapcsolatra"
     },
     times: {
       Fajr: "Fadzsr",
       Dhuhr: "Duhur",
       Asr: "Aszr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
     qibla: {
       loading: "Hely meghatározása...",
@@ -216,51 +215,51 @@ export default {
         "Ha az operációs rendszer nem támogatja az orientációt, az befolyásolja az iránytű számítását.",
       errorTitle: "Engedély megtagadva",
       enableLocation: "Hely engedélyezése",
-      refreshLocation: "Kibla irány frissítése",
+      refreshLocation: "Kibla irány frissítése"
     },
 
     list: {
       warning:
-        "Az idők kis mértékben eltérhetnek a számítási módszertől függően.",
-    },
+        "Az idők kis mértékben eltérhetnek a számítási módszertől függően."
+    }
   },
 
   quran: {
     header: {
       title: "Korán",
-      subtitle: "Napi társad az olvasáshoz és elmélkedéshez",
+      subtitle: "Napi társad az olvasáshoz és elmélkedéshez"
     },
 
     search: {
       noResultTitle: "Nincs adat",
-      noResultMessage: "Nincs megjeleníthető adat",
-    },
+      noResultMessage: "Nincs megjeleníthető adat"
+    }
   },
 
   athkar: {
     title: "Napi emlékezések",
-    subtitle: "Legyél következetes a napi emlékezésben és elmélkedésben",
+    subtitle: "Legyél következetes a napi emlékezésben és elmélkedésben"
   },
 
   ai: {
     header: {
       title: "Globális iszlám AI asszisztens",
       subtitle:
-        "Világos iszlám válaszok a Korán, Szunna és megbízható tudás alapján",
+        "Világos iszlám válaszok a Korán, Szunna és megbízható tudás alapján"
     },
 
     loading: {
-      label: "Betöltés...",
+      label: "Betöltés..."
     },
 
     error: {
       title: "Elérted a kéréslimitet",
       message:
-        "Jelenleg nem érhető el a tudás szolgáltatás. Próbáld újra később.",
+        "Jelenleg nem érhető el a tudás szolgáltatás. Próbáld újra később."
     },
 
     input: {
-      placeholder: "Tegyél fel egy kérdést az iszlámról...",
+      placeholder: "Tegyél fel egy kérdést az iszlámról..."
     },
 
     suggestions: [
@@ -270,28 +269,28 @@ export default {
       "Imádkozhatok utazás közben?",
       "Használhatok parfümöt imádság közben?",
       "Mi érvényteleníti az imát?",
-      "Imák késleltetése munka miatt",
+      "Imák késleltetése munka miatt"
     ],
 
     footer: {
       disclaimer:
         "Az AI asszisztens megbízható és ellenőrzött tudásforrásokon alapuló válaszokat nyújt, beleértve iszlám hivatkozásokat és oktatási anyagokat.",
 
-      note: "A válaszok tájékoztató jellegűek, és nem helyettesítik a tudósok tanácsát.",
-    },
+      note: "A válaszok tájékoztató jellegűek, és nem helyettesítik a tudósok tanácsát."
+    }
   },
 
   footer: {
     disclaimer:
       "Minden megjelenített tartalom eredeti, megbízható forrásokból származik. Visszajelzést és hibajelentést szívesen fogadunk.",
 
-    tagline: "Gondosan építve hiteles iszlám tartalom szolgálatára",
+    tagline: "Gondosan építve hiteles iszlám tartalom szolgálatára"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadísz",
-      backButton: "Vissza",
+      backButton: "Vissza"
     },
 
     sections: {
@@ -299,8 +298,8 @@ export default {
       arabicText: "Arab szöveg",
       explanation: "Magyarázat",
       authentication: "Hitelesség",
-      lessons: "Tanulságok és előnyök",
-    },
+      lessons: "Tanulságok és előnyök"
+    }
   },
   other: {
     part: "Rész",
@@ -308,12 +307,12 @@ export default {
     verse: "Vers",
     chapter: "Fejezet",
     page: "Oldal",
-    breakingNews: "Friss hírek",
+    breakingNews: "Friss hírek"
   },
   dailyRemined: {
     title: "A Mai Nap Fénye",
     subtitle:
-      "Állj meg egy pillanatra, és gondolkodj el egy versen és hadíszon, amelyet a napodra választottak.",
+      "Állj meg egy pillanatra, és gondolkodj el egy versen és hadíszon, amelyet a napodra választottak."
   },
   baseFooter: {
     contact: {
@@ -321,16 +320,17 @@ export default {
       name: "Neved",
       email: "Email címed",
       msg: "Üzeneted",
-      sendMsg: "Üzenet küldése",
+      sendMsg: "Üzenet küldése"
     },
     followUs: "Kövess minket",
     QA: "Gyors elérés",
     logoB:
       "Korán, Hadísz, imaidők, AI asszisztens és napi iszlám eszközök—all egy modern platformon.",
     whatsapp: "Chat WhatsAppon",
-    rsr: "Minden jog fenntartva",
+    rsr: "Minden jog fenntartva"
   },
   compareRelg: {
+    note: `Ez az oldal a világ főbb vallásainak összehasonlító áttekintését mutatja be. Iszlám nézőpontból a Korán megerősíti, hogy a korábbi isteni kinyilatkoztatásokat a korábbi nemzetekhez küldték, ám az idők folyamán emberi változtatásokon (tahríf) mentek keresztül. A Korán kijelenti: „Bizony, Mi bocsátottuk le az Emlékeztetőt (a Koránt), és bizony, Mi vagyunk az Ő örzői” (15:9). Ez az oldal e különbségeket vizsgálja meg a történelmi és szöveges bizonyítékok fényében.`,
     mainTitle: "Racionális utazás a vallások között",
     headerTitle: "Az emberi létezést meghatározó kérdések",
     story: `
@@ -393,8 +393,8 @@ Azokban a hindu hagyományokban, amelyek elfogadják az isteni megtestesülést 
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -414,8 +414,8 @@ Ezenkívül egyes szakaszok nagyon emberi nyelvezetet használnak Isten leírás
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -434,8 +434,8 @@ A kihívás akkor jelentkezik, amikor a teljes istenség és a teljes emberség 
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -467,10 +467,10 @@ Iszlám filozófiai szempontból ez a megértés az abszolút transzcendencia me
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -504,8 +504,8 @@ Néhányan azzal is érvelnek, hogy a világi élettől való elszakadásra, a s
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -525,8 +525,8 @@ A szövegkritika szempontjából egyes tudósok – köztük Richard Elliott Fri
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -546,8 +546,8 @@ A kritikusok azzal is érvelnek, hogy a kereszténység történelmileg nagyobb 
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -579,10 +579,10 @@ Az iszlám törvényt (Saría) szintén átfogó etikai és jogi keretként muta
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -614,8 +614,8 @@ Ebből a perspektívából a tudatos emlék nélküli felelősség elszakadhat a
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -634,8 +634,8 @@ A szekuláris etika támogatói azonban azzal érvelnek, hogy az erkölcs a túl
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -654,8 +654,8 @@ A keresztény teológusok gyakran azt válaszolják, hogy az üdvösség őszint
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -693,11 +693,11 @@ Ez a keret arra törekszik, hogy megőrizze az egyéni felelősséget és az abs
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -709,7 +709,7 @@ Ez a keret arra törekszik, hogy megőrizze az egyéni felelősséget és az abs
         subtitleHighlight:
           "a Teremtő, a létezés célja, az erkölcs és mi vár ránk a halál után.",
 
-        scrollIndicator: "Görgessen le az utazás megkezdéséhez",
+        scrollIndicator: "Görgessen le az utazás megkezdéséhez"
       },
 
       storySection: {
@@ -722,7 +722,7 @@ Ez a keret arra törekszik, hogy megőrizze az egyéni felelősséget és az abs
           "Minden ember végül eljut a csend egy olyan pillanatához, amikor az elterelő tényezők elhalványulnak – és a legmélyebb kérdések végül a felszínre kerülnek.",
 
         ending: "Ez a vonat a Föld bolygó,",
-        ending2: "az utazás pedig az ön élete.",
+        ending2: "az utazás pedig az ön élete."
       },
 
       coreQuestions: {
@@ -733,7 +733,7 @@ Ez a keret arra törekszik, hogy megőrizze az egyéni felelősséget és az abs
 
         philosophicalDiscussionTitle: "Filozófiai vita",
 
-        referencesTitle: "Hivatkozások",
+        referencesTitle: "Hivatkozások"
       },
 
       futureResearch: {
@@ -761,15 +761,15 @@ Ez a keret arra törekszik, hogy megőrizze az egyéni felelősséget és az abs
           "Emberi természet",
           "Értelem",
           "Civilizációk",
-          "Etika",
+          "Etika"
         ],
 
-        footer: "Új szakaszok hamarosan hozzáadásra kerülnek",
+        footer: "Új szakaszok hamarosan hozzáadásra kerülnek"
       },
 
       imageAlt: {
-        hero: "Vallások összehasonlítása",
-      },
-    },
-  },
+        hero: "Vallások összehasonlítása"
+      }
+    }
+  }
 };

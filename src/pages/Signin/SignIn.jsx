@@ -24,24 +24,23 @@ function SignIn() {
     window.scrollTo(0, 0);
   }, []);
   return (
-    <div className="bg-black/10">
-      {/* Animated Background */}
-      <div className="absolute inset-0 -z-20 ">
-        <StyledBackground theme="cleanDaylight" />
-      </div>
-      <div className="w-full h-fit">
+    <div className="min-h-screen bg-black/10">
+      {/* Navbar */}
+      <div className="w-full">
         <Navbar
           logo={
             <img
-              className="h-14 md:h-16 lg:h-15 w-auto object-contain transition-all duration-300 hover:scale-105"
+              className="h-14 md:h-16 w-auto object-contain"
               src={logo}
+              alt="logo"
             />
           }
           languageSelector={
             <SelectInput
-              data={languages.map((item) => {
-                return { key: item.code, label: item.name };
-              })}
+              data={languages.map((item) => ({
+                key: item.code,
+                label: item.name,
+              }))}
               value={value}
               theme="subtle"
               onChange={handleLanguageChange}
@@ -50,8 +49,10 @@ function SignIn() {
           }
         />
       </div>
-      <div className="min-h-screen flex items-center justify-center ">
-        <div className="w-full max-w-md bg-white/20 rounded-2xl shadow-xl p-8">
+
+      {/* Content */}
+      <div className="flex min-h-[calc(100vh-80px)] items-center justify-center px-4">
+        <div className="w-full max-w-md bg-white/80 rounded-xl shadow-md p-6">
           {/* Header */}
           <div className="mb-6 text-center">
             <h1 className="text-2xl font-bold text-gray-800">Sign In</h1>
@@ -66,12 +67,13 @@ function SignIn() {
               <Toast
                 allowClose={false}
                 theme="error"
-                title="Wrong Credintals"
+                title="Wrong Credentials"
                 msg={error.error}
               />
             )}
+
             {/* Username */}
-            <div className="flex items-center border rounded-lg px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500">
+            <div className="flex items-center border rounded-lg px-3 py-2 focus-within:ring-1 focus-within:ring-blue-400">
               <MdOutlineEmail className="text-gray-400 mr-2 text-lg" />
               <input
                 className="w-full outline-none text-sm"
@@ -82,7 +84,7 @@ function SignIn() {
             </div>
 
             {/* Password */}
-            <div className="flex items-center border rounded-lg px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500">
+            <div className="flex items-center border rounded-lg px-3 py-2 focus-within:ring-1 focus-within:ring-blue-400">
               <FiLock className="text-gray-400 mr-2 text-lg" />
               <input
                 type="password"
@@ -97,8 +99,8 @@ function SignIn() {
           {/* Button */}
           <Button
             disabled={loaderes.loading}
-            onClick={() => handleres.handleSignIn()}
-            fullWidth={true}
+            onClick={handleres.handleSignIn}
+            fullWidth
             size="md"
             theme="primary"
           >

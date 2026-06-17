@@ -11,22 +11,22 @@ export default {
           tirmidhi: "提尔密济",
           abudawood: "艾布·达伍德",
           nasai: "奈萨仪",
-          ibnmajah: "伊本·马哲",
-        },
-      },
+          ibnmajah: "伊本·马哲"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "当前语言暂未受支持",
       msg: "该语言目前尚未被圣训数据库支持。",
       description:
-        "系统已自动选择英语作为备用语言，以便您仍然可以顺畅地搜索和浏览圣训。您还可以尝试高级模式，以获得更广泛的多语言支持和更好的搜索结果。",
+        "系统已自动选择英语作为备用语言，以便您仍然可以顺畅地搜索和浏览圣训。您还可以尝试高级模式，以获得更广泛的多语言支持和更好的搜索结果。"
     },
 
     initialPlaceholder: "搜索圣训以查看等级、传述者和参考信息等详细内容",
 
     loading: {
-      label: "正在加载圣训...",
+      label: "正在加载圣训..."
     },
 
     hadithCard: {
@@ -38,28 +38,28 @@ export default {
         referencesTitle: "参考资料",
         referenceLabel: "参考",
         inBookReference: "书中参考",
-        arabicReference: "阿拉伯语参考",
-      },
+        arabicReference: "阿拉伯语参考"
+      }
     },
 
     emptyState: "未找到圣训",
 
     pagination: {
       prev: "上一页",
-      next: "下一页",
-    },
+      next: "下一页"
+    }
   },
 
   switch: {
     title: {
       advanced: "高级模式",
-      normal: "普通模式",
+      normal: "普通模式"
     },
 
     description: {
       advanced: "具有更深层理解的语义搜索",
-      normal: "基于筛选条件的快速搜索",
-    },
+      normal: "基于筛选条件的快速搜索"
+    }
   },
 
   navbar: {
@@ -74,19 +74,19 @@ export default {
         islamicHistory: "伊斯兰历史",
         prayerInIslam: "伊斯兰中的礼拜",
         womenInIslam: "伊斯兰中的女性",
-        purification: "净化与小净",
+        purification: "净化与小净"
       },
 
       learn: "学习",
 
       learnNested: {
         quranTajweed: "学习古兰经与诵读规则",
-        arabic: "学习阿拉伯语",
+        arabic: "学习阿拉伯语"
       },
 
       dashboard: "控制面板",
-      aiAssistant: "AI 助手",
-    },
+      aiAssistant: "AI 助手"
+    }
   },
 
   hero: {
@@ -95,7 +95,7 @@ export default {
     title: {
       explore: "与以下一起探索伊斯兰",
       clarity: "清晰",
-      peace: "& 平和",
+      peace: "& 平和"
     },
 
     description:
@@ -104,22 +104,22 @@ export default {
     actions: {
       introductionToIslam: "了解伊斯兰",
       islamQA: "伊斯兰问答（AI助手）",
-      continueWebsite: "继续访问网站",
-    },
+      continueWebsite: "继续访问网站"
+    }
   },
   learning: {
     quran: {
       title: "学习《古兰经》和诵读规则",
-      subtitle: "逐步提高你的《古兰经》诵读能力，并理解诵读规则。",
+      subtitle: "逐步提高你的《古兰经》诵读能力，并理解诵读规则。"
     },
     arabic: {
       title: "学习阿拉伯语",
-      subtitle: "通过清晰且结构化的课程提升你的阿拉伯语能力。",
+      subtitle: "通过清晰且结构化的课程提升你的阿拉伯语能力。"
     },
     default: {
       title: "学习部分",
-      subtitle: "探索旨在增强你的知识和理解的教育内容。",
-    },
+      subtitle: "探索旨在增强你的知识和理解的教育内容。"
+    }
   },
   explore: {
     searchBar: {
@@ -129,54 +129,54 @@ export default {
 
       placeholder: "示例：关于孝敬父母的圣训",
 
-      button: "搜索",
+      button: "搜索"
     },
 
     header: {
       title: "圣训搜索库",
-      subtitle: "以现代阅读体验即时探索真实可靠的圣训。",
+      subtitle: "以现代阅读体验即时探索真实可靠的圣训。"
     },
 
     content: {
       heroTitle: "通过强大搜索发现真实圣训合集",
 
       loading: {
-        label: "正在搜索圣训合集...",
+        label: "正在搜索圣训合集..."
       },
 
       error: {
         title: "无法加载圣训",
-        message: "目前无法获取相关传述，请检查网络连接并重试。",
+        message: "目前无法获取相关传述，请检查网络连接并重试。"
       },
 
       empty: {
-        title: "未找到匹配的圣训",
+        title: "未找到匹配的圣训"
       },
 
       card: {
         reference: "圣训来源",
-        readMore: "阅读完整圣训",
-      },
-    },
+        readMore: "阅读完整圣训"
+      }
+    }
   },
 
   home: {
     news: {
       title: "穆斯林社区动态",
-      subtitle: "了解来自穆斯林世界的重要更新",
+      subtitle: "了解来自穆斯林世界的重要更新"
     },
 
     prayer: {
       title: "礼拜倒计时",
       subtitle: "为下一次礼拜做好准备",
       button: "查看礼拜时间",
-      nextPrayerLabel: "下一次礼拜时间：",
+      nextPrayerLabel: "下一次礼拜时间："
     },
 
     athkar: {
       title: "早晚祈祷词",
       subtitle: "每日记念，使你的心保持连接",
-      button: "查看更多祈祷词",
+      button: "查看更多祈祷词"
     },
 
     qibla: {
@@ -188,8 +188,8 @@ export default {
 
       warning: "如果设备不支持方向传感器，指南针精度可能会受到影响。",
 
-      errorTitle: "权限被拒绝",
-    },
+      errorTitle: "权限被拒绝"
+    }
   },
 
   prayers: {
@@ -197,7 +197,7 @@ export default {
 
     header: {
       title: "礼拜时间",
-      subtitle: "与你的创造者每日连接的时刻",
+      subtitle: "与你的创造者每日连接的时刻"
     },
 
     times: {
@@ -205,7 +205,7 @@ export default {
       Dhuhr: "晌礼",
       Asr: "晡礼",
       Maghrib: "昏礼",
-      Isha: "宵礼",
+      Isha: "宵礼"
     },
 
     qibla: {
@@ -213,48 +213,48 @@ export default {
       warning: "如果系统不支持方向传感器，将影响指南针计算。",
       errorTitle: "权限被拒绝",
       enableLocation: "启用定位",
-      refreshLocation: "刷新朝向方向",
+      refreshLocation: "刷新朝向方向"
     },
 
     list: {
-      warning: "时间可能因计算方式不同而略有差异。",
-    },
+      warning: "时间可能因计算方式不同而略有差异。"
+    }
   },
 
   quran: {
     header: {
       title: "古兰经",
-      subtitle: "你每日诵读与反思的伙伴",
+      subtitle: "你每日诵读与反思的伙伴"
     },
 
     search: {
       noResultTitle: "数据为空",
-      noResultMessage: "没有可显示的数据",
-    },
+      noResultMessage: "没有可显示的数据"
+    }
   },
 
   athkar: {
     title: "每日记念",
-    subtitle: "保持每日记念与反思的坚持",
+    subtitle: "保持每日记念与反思的坚持"
   },
 
   ai: {
     header: {
       title: "全球伊斯兰AI助手",
-      subtitle: "基于《古兰经》、圣训及可靠学者的清晰伊斯兰解答",
+      subtitle: "基于《古兰经》、圣训及可靠学者的清晰伊斯兰解答"
     },
 
     loading: {
-      label: "加载中...",
+      label: "加载中..."
     },
 
     error: {
       title: "请求已达上限",
-      message: "当前无法连接知识服务，请稍后再试。",
+      message: "当前无法连接知识服务，请稍后再试。"
     },
 
     input: {
-      placeholder: "提出关于伊斯兰的问题...",
+      placeholder: "提出关于伊斯兰的问题..."
     },
 
     suggestions: [
@@ -264,28 +264,28 @@ export default {
       "旅行中可以礼拜吗？",
       "礼拜时使用香水是否允许？",
       "什么会使礼拜无效？",
-      "因工作而延迟礼拜的教法判定",
+      "因工作而延迟礼拜的教法判定"
     ],
 
     footer: {
       disclaimer:
         "本AI助手旨在基于可靠且精选的知识来源提供回答，包括伊斯兰参考资料与经过验证的教育内容。",
 
-      note: "回答仅供参考，在必要时不应替代学者的指导。",
-    },
+      note: "回答仅供参考，在必要时不应替代学者的指导。"
+    }
   },
 
   footer: {
     disclaimer:
       "所有展示内容均来源于其原始可靠出处。欢迎反馈或错误报告，以便审核与修正。",
 
-    tagline: "用心打造，服务真实可靠的伊斯兰内容",
+    tagline: "用心打造，服务真实可靠的伊斯兰内容"
   },
 
   hadith: {
     header: {
       hadithLabel: "圣训",
-      backButton: "返回",
+      backButton: "返回"
     },
 
     sections: {
@@ -293,8 +293,8 @@ export default {
       arabicText: "阿拉伯文文本",
       explanation: "解释",
       authentication: "考证",
-      lessons: "益处与教导",
-    },
+      lessons: "益处与教导"
+    }
   },
   other: {
     part: "部分",
@@ -302,11 +302,7 @@ export default {
     verse: "经文",
     chapter: "章节",
     page: "页面",
-    breakingNews: "快讯",
-  },
-  dailyRemined: {
-    title: "今日之光",
-    subtitle: "停下来，反思为你今天精选的经文和圣训。",
+    breakingNews: "快讯"
   },
   baseFooter: {
     contact: {
@@ -314,35 +310,21 @@ export default {
       name: "你的名字",
       email: "你的邮箱",
       msg: "你的信息",
-      sendMsg: "发送信息",
+      sendMsg: "发送信息"
     },
     followUs: "关注我们",
     QA: "快速访问",
     logoB:
       "《古兰经》、圣训、祈祷时间、AI助手和每日伊斯兰工具——全部集成在一个现代平台中。",
     whatsapp: "通过WhatsApp聊天",
-    rsr: "版权所有",
+    rsr: "版权所有"
   },
   dailyRemined: {
     title: "今日之光",
-    subtitle: "停下来，思考为你今天精选的一段经文和圣训。",
-  },
-  baseFooter: {
-    contact: {
-      title: "联系我们",
-      name: "您的姓名",
-      email: "您的邮箱",
-      msg: "您的留言",
-      sendMsg: "发送消息",
-    },
-    followUs: "关注我们",
-    QA: "快速访问",
-    logoB:
-      "古兰经、圣训、礼拜时间、AI 助手以及每日伊斯兰工具—all 集于一个现代化平台。",
-    whatsapp: "通过 WhatsApp 聊天",
-    rsr: "版权所有",
+    subtitle: "停下来，思考为你今天精选的一段经文和圣训。"
   },
   compareRelg: {
+    note: "本页面提供了世界主要宗教 Comparative 的概述。从伊斯兰教的角度来看，《古兰经》确认先前的神圣启示曾被派遣给早期的国家，但随着时间的推移，这些启示经历了人为的篡改（tahrif）。《古兰经》指出：“我确已降示教诲，我确是那教诲的保護者。”（15:9）。本页面将结合历史和文献证据来探讨这些差异。",
     mainTitle: "宗教间的理性之旅",
     headerTitle: "定义人类存在的问题",
     story: `
@@ -405,8 +387,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -426,8 +408,8 @@ export default {
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -446,8 +428,8 @@ export default {
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -479,10 +461,10 @@ export default {
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -516,8 +498,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -537,8 +519,8 @@ export default {
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -558,8 +540,8 @@ export default {
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -591,10 +573,10 @@ export default {
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -626,8 +608,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -646,8 +628,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -666,8 +648,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -705,11 +687,11 @@ export default {
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -720,7 +702,7 @@ export default {
 
         subtitleHighlight: "造物主、存在目的、道德以及死后等待我们的一切。",
 
-        scrollIndicator: "向下滚动开始旅程",
+        scrollIndicator: "向下滚动开始旅程"
       },
 
       storySection: {
@@ -733,7 +715,7 @@ export default {
           "每个人最终都会抵达一个宁静的时刻，当干扰因素消失，最深奥的问题终于浮出水面。",
 
         ending: "这列火车就是地球，",
-        ending2: "而这趟旅程就是你的人生。",
+        ending2: "而这趟旅程就是你的人生。"
       },
 
       coreQuestions: {
@@ -744,7 +726,7 @@ export default {
 
         philosophicalDiscussionTitle: "哲学讨论",
 
-        referencesTitle: "参考资料",
+        referencesTitle: "参考资料"
       },
 
       futureResearch: {
@@ -771,15 +753,15 @@ export default {
           "人性",
           "意义",
           "文明",
-          "伦理学",
+          "伦理学"
         ],
 
-        footer: "新章节即将添加",
+        footer: "新章节即将添加"
       },
 
       imageAlt: {
-        hero: "宗教比较",
-      },
-    },
-  },
+        hero: "宗教比较"
+      }
+    }
+  }
 };

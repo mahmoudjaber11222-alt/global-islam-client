@@ -33,6 +33,10 @@ import { QiblaContext } from "./context/QiblaContext";
 import { QuranContext } from "./context/QuranContext";
 import NewsRSS from "./pages/NewsRSS";
 import CompareR from "./pages/CompareR";
+import LearnCMS from "./pages/Dashboard/LearnCMS";
+import LearnView from "./pages/Dashboard/LearnView";
+import LearnMain from "./pages/Dashboard/LearnMain";
+import QuastionMain from "./pages/Dashboard/QuestionMain";
 function App() {
   return (
     <>
@@ -203,6 +207,8 @@ function App() {
         >
           <Route path="overview" index element={<Overview />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="learn-management-cms" element={<LearnMain />} />
+          <Route path="quastion-management-cms" element={<QuastionMain />} />
         </Route>
       </Routes>
     </>

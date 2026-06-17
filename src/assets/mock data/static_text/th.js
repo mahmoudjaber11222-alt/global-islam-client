@@ -11,16 +11,16 @@ export default {
           tirmidhi: "ติรมีซี",
           abudawood: "อาบูดาวูด",
           nasai: "นะซาอี",
-          ibnmajah: "อิบนุมาญะห์",
-        },
-      },
+          ibnmajah: "อิบนุมาญะห์"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "ภาษาปัจจุบันยังไม่รองรับ",
       msg: "ฐานข้อมูลหะดีษยังไม่รองรับภาษานี้ในขณะนี้",
       description:
-        "ระบบได้เลือกภาษาอังกฤษเป็นค่าเริ่มต้นเพื่อให้คุณสามารถค้นหาและใช้งานต่อได้อย่างราบรื่น คุณสามารถลองโหมดขั้นสูงเพื่อรองรับหลายภาษาได้มากขึ้น",
+        "ระบบได้เลือกภาษาอังกฤษเป็นค่าเริ่มต้นเพื่อให้คุณสามารถค้นหาและใช้งานต่อได้อย่างราบรื่น คุณสามารถลองโหมดขั้นสูงเพื่อรองรับหลายภาษาได้มากขึ้น"
     },
 
     initialPlaceholder:
@@ -36,27 +36,27 @@ export default {
         referencesTitle: "อ้างอิง",
         referenceLabel: "อ้างอิง",
         inBookReference: "อ้างอิงในหนังสือ",
-        arabicReference: "อ้างอิงภาษาอาหรับ",
-      },
+        arabicReference: "อ้างอิงภาษาอาหรับ"
+      }
     },
 
     emptyState: "ไม่พบหะดีษ",
 
     pagination: {
       prev: "ก่อนหน้า",
-      next: "ถัดไป",
-    },
+      next: "ถัดไป"
+    }
   },
 
   switch: {
     title: {
       advanced: "โหมดขั้นสูง",
-      normal: "โหมดปกติ",
+      normal: "โหมดปกติ"
     },
     description: {
       advanced: "การค้นหาเชิงความหมายที่เข้าใจลึกขึ้น",
-      normal: "การค้นหาแบบรวดเร็วด้วยตัวกรอง",
-    },
+      normal: "การค้นหาแบบรวดเร็วด้วยตัวกรอง"
+    }
   },
 
   navbar: {
@@ -70,23 +70,23 @@ export default {
         islamicHistory: "ประวัติศาสตร์อิสลาม",
         prayerInIslam: "การละหมาดในอิสลาม",
         womenInIslam: "สตรีในอิสลาม",
-        purification: "การชำระล้าง",
+        purification: "การชำระล้าง"
       },
       learn: "เรียนรู้",
       learnNested: {
         quranTajweed: "เรียนกุรอานและตัจวีด",
-        arabic: "เรียนภาษาอาหรับ",
+        arabic: "เรียนภาษาอาหรับ"
       },
       dashboard: "แดชบอร์ด",
-      aiAssistant: "ผู้ช่วย AI",
-    },
+      aiAssistant: "ผู้ช่วย AI"
+    }
   },
 
   hero: {
     title: {
       explore: "สำรวจอิสลามด้วย",
       clarity: "ความชัดเจน",
-      peace: "& ความสงบ",
+      peace: "& ความสงบ"
     },
 
     description:
@@ -95,23 +95,23 @@ export default {
     actions: {
       introductionToIslam: "เรียนรู้เกี่ยวกับอิสลาม",
       islamQA: "ถาม-ตอบอิสลาม (ผู้ช่วย AI)",
-      continueWebsite: "เข้าสู่เว็บไซต์",
-    },
+      continueWebsite: "เข้าสู่เว็บไซต์"
+    }
   },
   learning: {
     quran: {
       title: "เรียนอัลกุรอานและตัจวีด",
-      subtitle: "พัฒนาการอ่านอัลกุรอานของคุณและเข้าใจกฎของตัจวีดทีละขั้นตอน",
+      subtitle: "พัฒนาการอ่านอัลกุรอานของคุณและเข้าใจกฎของตัจวีดทีละขั้นตอน"
     },
     arabic: {
       title: "เรียนภาษาอาหรับ",
-      subtitle: "พัฒนาทักษะภาษาอาหรับของคุณผ่านบทเรียนที่ชัดเจนและมีโครงสร้าง",
+      subtitle: "พัฒนาทักษะภาษาอาหรับของคุณผ่านบทเรียนที่ชัดเจนและมีโครงสร้าง"
     },
     default: {
       title: "ส่วนการเรียนรู้",
       subtitle:
-        "สำรวจเนื้อหาด้านการศึกษาที่ออกแบบมาเพื่อเสริมสร้างความรู้และความเข้าใจของคุณ",
-    },
+        "สำรวจเนื้อหาด้านการศึกษาที่ออกแบบมาเพื่อเสริมสร้างความรู้และความเข้าใจของคุณ"
+    }
   },
   explore: {
     searchBar: {
@@ -121,55 +121,55 @@ export default {
 
       placeholder: "ตัวอย่าง: หะดีษเกี่ยวกับความเมตตาต่อพ่อแม่",
 
-      button: "ค้นหา",
+      button: "ค้นหา"
     },
 
     header: {
       title: "คลังค้นหาหะดีษ",
-      subtitle: "สำรวจหะดีษที่ถูกต้องได้ทันทีด้วยประสบการณ์การอ่านสมัยใหม่",
+      subtitle: "สำรวจหะดีษที่ถูกต้องได้ทันทีด้วยประสบการณ์การอ่านสมัยใหม่"
     },
 
     content: {
       heroTitle: "ค้นพบคอลเลกชันหะดีษที่แท้จริงด้วยการค้นหาที่ทรงพลัง",
 
       loading: {
-        label: "กำลังค้นหาคอลเลกชันหะดีษ...",
+        label: "กำลังค้นหาคอลเลกชันหะดีษ..."
       },
 
       error: {
         title: "ไม่สามารถโหลดหะดีษได้",
         message:
-          "ไม่สามารถดึงรายงานได้ในขณะนี้ กรุณาตรวจสอบการเชื่อมต่อและลองอีกครั้ง",
+          "ไม่สามารถดึงรายงานได้ในขณะนี้ กรุณาตรวจสอบการเชื่อมต่อและลองอีกครั้ง"
       },
 
       empty: {
-        title: "ไม่พบหะดีษที่ตรงกัน",
+        title: "ไม่พบหะดีษที่ตรงกัน"
       },
 
       card: {
         reference: "อ้างอิงหะดีษ",
-        readMore: "อ่านหะดีษฉบับเต็ม",
-      },
-    },
+        readMore: "อ่านหะดีษฉบับเต็ม"
+      }
+    }
   },
 
   home: {
     news: {
       title: "ข่าวสารชุมชนมุสลิม",
-      subtitle: "ติดตามข่าวสารสำคัญจากโลกมุสลิม",
+      subtitle: "ติดตามข่าวสารสำคัญจากโลกมุสลิม"
     },
 
     prayer: {
       title: "นับถอยหลังเวลาละหมาด",
       subtitle: "เตรียมตัวสำหรับการละหมาดครั้งถัดไป",
       button: "ดูเวลาละหมาด",
-      nextPrayerLabel: "เวลาละหมาดครั้งถัดไป:",
+      nextPrayerLabel: "เวลาละหมาดครั้งถัดไป:"
     },
 
     athkar: {
       title: "อัศการตอนเช้าและเย็น",
       subtitle: "การรำลึกประจำวันเพื่อเชื่อมโยงหัวใจ",
-      button: "ดูอัศการเพิ่มเติม",
+      button: "ดูอัศการเพิ่มเติม"
     },
 
     qibla: {
@@ -182,71 +182,71 @@ export default {
       warning:
         "หากอุปกรณ์ของคุณไม่รองรับเซ็นเซอร์การหมุน ความแม่นยำของเข็มทิศอาจได้รับผลกระทบ",
 
-      errorTitle: "ถูกปฏิเสธสิทธิ์",
-    },
+      errorTitle: "ถูกปฏิเสธสิทธิ์"
+    }
   },
 
   prayers: {
     nextLabel: "เวลาละหมาดครั้งถัดไป",
     header: {
       title: "เวลาละหมาด",
-      subtitle: "ช่วงเวลาแห่งการเชื่อมต่อกับพระผู้เป็นเจ้าในแต่ละวัน",
+      subtitle: "ช่วงเวลาแห่งการเชื่อมต่อกับพระผู้เป็นเจ้าในแต่ละวัน"
     },
     times: {
       Fajr: "ฟัจร์",
       Dhuhr: "ซุฮร์",
       Asr: "อัสร์",
       Maghrib: "มัฆริบ",
-      Isha: "อิชา",
+      Isha: "อิชา"
     },
     qibla: {
       loading: "กำลังดึงตำแหน่ง...",
       warning: "หากระบบไม่รองรับการหมุน จะส่งผลต่อการคำนวณทิศเข็มทิศ",
       errorTitle: "ถูกปฏิเสธสิทธิ์",
       enableLocation: "เปิดใช้งานตำแหน่ง",
-      refreshLocation: "รีเฟรชทิศกิบลัต",
+      refreshLocation: "รีเฟรชทิศกิบลัต"
     },
 
     list: {
-      warning: "เวลาอาจแตกต่างเล็กน้อยขึ้นอยู่กับวิธีการคำนวณ",
-    },
+      warning: "เวลาอาจแตกต่างเล็กน้อยขึ้นอยู่กับวิธีการคำนวณ"
+    }
   },
 
   quran: {
     header: {
       title: "อัลกุรอาน",
-      subtitle: "เพื่อนร่วมทางประจำวันสำหรับการอ่านและใคร่ครวญ",
+      subtitle: "เพื่อนร่วมทางประจำวันสำหรับการอ่านและใคร่ครวญ"
     },
 
     search: {
       noResultTitle: "ไม่มีข้อมูล",
-      noResultMessage: "ไม่มีข้อมูลที่จะแสดง",
-    },
+      noResultMessage: "ไม่มีข้อมูลที่จะแสดง"
+    }
   },
 
   athkar: {
     title: "อัศการประจำวัน",
-    subtitle: "สม่ำเสมอในการรำลึกและใคร่ครวญประจำวัน",
+    subtitle: "สม่ำเสมอในการรำลึกและใคร่ครวญประจำวัน"
   },
 
   ai: {
     header: {
       title: "ผู้ช่วย AI อิสลามระดับโลก",
       subtitle:
-        "รับคำตอบอิสลามที่ชัดเจนจากอัลกุรอาน ซุนนะฮ์ และความรู้ที่เชื่อถือได้",
+        "รับคำตอบอิสลามที่ชัดเจนจากอัลกุรอาน ซุนนะฮ์ และความรู้ที่เชื่อถือได้"
     },
 
     loading: {
-      label: "กำลังโหลด...",
+      label: "กำลังโหลด..."
     },
 
     error: {
       title: "ถึงขีดจำกัดการร้องขอแล้ว",
-      message: "ไม่สามารถเข้าถึงบริการความรู้ได้ในขณะนี้ กรุณาลองใหม่ภายหลัง",
+      message: "ไม่สามารถเข้าถึงบริการความรู้ได้ในขณะนี้ กรุณาลองใหม่ภายหลัง"
     },
 
     input: {
-      placeholder: "ถามคำถามเกี่ยวกับอิสลาม...",
+      placeholder: "ถามคำถามเกี่ยวกับอิสลาม..."
     },
 
     suggestions: [
@@ -256,28 +256,28 @@ export default {
       "สามารถละหมาดขณะเดินทางได้ไหม",
       "ใช้เครื่องหอมระหว่างละหมาดได้ไหม",
       "อะไรทำให้ละหมาดเป็นโมฆะ",
-      "การเลื่อนละหมาดเพราะงาน",
+      "การเลื่อนละหมาดเพราะงาน"
     ],
 
     footer: {
       disclaimer:
         "ผู้ช่วย AI นี้ออกแบบมาเพื่อให้คำตอบจากแหล่งความรู้ที่คัดกรองและเชื่อถือได้ รวมถึงแหล่งอ้างอิงอิสลามและสื่อการเรียนรู้ที่ตรวจสอบแล้ว",
 
-      note: "คำตอบมีวัตถุประสงค์เพื่อให้ข้อมูลเท่านั้น และไม่ทดแทนคำแนะนำจากนักวิชาการ",
-    },
+      note: "คำตอบมีวัตถุประสงค์เพื่อให้ข้อมูลเท่านั้น และไม่ทดแทนคำแนะนำจากนักวิชาการ"
+    }
   },
 
   footer: {
     disclaimer:
       "เนื้อหาทั้งหมดมาจากแหล่งข้อมูลต้นฉบับที่เชื่อถือได้ เรายินดีรับข้อเสนอแนะหรือรายงานข้อผิดพลาดเพื่อการตรวจสอบและแก้ไข",
 
-    tagline: "สร้างขึ้นด้วยความใส่ใจเพื่อเนื้อหาอิสลามที่แท้จริง",
+    tagline: "สร้างขึ้นด้วยความใส่ใจเพื่อเนื้อหาอิสลามที่แท้จริง"
   },
 
   hadith: {
     header: {
       hadithLabel: "หะดีษ",
-      backButton: "ย้อนกลับ",
+      backButton: "ย้อนกลับ"
     },
 
     sections: {
@@ -285,8 +285,8 @@ export default {
       arabicText: "ข้อความภาษาอาหรับ",
       explanation: "คำอธิบาย",
       authentication: "ความถูกต้อง",
-      lessons: "บทเรียนและประโยชน์",
-    },
+      lessons: "บทเรียนและประโยชน์"
+    }
   },
   other: {
     part: "ส่วน",
@@ -294,12 +294,12 @@ export default {
     verse: "โองการ",
     chapter: "บท",
     page: "หน้า",
-    breakingNews: "ข่าวด่วน",
+    breakingNews: "ข่าวด่วน"
   },
   dailyRemined: {
     title: "แสงสว่างของวันนี้",
     subtitle:
-      "หยุดพักสักครู่และใคร่ครวญโองการและหะดีษที่เลือกไว้สำหรับวันของคุณ",
+      "หยุดพักสักครู่และใคร่ครวญโองการและหะดีษที่เลือกไว้สำหรับวันของคุณ"
   },
   baseFooter: {
     contact: {
@@ -307,16 +307,17 @@ export default {
       name: "ชื่อของคุณ",
       email: "อีเมลของคุณ",
       msg: "ข้อความของคุณ",
-      sendMsg: "ส่งข้อความ",
+      sendMsg: "ส่งข้อความ"
     },
     followUs: "ติดตามเรา",
     QA: "เข้าถึงด่วน",
     logoB:
       "อัลกุรอาน หะดีษ เวลาละหมาด ผู้ช่วย AI และเครื่องมืออิสลามประจำวัน—all ในแพลตฟอร์มสมัยใหม่เดียว",
     whatsapp: "แชทบน WhatsApp",
-    rsr: "สงวนลิขสิทธิ์",
+    rsr: "สงวนลิขสิทธิ์"
   },
   compareRelg: {
+    note: `หน้านี้นำเสนอภาพรวมเชิงเปรียบเทียบของศาสนาหลักๆ ของโลก จากมุมมองของศาสนาอิสลาม คัมภีร์อัลกุรอานยืนยันว่าการวิวรณ์ (โองการ) ของพระผู้เป็นเจ้าในอดีตเคยถูกส่งไปยังประชาชาติต่างๆ ก่อนหน้านี้ แต่เมื่อเวลาผ่านไปกลับถูกมนุษย์เปลี่ยนแปลงแก้ไข (ตะห์รีฟ) คัมภีร์อัลกุรอานระบุว่า: 'แท้จริงเราได้ประทานข้อตักเตือน (อัลกุรอาน) นี้ลงมา และแท้จริงเราจำเป็นต้องเป็นผู้รักษาดูแลมันอย่างแน่นอน' (15:9) หน้าหนี้จะตรวจสอบความแตกต่างเหล่านี้โดยอาศัยหลักฐานทางประวัติศาสตร์และตัวบทคัมภีร์`,
     mainTitle: "การเดินทางอย่างมีเหตุผลผ่านศาสนาต่างๆ",
     headerTitle: "คำถามที่กำหนดการดำรงอยู่ของมนุษย์",
     story: `
@@ -379,8 +380,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -400,8 +401,8 @@ export default {
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -420,8 +421,8 @@ export default {
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -453,10 +454,10 @@ export default {
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -490,8 +491,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -511,8 +512,8 @@ export default {
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -532,8 +533,8 @@ export default {
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -565,10 +566,10 @@ export default {
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -600,8 +601,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -620,8 +621,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -640,8 +641,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -679,11 +680,11 @@ export default {
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -695,7 +696,7 @@ export default {
         subtitleHighlight:
           "ผู้สร้าง, วัตถุประสงค์ของการดำรงอยู่, ศีลธรรม และสิ่งที่รอเราอยู่หลังความตาย",
 
-        scrollIndicator: "เลื่อนลงเพื่อเริ่มการเดินทาง",
+        scrollIndicator: "เลื่อนลงเพื่อเริ่มการเดินทาง"
       },
 
       storySection: {
@@ -708,7 +709,7 @@ export default {
           "มนุษย์ทุกคนต่างมาถึงช่วงเวลาแห่งความเงียบสงบเมื่อสิ่งรบกวนทั้งหลายหายไป และคำถามที่ลึกซึ้งที่สุดในที่สุดก็โผล่ขึ้นมาบนพื้นผิว",
 
         ending: "รถไฟขบวนนี้คือดาวเคราะห์โลก,",
-        ending2: "และการเดินทางคือชีวิตของคุณ",
+        ending2: "และการเดินทางคือชีวิตของคุณ"
       },
 
       coreQuestions: {
@@ -719,7 +720,7 @@ export default {
 
         philosophicalDiscussionTitle: "การอภิปรายเชิงปรัชญา",
 
-        referencesTitle: "เอกสารอ้างอิง",
+        referencesTitle: "เอกสารอ้างอิง"
       },
 
       futureResearch: {
@@ -747,15 +748,15 @@ export default {
           "ธรรมชาติมนุษย์",
           "ความหมาย",
           "อารยธรรม",
-          "จริยธรรม",
+          "จริยธรรม"
         ],
 
-        footer: "หัวข้อใหม่จะถูกเพิ่มในเร็วๆ นี้",
+        footer: "หัวข้อใหม่จะถูกเพิ่มในเร็วๆ นี้"
       },
 
       imageAlt: {
-        hero: "เปรียบเทียบศาสนา",
-      },
-    },
-  },
+        hero: "เปรียบเทียบศาสนา"
+      }
+    }
+  }
 };

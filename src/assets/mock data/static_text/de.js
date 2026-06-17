@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Die aktuelle Sprache wird noch nicht unterstützt",
       msg: "Diese Sprache wird derzeit von der Hadith-Datenbank noch nicht unterstützt.",
       description:
-        "Englisch wurde automatisch als Ersatzsprache ausgewählt, damit du weiterhin problemlos Hadithe suchen und durchsuchen kannst. Du kannst auch den Erweiterten Modus ausprobieren, um eine breitere mehrsprachige Unterstützung und bessere Ergebnisse zu erhalten.",
+        "Englisch wurde automatisch als Ersatzsprache ausgewählt, damit du weiterhin problemlos Hadithe suchen und durchsuchen kannst. Du kannst auch den Erweiterten Modus ausprobieren, um eine breitere mehrsprachige Unterstützung und bessere Ergebnisse zu erhalten."
     },
 
     initialPlaceholder:
       "Suche nach einem Hadith, um Details wie Einstufung, Überlieferer und Referenz anzuzeigen",
 
     loading: {
-      label: "Hadithe werden geladen...",
+      label: "Hadithe werden geladen..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Referenzen",
         referenceLabel: "Referenz",
         inBookReference: "Referenz im Buch",
-        arabicReference: "Arabische Referenz",
-      },
+        arabicReference: "Arabische Referenz"
+      }
     },
 
     emptyState: "Keine Hadithe gefunden",
 
     pagination: {
       prev: "Zurück",
-      next: "Weiter",
-    },
+      next: "Weiter"
+    }
   },
 
   switch: {
     title: {
       advanced: "Erweiterter Modus",
-      normal: "Normaler Modus",
+      normal: "Normaler Modus"
     },
 
     description: {
       advanced: "Semantische Suche mit tieferem Verständnis",
-      normal: "Schnelle filterbasierte Suche",
-    },
+      normal: "Schnelle filterbasierte Suche"
+    }
   },
 
   navbar: {
@@ -75,19 +75,19 @@ export default {
         islamicHistory: "Islamische Geschichte",
         prayerInIslam: "Das Gebet im Islam",
         womenInIslam: "Frauen im Islam",
-        purification: "Reinigung und Gebetswaschung",
+        purification: "Reinigung und Gebetswaschung"
       },
 
       learn: "Lernen",
 
       learnNested: {
         quranTajweed: "Koran und Tajwid lernen",
-        arabic: "Arabisch lernen",
+        arabic: "Arabisch lernen"
       },
 
       dashboard: "Dashboard",
-      aiAssistant: "KI-Assistent",
-    },
+      aiAssistant: "KI-Assistent"
+    }
   },
 
   hero: {
@@ -96,7 +96,7 @@ export default {
     title: {
       explore: "Entdecke den Islam mit",
       clarity: "Klarheit",
-      peace: "& Frieden",
+      peace: "& Frieden"
     },
 
     description:
@@ -105,25 +105,25 @@ export default {
     actions: {
       introductionToIslam: "Mehr über den Islam erfahren",
       islamQA: "Islamische Fragen & Antworten (KI-Assistent)",
-      continueWebsite: "Zur Website weitergehen",
-    },
+      continueWebsite: "Zur Website weitergehen"
+    }
   },
   learning: {
     quran: {
       title: "Koran und Tajwid lernen",
       subtitle:
-        "Verbessere deine Koranrezitation und verstehe die Regeln des Tajwid Schritt für Schritt.",
+        "Verbessere deine Koranrezitation und verstehe die Regeln des Tajwid Schritt für Schritt."
     },
     arabic: {
       title: "Arabisch lernen",
       subtitle:
-        "Baue deine Arabischkenntnisse mit klaren und strukturierten Lektionen auf.",
+        "Baue deine Arabischkenntnisse mit klaren und strukturierten Lektionen auf."
     },
     default: {
       title: "Lernbereich",
       subtitle:
-        "Entdecke Bildungsinhalte, die dein Wissen und Verständnis stärken.",
-    },
+        "Entdecke Bildungsinhalte, die dein Wissen und Verständnis stärken."
+    }
   },
   explore: {
     searchBar: {
@@ -134,13 +134,13 @@ export default {
 
       placeholder: "Beispiel: Hadith über Freundlichkeit gegenüber den Eltern",
 
-      button: "Suchen",
+      button: "Suchen"
     },
 
     header: {
       title: "Hadith-Suchbibliothek",
       subtitle:
-        "Entdecke authentische Hadithe sofort mit einem modernen Leseerlebnis.",
+        "Entdecke authentische Hadithe sofort mit einem modernen Leseerlebnis."
     },
 
     content: {
@@ -148,44 +148,44 @@ export default {
         "Entdecke authentische Hadith-Sammlungen mit leistungsstarker Suche",
 
       loading: {
-        label: "Hadith-Sammlungen werden durchsucht...",
+        label: "Hadith-Sammlungen werden durchsucht..."
       },
 
       error: {
         title: "Hadith konnte nicht geladen werden",
         message:
-          "Die Überlieferungen konnten derzeit nicht abgerufen werden. Bitte überprüfe deine Verbindung und versuche es erneut.",
+          "Die Überlieferungen konnten derzeit nicht abgerufen werden. Bitte überprüfe deine Verbindung und versuche es erneut."
       },
 
       empty: {
-        title: "Keine passenden Hadithe gefunden",
+        title: "Keine passenden Hadithe gefunden"
       },
 
       card: {
         reference: "Hadith-Referenz",
-        readMore: "Vollständigen Hadith lesen",
-      },
-    },
+        readMore: "Vollständigen Hadith lesen"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Neuigkeiten aus der muslimischen Gemeinschaft",
       subtitle:
-        "Bleibe über wichtige Entwicklungen aus der muslimischen Welt informiert",
+        "Bleibe über wichtige Entwicklungen aus der muslimischen Welt informiert"
     },
 
     prayer: {
       title: "Gebets-Countdown",
       subtitle: "Bereite dich auf das nächste Gebet vor",
       button: "Gebetszeiten anzeigen",
-      nextPrayerLabel: "Nächstes Gebet um:",
+      nextPrayerLabel: "Nächstes Gebet um:"
     },
 
     athkar: {
       title: "Morgen- & Abend-Athkar",
       subtitle: "Tägliche Gedenkgebete, um dein Herz verbunden zu halten",
-      button: "Mehr Athkar anzeigen",
+      button: "Mehr Athkar anzeigen"
     },
 
     qibla: {
@@ -198,8 +198,8 @@ export default {
       warning:
         "Wenn dein Gerät keine Orientierungssensoren unterstützt, kann die Genauigkeit des Kompasses beeinträchtigt sein.",
 
-      errorTitle: "Zugriff verweigert",
-    },
+      errorTitle: "Zugriff verweigert"
+    }
   },
 
   prayers: {
@@ -207,7 +207,7 @@ export default {
 
     header: {
       title: "Gebetszeiten",
-      subtitle: "Ein täglicher Moment der Verbindung mit deinem Schöpfer",
+      subtitle: "Ein täglicher Moment der Verbindung mit deinem Schöpfer"
     },
 
     times: {
@@ -215,7 +215,7 @@ export default {
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
 
     qibla: {
@@ -224,50 +224,50 @@ export default {
         "Wenn dein Betriebssystem keine Orientierung unterstützt, beeinflusst dies die Berechnung der Kompassrichtung.",
       errorTitle: "Zugriff verweigert",
       enableLocation: "Standort aktivieren",
-      refreshLocation: "Qibla-Richtung aktualisieren",
+      refreshLocation: "Qibla-Richtung aktualisieren"
     },
 
     list: {
-      warning: "Die Zeiten können je nach Berechnungsmethode leicht variieren.",
-    },
+      warning: "Die Zeiten können je nach Berechnungsmethode leicht variieren."
+    }
   },
 
   quran: {
     header: {
       title: "Quran",
-      subtitle: "Dein täglicher Begleiter für Rezitation und Reflexion",
+      subtitle: "Dein täglicher Begleiter für Rezitation und Reflexion"
     },
 
     search: {
       noResultTitle: "Keine Daten vorhanden",
-      noResultMessage: "Keine Daten zum Anzeigen",
-    },
+      noResultMessage: "Keine Daten zum Anzeigen"
+    }
   },
 
   athkar: {
     title: "Tägliche Gedenkgebete",
-    subtitle: "Bleibe beständig in deinem täglichen Gedenken und Nachdenken",
+    subtitle: "Bleibe beständig in deinem täglichen Gedenken und Nachdenken"
   },
 
   ai: {
     header: {
       title: "Globaler Islamischer KI-Assistent",
       subtitle:
-        "Erhalte klare islamische Antworten auf Grundlage von Quran, Sunnah und vertrauenswürdiger Gelehrsamkeit",
+        "Erhalte klare islamische Antworten auf Grundlage von Quran, Sunnah und vertrauenswürdiger Gelehrsamkeit"
     },
 
     loading: {
-      label: "Wird geladen...",
+      label: "Wird geladen..."
     },
 
     error: {
       title: "Anfragelimit erreicht",
       message:
-        "Der Wissensdienst ist derzeit nicht erreichbar. Bitte versuche es in Kürze erneut.",
+        "Der Wissensdienst ist derzeit nicht erreichbar. Bitte versuche es in Kürze erneut."
     },
 
     input: {
-      placeholder: "Stelle eine Frage über den Islam...",
+      placeholder: "Stelle eine Frage über den Islam..."
     },
 
     suggestions: [
@@ -277,15 +277,15 @@ export default {
       "Kann ich während einer Reise beten?",
       "Ist das Tragen von Parfüm während des Gebets erlaubt?",
       "Was macht das Gebet ungültig?",
-      "Regelung zum Verschieben von Gebeten wegen der Arbeit",
+      "Regelung zum Verschieben von Gebeten wegen der Arbeit"
     ],
 
     footer: {
       disclaimer:
         "Dieser KI-Assistent wurde entwickelt, um Antworten auf Grundlage sorgfältig ausgewählter und zuverlässiger Wissensquellen bereitzustellen, einschließlich islamischer Referenzen und verifizierter Bildungsmaterialien.",
 
-      note: "Die Antworten dienen nur zu Informationszwecken und sollten bei Bedarf keine religiöse Beratung durch Gelehrte ersetzen.",
-    },
+      note: "Die Antworten dienen nur zu Informationszwecken und sollten bei Bedarf keine religiöse Beratung durch Gelehrte ersetzen."
+    }
   },
 
   footer: {
@@ -293,13 +293,13 @@ export default {
       "Alle angezeigten Inhalte stammen aus ihren ursprünglichen vertrauenswürdigen Quellen. Wir begrüßen jedes Feedback oder Hinweise auf Fehler, damit diese überprüft und korrigiert werden können.",
 
     tagline:
-      "Mit Sorgfalt entwickelt, um authentische islamische Inhalte bereitzustellen",
+      "Mit Sorgfalt entwickelt, um authentische islamische Inhalte bereitzustellen"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadith",
-      backButton: "Zurück",
+      backButton: "Zurück"
     },
 
     sections: {
@@ -307,8 +307,8 @@ export default {
       arabicText: "Arabischer Text",
       explanation: "Erklärung",
       authentication: "Authentifizierung",
-      lessons: "Nutzen & Lehren",
-    },
+      lessons: "Nutzen & Lehren"
+    }
   },
   other: {
     part: "Teil",
@@ -316,12 +316,12 @@ export default {
     verse: "Vers",
     chapter: "Kapitel",
     page: "Seite",
-    breakingNews: "Eilmeldungen",
+    breakingNews: "Eilmeldungen"
   },
   dailyRemined: {
     title: "Licht für Heute",
     subtitle:
-      "Halte inne und denke über einen Vers und einen Hadith nach, die für deinen Tag ausgewählt wurden.",
+      "Halte inne und denke über einen Vers und einen Hadith nach, die für deinen Tag ausgewählt wurden."
   },
   baseFooter: {
     contact: {
@@ -329,16 +329,17 @@ export default {
       name: "Ihr Name",
       email: "Ihre E-Mail",
       msg: "Ihre Nachricht",
-      sendMsg: "Nachricht senden",
+      sendMsg: "Nachricht senden"
     },
     followUs: "Folge uns",
     QA: "Schnellzugriff",
     logoB:
       "Quran, Hadith, Gebetszeiten, KI-Assistent und tägliche islamische Tools – alles auf einer modernen Plattform.",
     whatsapp: "Auf WhatsApp chatten",
-    rsr: "Alle Rechte vorbehalten",
+    rsr: "Alle Rechte vorbehalten"
   },
   compareRelg: {
+    note: "Diese Seite bietet einen vergleichenden Überblick über die wichtigsten Weltreligionen. Aus islamischer Sicht bestätigt der Koran, dass früheren Völkern göttliche Offenbarungen gesandt wurden, diese jedoch im Laufe der Zeit durch menschliche Hand verändert wurden (Tahrif). Im Koran heißt es: „Gewiß, Wir haben die Ermahnung herabgesandt, und Wir werden ihr Hüter sein“ (15:9). Diese Seite untersucht diese Unterschiede im Lichte historischer und textlicher Belege.",
     mainTitle: "Eine rationale Reise durch Religionen",
     headerTitle: "Fragen, die die menschliche Existenz definieren",
     story: `
@@ -401,8 +402,8 @@ In hinduistischen Traditionen, die göttliche Inkarnation und physische Darstell
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -422,8 +423,8 @@ Darüber hinaus beschreiben einige Passagen Gott mit menschlicher Sprache, etwa 
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -442,8 +443,8 @@ Das Problem entsteht, wenn volle Göttlichkeit und volle Menschlichkeit in einer
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -475,10 +476,10 @@ Aus islamisch-philosophischer Sicht zielt dieses Konzept darauf ab, absolute Tra
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -511,8 +512,8 @@ Außerdem wird kritisiert, dass der starke Fokus auf Entsagung im Widerspruch zu
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -532,8 +533,8 @@ Auch die redaktionelle Entstehung der Tora wird wissenschaftlich diskutiert.
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -553,8 +554,8 @@ Kritiker sagen außerdem, dass das Christentum stärker auf spirituelle Erlösun
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -584,10 +585,10 @@ Die Scharia wird als umfassendes moralisches und rechtliches System dargestellt.
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -617,8 +618,8 @@ Kritiker hinterfragen die Gerechtigkeit von Leiden ohne Erinnerung an frühere H
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -635,8 +636,8 @@ Kritiker argumentieren, dass ohne jenseitige Gerechtigkeit Moral relativ wird.
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -653,8 +654,8 @@ Kritiker hinterfragen die Gerechtigkeit einer auf Glauben basierenden Erlösung.
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -676,11 +677,11 @@ Der Fokus liegt auf absoluter Gerechtigkeit und Verantwortung.
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -692,7 +693,7 @@ Der Fokus liegt auf absoluter Gerechtigkeit und Verantwortung.
         subtitleHighlight:
           "Schöpfer, Sinn der Existenz, Moral und das Leben nach dem Tod.",
 
-        scrollIndicator: "Scrollen, um die Reise zu beginnen",
+        scrollIndicator: "Scrollen, um die Reise zu beginnen"
       },
 
       storySection: {
@@ -705,7 +706,7 @@ Der Fokus liegt auf absoluter Gerechtigkeit und Verantwortung.
           "Jeder Mensch erreicht einen Moment der Stille, in dem Ablenkungen verschwinden.",
 
         ending: "Dieser Zug ist der Planet Erde,",
-        ending2: "und die Reise ist dein Leben.",
+        ending2: "und die Reise ist dein Leben."
       },
 
       coreQuestions: {
@@ -716,7 +717,7 @@ Der Fokus liegt auf absoluter Gerechtigkeit und Verantwortung.
 
         philosophicalDiscussionTitle: "Philosophische Diskussion",
 
-        referencesTitle: "Referenzen",
+        referencesTitle: "Referenzen"
       },
 
       futureResearch: {
@@ -743,15 +744,15 @@ Der Fokus liegt auf absoluter Gerechtigkeit und Verantwortung.
           "Menschliche Natur",
           "Sinn",
           "Zivilisationen",
-          "Ethik",
+          "Ethik"
         ],
 
-        footer: "Neue Abschnitte folgen bald",
+        footer: "Neue Abschnitte folgen bald"
       },
 
       imageAlt: {
-        hero: "Religionsvergleich",
-      },
-    },
-  },
+        hero: "Religionsvergleich"
+      }
+    }
+  }
 };

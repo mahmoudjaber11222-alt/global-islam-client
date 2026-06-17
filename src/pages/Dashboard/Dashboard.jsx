@@ -6,7 +6,12 @@ import useUser from "../../hooks/useUser";
 import { useEffect } from "react";
 const leftNavActions = [
   { label: "Overview", to: "overview" },
-  { label: "Settings", to: "settings" },
+  { label: "Learn Cards", to: "learn-management-cms" },
+  {
+    label: "Comparative Religion Questions",
+    to: "quastion-management-cms"
+  },
+  { label: "Settings", to: "settings" }
 ];
 function Dashboard() {
   const { user, handleLogout } = useUser();
@@ -28,7 +33,7 @@ function Dashboard() {
       {/* Main Layout */}
       <div className="row-start-2 row-end-3 grid grid-cols-[auto_1fr] overflow-hidden">
         {/* Left Sidebar */}
-        <aside className="bg-white border-r overflow-y-auto">
+        <aside className="bg-white shadow-xl overflow-y-auto">
           <LeftNav items={leftNavActions} />
         </aside>
 

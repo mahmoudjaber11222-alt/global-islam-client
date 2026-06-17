@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmizi",
           abudawood: "Ebu Davud",
           nasai: "Nesai",
-          ibnmajah: "İbn Mace",
-        },
-      },
+          ibnmajah: "İbn Mace"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Mevcut dil henüz desteklenmiyor",
       msg: "Bu dil şu anda hadis veri seti tarafından desteklenmiyor.",
       description:
-        "Hadisleri sorunsuz bir şekilde arayıp görüntüleyebilmeniz için İngilizce otomatik olarak yedek dil olarak seçildi. Daha geniş çoklu dil desteği ve daha iyi sonuçlar için Gelişmiş Modu da deneyebilirsiniz.",
+        "Hadisleri sorunsuz bir şekilde arayıp görüntüleyebilmeniz için İngilizce otomatik olarak yedek dil olarak seçildi. Daha geniş çoklu dil desteği ve daha iyi sonuçlar için Gelişmiş Modu da deneyebilirsiniz."
     },
 
     initialPlaceholder:
       "Hadis derecelendirme, raviler ve referans gibi detayları görmek için arama yapın",
 
     loading: {
-      label: "Hadisler yükleniyor...",
+      label: "Hadisler yükleniyor..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Referanslar",
         referenceLabel: "Referans",
         inBookReference: "Kitap içi referans",
-        arabicReference: "Arapça referans",
-      },
+        arabicReference: "Arapça referans"
+      }
     },
 
     emptyState: "Hadis bulunamadı",
 
     pagination: {
       prev: "Önceki",
-      next: "Sonraki",
-    },
+      next: "Sonraki"
+    }
   },
 
   switch: {
     title: {
       advanced: "Gelişmiş Mod",
-      normal: "Normal Mod",
+      normal: "Normal Mod"
     },
 
     description: {
       advanced: "Daha derin anlayışa sahip semantik arama",
-      normal: "Hızlı filtre tabanlı arama",
-    },
+      normal: "Hızlı filtre tabanlı arama"
+    }
   },
 
   navbar: {
@@ -75,19 +75,19 @@ export default {
         islamicHistory: "İslam Tarihi",
         prayerInIslam: "İslam'da Namaz",
         womenInIslam: "İslam'da Kadınlar",
-        purification: "Temizlik ve Abdest",
+        purification: "Temizlik ve Abdest"
       },
 
       learn: "Öğren",
 
       learnNested: {
         quranTajweed: "Kur'an ve Tecvid Öğren",
-        arabic: "Arapça Öğren",
+        arabic: "Arapça Öğren"
       },
 
       dashboard: "Panel",
-      aiAssistant: "Yapay Zeka Asistanı",
-    },
+      aiAssistant: "Yapay Zeka Asistanı"
+    }
   },
 
   hero: {
@@ -96,7 +96,7 @@ export default {
     title: {
       explore: "İslam’ı birlikte keşfet",
       clarity: "Açıklık",
-      peace: "& Huzur",
+      peace: "& Huzur"
     },
 
     description:
@@ -105,25 +105,25 @@ export default {
     actions: {
       introductionToIslam: "İslam’ı Öğren",
       islamQA: "İslam Soru-Cevap (Yapay Zeka Asistanı)",
-      continueWebsite: "Siteye Devam Et",
-    },
+      continueWebsite: "Siteye Devam Et"
+    }
   },
   learning: {
     quran: {
       title: "Kur’an ve Tecvid Öğren",
       subtitle:
-        "Kur’an tilavetinizi geliştirin ve Tecvid kurallarını adım adım anlayın.",
+        "Kur’an tilavetinizi geliştirin ve Tecvid kurallarını adım adım anlayın."
     },
     arabic: {
       title: "Arapça Öğren",
       subtitle:
-        "Açık ve yapılandırılmış derslerle Arapça dil becerilerinizi geliştirin.",
+        "Açık ve yapılandırılmış derslerle Arapça dil becerilerinizi geliştirin."
     },
     default: {
       title: "Öğrenme Bölümü",
       subtitle:
-        "Bilginizi ve anlayışınızı güçlendirmek için tasarlanmış eğitim içeriklerini keşfedin.",
-    },
+        "Bilginizi ve anlayışınızı güçlendirmek için tasarlanmış eğitim içeriklerini keşfedin."
+    }
   },
   explore: {
     searchBar: {
@@ -134,55 +134,55 @@ export default {
 
       placeholder: "Örnek: Anne babaya iyilik hakkında hadis",
 
-      button: "Ara",
+      button: "Ara"
     },
 
     header: {
       title: "Hadis Arama Kütüphanesi",
-      subtitle: "Modern bir okuma deneyimiyle sahih hadisleri anında keşfedin.",
+      subtitle: "Modern bir okuma deneyimiyle sahih hadisleri anında keşfedin."
     },
 
     content: {
       heroTitle: "Güçlü arama ile sahih hadis koleksiyonlarını keşfedin",
 
       loading: {
-        label: "Hadis koleksiyonları aranıyor...",
+        label: "Hadis koleksiyonları aranıyor..."
       },
 
       error: {
         title: "Hadis yüklenemedi",
         message:
-          "Şu anda rivayetler alınamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.",
+          "Şu anda rivayetler alınamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin."
       },
 
       empty: {
-        title: "Eşleşen hadis bulunamadı",
+        title: "Eşleşen hadis bulunamadı"
       },
 
       card: {
         reference: "Hadis Kaynağı",
-        readMore: "Hadisin tamamını oku",
-      },
-    },
+        readMore: "Hadisin tamamını oku"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Müslüman Topluluk Güncellemeleri",
-      subtitle: "İslam dünyasından önemli gelişmeleri takip edin",
+      subtitle: "İslam dünyasından önemli gelişmeleri takip edin"
     },
 
     prayer: {
       title: "Namaz Geri Sayımı",
       subtitle: "Bir sonraki namaza hazırlanın",
       button: "Namaz vakitlerini gör",
-      nextPrayerLabel: "Sonraki namaz:",
+      nextPrayerLabel: "Sonraki namaz:"
     },
 
     athkar: {
       title: "Sabah ve Akşam Zikirleri",
       subtitle: "Kalbinizi bağlı tutan günlük anmalar",
-      button: "Daha fazla zikir gör",
+      button: "Daha fazla zikir gör"
     },
 
     qibla: {
@@ -195,8 +195,8 @@ export default {
       warning:
         "Cihazınız yön sensörlerini desteklemiyorsa pusula doğruluğu etkilenebilir.",
 
-      errorTitle: "İzin reddedildi",
-    },
+      errorTitle: "İzin reddedildi"
+    }
   },
 
   prayers: {
@@ -204,7 +204,7 @@ export default {
 
     header: {
       title: "Namaz Vakitleri",
-      subtitle: "Yaratıcın ile günlük bağlantı anı",
+      subtitle: "Yaratıcın ile günlük bağlantı anı"
     },
 
     times: {
@@ -212,7 +212,7 @@ export default {
       Dhuhr: "Öğle",
       Asr: "İkindi",
       Maghrib: "Akşam",
-      Isha: "Yatsı",
+      Isha: "Yatsı"
     },
 
     qibla: {
@@ -221,51 +221,51 @@ export default {
         "İşletim sisteminiz yön desteği sağlamıyorsa pusula hesaplaması etkilenebilir.",
       errorTitle: "İzin reddedildi",
       enableLocation: "Konumu etkinleştir",
-      refreshLocation: "Kıble yönünü yenile",
+      refreshLocation: "Kıble yönünü yenile"
     },
 
     list: {
       warning:
-        "Vakitler hesaplama yöntemine göre küçük farklılıklar gösterebilir.",
-    },
+        "Vakitler hesaplama yöntemine göre küçük farklılıklar gösterebilir."
+    }
   },
 
   quran: {
     header: {
       title: "Kur’an",
-      subtitle: "Tilavet ve tefekkür için günlük yol arkadaşınız",
+      subtitle: "Tilavet ve tefekkür için günlük yol arkadaşınız"
     },
 
     search: {
       noResultTitle: "Veri yok",
-      noResultMessage: "Gösterilecek veri bulunamadı",
-    },
+      noResultMessage: "Gösterilecek veri bulunamadı"
+    }
   },
 
   athkar: {
     title: "Günlük Zikirler",
-    subtitle: "Günlük anma ve tefekkürde istikrarınızı koruyun",
+    subtitle: "Günlük anma ve tefekkürde istikrarınızı koruyun"
   },
 
   ai: {
     header: {
       title: "Küresel İslami Yapay Zeka Asistanı",
       subtitle:
-        "Kur’an, Sünnet ve güvenilir âlimlere dayalı açık İslami cevaplar alın",
+        "Kur’an, Sünnet ve güvenilir âlimlere dayalı açık İslami cevaplar alın"
     },
 
     loading: {
-      label: "Yükleniyor...",
+      label: "Yükleniyor..."
     },
 
     error: {
       title: "İstek limiti aşıldı",
       message:
-        "Şu anda bilgi hizmetine ulaşılamıyor. Lütfen biraz sonra tekrar deneyin.",
+        "Şu anda bilgi hizmetine ulaşılamıyor. Lütfen biraz sonra tekrar deneyin."
     },
 
     input: {
-      placeholder: "İslam hakkında bir soru sorun...",
+      placeholder: "İslam hakkında bir soru sorun..."
     },
 
     suggestions: [
@@ -275,28 +275,28 @@ export default {
       "Yolculukta namaz kılabilir miyim?",
       "Namazda parfüm kullanmak caiz mi?",
       "Namazı bozan şeyler nelerdir?",
-      "İş nedeniyle namazı geciktirmenin hükmü",
+      "İş nedeniyle namazı geciktirmenin hükmü"
     ],
 
     footer: {
       disclaimer:
         "Bu yapay zeka asistanı, İslami referanslar ve doğrulanmış eğitim materyalleri dahil olmak üzere güvenilir bilgi kaynaklarına dayalı cevaplar sunmak üzere tasarlanmıştır.",
 
-      note: "Cevaplar yalnızca bilgilendirme amaçlıdır ve gerektiğinde âlimlerin görüşünün yerini almaz.",
-    },
+      note: "Cevaplar yalnızca bilgilendirme amaçlıdır ve gerektiğinde âlimlerin görüşünün yerini almaz."
+    }
   },
 
   footer: {
     disclaimer:
       "Tüm içerikler orijinal ve güvenilir kaynaklardan alınmıştır. Hata bildirimleri ve geri bildirimler memnuniyetle karşılanır.",
 
-    tagline: "Otantik İslami içerik için özenle hazırlanmıştır",
+    tagline: "Otantik İslami içerik için özenle hazırlanmıştır"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadis",
-      backButton: "Geri dön",
+      backButton: "Geri dön"
     },
 
     sections: {
@@ -304,8 +304,8 @@ export default {
       arabicText: "Arapça Metin",
       explanation: "Açıklama",
       authentication: "Sahihlik",
-      lessons: "Faydalar ve Dersler",
-    },
+      lessons: "Faydalar ve Dersler"
+    }
   },
   other: {
     part: "Bölüm",
@@ -313,11 +313,11 @@ export default {
     verse: "Ayet",
     chapter: "Sure",
     page: "Sayfa",
-    breakingNews: "Son dakika",
+    breakingNews: "Son dakika"
   },
   dailyRemined: {
     title: "Bugünün Işığı",
-    subtitle: "Gününüz için seçilen bir ayet ve hadisi durup düşünün.",
+    subtitle: "Gününüz için seçilen bir ayet ve hadisi durup düşünün."
   },
   baseFooter: {
     contact: {
@@ -325,16 +325,17 @@ export default {
       name: "Adınız",
       email: "E-posta Adresiniz",
       msg: "Mesajınız",
-      sendMsg: "Mesaj Gönder",
+      sendMsg: "Mesaj Gönder"
     },
     followUs: "Bizi Takip Edin",
     QA: "Hızlı Erişim",
     logoB:
       "Kur’an, Hadis, namaz vakitleri, yapay zeka asistanı ve günlük İslami araçlar—all tek bir modern platformda.",
     whatsapp: "WhatsApp'ta Sohbet Et",
-    rsr: "Tüm hakları saklıdır",
+    rsr: "Tüm hakları saklıdır"
   },
   compareRelg: {
+    note: `Bu sayfa, başlıca dünya dinlerinin karşılaştırmalı bir özetini sunmaktadır. İslami bir bakış açısıyla Kur'an, önceki ilahi vahiylerin geçmiş toplumlara gönderildiğini, ancak zamanla insan eliyle tahrifata (tahrif) uğradığını doğrulamaktadır. Kur'an'da şöyle buyrulmaktadır: \\"Şüphesiz o Zikr'i (Kur'an'ı) biz indirdik biz! Ve onun koruyucusu da elbette biziz.\\" (15:9). Bu sayfa, söz konusu farklılıkları tarihi ve metinsel kanıtlar ışığında incelemektedir.`,
     mainTitle: "Dinler Arasında Rasyonel Bir Yolculuk",
     headerTitle: "İnsan Varlığını Tanımlayan Sorular",
     story: `
@@ -397,8 +398,8 @@ Felsefi açıdan Budizm, tutarlı yasalar ve fiziksel hassasiyetle yönetilen, y
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -418,8 +419,8 @@ Bunun yanı sıra, bazı pasajlar Tanrı'yı tanımlamak için insan dilini kull
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -438,8 +439,8 @@ Sorun, tam ilahilik ve tam insanlığın tek bir kişide birleşmesiyle ortaya �
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -471,10 +472,10 @@ Tanrı zaman, mekan veya fiziksel sınırlara tabi değildir. Kur'an ayrıca şu
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -508,8 +509,8 @@ Bazıları ayrıca, dünya hayatından el etek çekmeye, keşişliğe ve benlikt
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -529,8 +530,8 @@ Metinsel analiz açısından, Richard Elliott Friedman da dahil olmak üzere baz
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -550,8 +551,8 @@ Eleştirmenler ayrıca, Hristiyanlığın tarihsel olarak ekonomi, ceza hukuku v
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -583,10 +584,10 @@ Sıklıkla alıntılanan örnekler; Birmingham Kur'an'ı gibi kadim metinler ve 
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -618,8 +619,8 @@ Bu perspektiften, bilinçli bir hafıza olmaksızın sorumluluk, anlamlı bir ah
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -638,8 +639,8 @@ Seküler etiğin savunucuları ise, ahiret inancı olmaksızın ahlakın akıl, 
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -658,8 +659,8 @@ Hristiyan ilahiyatçılar genellikle kurtuluşun sadece sözlü bir itirafı de�
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -697,11 +698,11 @@ Bu çerçeve, hem bireysel sorumluluğu hem de mutlak adaleti korumayı hedefler
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -713,7 +714,7 @@ Bu çerçeve, hem bireysel sorumluluğu hem de mutlak adaleti korumayı hedefler
         subtitleHighlight:
           "Yaratıcı, varoluşun amacı, ahlak ve ölümden sonra bizi bekleyenler.",
 
-        scrollIndicator: "Yolculuğa başlamak için aşağı kaydırın",
+        scrollIndicator: "Yolculuğa başlamak için aşağı kaydırın"
       },
 
       storySection: {
@@ -726,7 +727,7 @@ Bu çerçeve, hem bireysel sorumluluğu hem de mutlak adaleti korumayı hedefler
           "Her insan, dikkat dağıtıcı unsurlar ortadan kalktığında sessizliğin bir anına ulaşır – ve en derin sorular nihayet yüzeye çıkar.",
 
         ending: "Bu tren Dünya gezegenidir,",
-        ending2: "ve yolculuk sizin hayatınızdır.",
+        ending2: "ve yolculuk sizin hayatınızdır."
       },
 
       coreQuestions: {
@@ -737,7 +738,7 @@ Bu çerçeve, hem bireysel sorumluluğu hem de mutlak adaleti korumayı hedefler
 
         philosophicalDiscussionTitle: "Felsefi tartışma",
 
-        referencesTitle: "Referanslar",
+        referencesTitle: "Referanslar"
       },
 
       futureResearch: {
@@ -765,15 +766,15 @@ Bu çerçeve, hem bireysel sorumluluğu hem de mutlak adaleti korumayı hedefler
           "İnsan doğası",
           "Anlam",
           "Medeniyet",
-          "Etik",
+          "Etik"
         ],
 
-        footer: "Yeni bölümler yakında eklenecek",
+        footer: "Yeni bölümler yakında eklenecek"
       },
 
       imageAlt: {
-        hero: "Dinlerin karşılaştırılması",
-      },
-    },
-  },
+        hero: "Dinlerin karşılaştırılması"
+      }
+    }
+  }
 };

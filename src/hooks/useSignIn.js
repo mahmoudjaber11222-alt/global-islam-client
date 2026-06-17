@@ -21,7 +21,7 @@ export default function useSignIn() {
     setLoading(true);
     const data = await handleUser(emialValue, passwordValue);
     if (data?.data) {
-      setUser(data?.data?.shortData);
+      setUser({ ...data?.data?.shortData, token: data?.data?.token });
       navigate("/dashboard/overview");
     }
     setError(data?.error);
@@ -36,9 +36,9 @@ export default function useSignIn() {
       setLoading,
       setError,
       handleUser,
-      handleSignIn
+      handleSignIn,
     },
     loaderes: { loading },
-    error: { error }
+    error: { error },
   };
 }

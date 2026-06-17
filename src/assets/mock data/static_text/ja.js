@@ -11,23 +11,23 @@ export default {
           tirmidhi: "ティルミズィー",
           abudawood: "アブー・ダーウード",
           nasai: "ナサーイー",
-          ibnmajah: "イブン・マージャ",
-        },
-      },
+          ibnmajah: "イブン・マージャ"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "現在の言語はまだサポートされていません",
       msg: "この言語は現在、ハディースデータセットでまだサポートされていません。",
       description:
-        "引き続きスムーズにハディースを検索・閲覧できるよう、英語が自動的に代替言語として選択されました。より幅広い多言語サポートと改善された検索結果のために、高度モードを試すこともできます。",
+        "引き続きスムーズにハディースを検索・閲覧できるよう、英語が自動的に代替言語として選択されました。より幅広い多言語サポートと改善された検索結果のために、高度モードを試すこともできます。"
     },
 
     initialPlaceholder:
       "ハディースを検索して、格付け、語り手、参照情報などの詳細を表示します",
 
     loading: {
-      label: "ハディースを読み込み中...",
+      label: "ハディースを読み込み中..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "参照",
         referenceLabel: "参照",
         inBookReference: "書籍内参照",
-        arabicReference: "アラビア語参照",
-      },
+        arabicReference: "アラビア語参照"
+      }
     },
 
     emptyState: "ハディースが見つかりません",
 
     pagination: {
       prev: "前へ",
-      next: "次へ",
-    },
+      next: "次へ"
+    }
   },
 
   switch: {
     title: {
       advanced: "高度モード",
-      normal: "通常モード",
+      normal: "通常モード"
     },
 
     description: {
       advanced: "より深い理解を備えたセマンティック検索",
-      normal: "フィルターベースの高速検索",
-    },
+      normal: "フィルターベースの高速検索"
+    }
   },
 
   navbar: {
@@ -75,19 +75,19 @@ export default {
         islamicHistory: "イスラムの歴史",
         prayerInIslam: "イスラムにおける礼拝",
         womenInIslam: "イスラムにおける女性",
-        purification: "浄化とウドゥー",
+        purification: "浄化とウドゥー"
       },
 
       learn: "学ぶ",
 
       learnNested: {
         quranTajweed: "クルアーンとタジュウィードを学ぶ",
-        arabic: "アラビア語を学ぶ",
+        arabic: "アラビア語を学ぶ"
       },
 
       dashboard: "ダッシュボード",
-      aiAssistant: "AI アシスタント",
-    },
+      aiAssistant: "AI アシスタント"
+    }
   },
 
   hero: {
@@ -96,7 +96,7 @@ export default {
     title: {
       explore: "以下とともにイスラームを探求する",
       clarity: "明確さ",
-      peace: "& 平穏",
+      peace: "& 平穏"
     },
 
     description:
@@ -105,24 +105,24 @@ export default {
     actions: {
       introductionToIslam: "イスラームについて学ぶ",
       islamQA: "イスラームQ&A（AIアシスタント）",
-      continueWebsite: "サイトへ進む",
-    },
+      continueWebsite: "サイトへ進む"
+    }
   },
   learning: {
     quran: {
       title: "クルアーンとタジュウィードを学ぶ",
       subtitle:
-        "クルアーンの朗読を改善し、タジュウィードの規則を段階的に理解します。",
+        "クルアーンの朗読を改善し、タジュウィードの規則を段階的に理解します。"
     },
     arabic: {
       title: "アラビア語を学ぶ",
       subtitle:
-        "分かりやすく体系的なレッスンでアラビア語のスキルを身につけます。",
+        "分かりやすく体系的なレッスンでアラビア語のスキルを身につけます。"
     },
     default: {
       title: "学習セクション",
-      subtitle: "知識と理解を深めるための教育コンテンツを探しましょう。",
-    },
+      subtitle: "知識と理解を深めるための教育コンテンツを探しましょう。"
+    }
   },
   explore: {
     searchBar: {
@@ -132,55 +132,55 @@ export default {
 
       placeholder: "例：両親への親切に関するハディース",
 
-      button: "検索",
+      button: "検索"
     },
 
     header: {
       title: "ハディース検索ライブラリ",
-      subtitle: "現代的な読書体験で、真正なハディースを即座に探索できます。",
+      subtitle: "現代的な読書体験で、真正なハディースを即座に探索できます。"
     },
 
     content: {
       heroTitle: "強力な検索で真正なハディースコレクションを発見する",
 
       loading: {
-        label: "ハディースコレクションを検索中...",
+        label: "ハディースコレクションを検索中..."
       },
 
       error: {
         title: "ハディースを読み込めません",
         message:
-          "現在、伝承を取得できませんでした。接続を確認して再試行してください。",
+          "現在、伝承を取得できませんでした。接続を確認して再試行してください。"
       },
 
       empty: {
-        title: "一致するハディースが見つかりません",
+        title: "一致するハディースが見つかりません"
       },
 
       card: {
         reference: "ハディース参照",
-        readMore: "全文を読む",
-      },
-    },
+        readMore: "全文を読む"
+      }
+    }
   },
 
   home: {
     news: {
       title: "ムスリムコミュニティの最新情報",
-      subtitle: "イスラーム世界の重要な最新情報を確認できます",
+      subtitle: "イスラーム世界の重要な最新情報を確認できます"
     },
 
     prayer: {
       title: "礼拝カウントダウン",
       subtitle: "次の礼拝に備えましょう",
       button: "礼拝時間を見る",
-      nextPrayerLabel: "次の礼拝時間：",
+      nextPrayerLabel: "次の礼拝時間："
     },
 
     athkar: {
       title: "朝夕のアズカール",
       subtitle: "心をつなぎ続ける日々の記念",
-      button: "さらに見る",
+      button: "さらに見る"
     },
 
     qibla: {
@@ -193,8 +193,8 @@ export default {
       warning:
         "端末が方位センサーに対応していない場合、コンパスの精度に影響が出る可能性があります。",
 
-      errorTitle: "権限が拒否されました",
-    },
+      errorTitle: "権限が拒否されました"
+    }
   },
 
   prayers: {
@@ -202,7 +202,7 @@ export default {
 
     header: {
       title: "礼拝時間",
-      subtitle: "創造主との日々のつながりの瞬間",
+      subtitle: "創造主との日々のつながりの瞬間"
     },
 
     times: {
@@ -210,7 +210,7 @@ export default {
       Dhuhr: "ズフル",
       Asr: "アスル",
       Maghrib: "マグリブ",
-      Isha: "イシャー",
+      Isha: "イシャー"
     },
 
     qibla: {
@@ -218,50 +218,50 @@ export default {
       warning: "OSが方位に対応していない場合、コンパス計算に影響します。",
       errorTitle: "権限が拒否されました",
       enableLocation: "位置情報を有効にする",
-      refreshLocation: "キブラ方向を更新",
+      refreshLocation: "キブラ方向を更新"
     },
 
     list: {
-      warning: "計算方法により時間が多少異なる場合があります。",
-    },
+      warning: "計算方法により時間が多少異なる場合があります。"
+    }
   },
 
   quran: {
     header: {
       title: "クルアーン",
-      subtitle: "朗読と内省のための日々の伴侶",
+      subtitle: "朗読と内省のための日々の伴侶"
     },
 
     search: {
       noResultTitle: "データがありません",
-      noResultMessage: "表示するデータがありません",
-    },
+      noResultMessage: "表示するデータがありません"
+    }
   },
 
   athkar: {
     title: "日々の記念",
-    subtitle: "毎日のズィクルと内省を継続しましょう",
+    subtitle: "毎日のズィクルと内省を継続しましょう"
   },
 
   ai: {
     header: {
       title: "グローバル・イスラームAIアシスタント",
       subtitle:
-        "クルアーン、スンナ、信頼できる学者に基づいた明確なイスラーム回答を提供します",
+        "クルアーン、スンナ、信頼できる学者に基づいた明確なイスラーム回答を提供します"
     },
 
     loading: {
-      label: "読み込み中...",
+      label: "読み込み中..."
     },
 
     error: {
       title: "リクエスト上限に達しました",
       message:
-        "現在サービスに接続できません。しばらくしてから再試行してください。",
+        "現在サービスに接続できません。しばらくしてから再試行してください。"
     },
 
     input: {
-      placeholder: "イスラームについて質問してください...",
+      placeholder: "イスラームについて質問してください..."
     },
 
     suggestions: [
@@ -271,28 +271,28 @@ export default {
       "旅行中に礼拝できますか？",
       "礼拝中に香水を使うことは許されますか？",
       "礼拝を無効にするものは何ですか？",
-      "仕事で礼拝を遅らせる حكم",
+      "仕事で礼拝を遅らせる حكم"
     ],
 
     footer: {
       disclaimer:
         "このAIアシスタントは、イスラーム参考資料や検証された教育資料を含む、信頼できる知識ソースに基づいて回答を提供するよう設計されています。",
 
-      note: "回答は情報提供のみを目的としており、必要に応じて学者の助言に代わるものではありません。",
-    },
+      note: "回答は情報提供のみを目的としており、必要に応じて学者の助言に代わるものではありません。"
+    }
   },
 
   footer: {
     disclaimer:
       "表示されているすべてのコンテンツは信頼できる元の情報源に基づいています。誤りの報告やフィードバックを歓迎します。",
 
-    tagline: "真正なイスラームコンテンツのために丁寧に構築されています",
+    tagline: "真正なイスラームコンテンツのために丁寧に構築されています"
   },
 
   hadith: {
     header: {
       hadithLabel: "ハディース",
-      backButton: "戻る",
+      backButton: "戻る"
     },
 
     sections: {
@@ -300,8 +300,8 @@ export default {
       arabicText: "アラビア語本文",
       explanation: "解説",
       authentication: "真正性",
-      lessons: "教訓と فائد",
-    },
+      lessons: "教訓と فائد"
+    }
   },
   other: {
     part: "パート",
@@ -309,12 +309,12 @@ export default {
     verse: "節",
     chapter: "章",
     page: "ページ",
-    breakingNews: "速報",
+    breakingNews: "速報"
   },
   dailyRemined: {
     title: "今日の光",
     subtitle:
-      "今日のために選ばれた聖句とハディースについて、少し立ち止まって考えてみましょう。",
+      "今日のために選ばれた聖句とハディースについて、少し立ち止まって考えてみましょう。"
   },
   baseFooter: {
     contact: {
@@ -322,16 +322,17 @@ export default {
       name: "あなたの名前",
       email: "あなたのメール",
       msg: "あなたのメッセージ",
-      sendMsg: "メッセージを送信",
+      sendMsg: "メッセージを送信"
     },
     followUs: "フォローする",
     QA: "クイックアクセス",
     logoB:
       "クルアーン、ハディース、礼拝時間、AIアシスタント、毎日のイスラムツール—all を1つのモダンプラットフォームに。",
     whatsapp: "WhatsAppでチャット",
-    rsr: "全著作権所有",
+    rsr: "全著作権所有"
   },
   compareRelg: {
+    note: "このページでは、世界の主要な宗教の比較概要を紹介しています。イスラームの視点から言えば、クルアーンは以前の神聖な啓示がかつての諸民族に遣わされたものの、時の経過とともに人間の手による改変（タハリーフ）を被ったことを認めています。クルアーンにはこう記されています。「本当にわれこそは、その訓戒（クルアーン）をくだしたのである。また必ずそれを守護するものである。」（15:9）。このページでは、歴史的および文献的な証拠に照らして、これらの相違点を検証します。",
     mainTitle: "宗教を巡る理性的な旅",
     headerTitle: "人間の存在を定義する問い",
     story: `
@@ -394,8 +395,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -415,8 +416,8 @@ export default {
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -435,8 +436,8 @@ export default {
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -468,10 +469,10 @@ export default {
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -505,8 +506,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -526,8 +527,8 @@ export default {
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -547,8 +548,8 @@ export default {
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -580,10 +581,10 @@ export default {
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -615,8 +616,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -635,8 +636,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -655,8 +656,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -694,11 +695,11 @@ export default {
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -710,7 +711,7 @@ export default {
         subtitleHighlight:
           "創造主、存在の目的、道徳、そして死後に何が待ち受けているのか。",
 
-        scrollIndicator: "下にスクロールして旅を始める",
+        scrollIndicator: "下にスクロールして旅を始める"
       },
 
       storySection: {
@@ -723,7 +724,7 @@ export default {
           "すべての人間は、いつか気晴らしが消え去る静寂の瞬間に到達します。そして、最も深淵な問いがついに浮かび上がるのです。",
 
         ending: "この列車は地球であり、",
-        ending2: "その旅とはあなたの人生そのものです。",
+        ending2: "その旅とはあなたの人生そのものです。"
       },
 
       coreQuestions: {
@@ -734,7 +735,7 @@ export default {
 
         philosophicalDiscussionTitle: "哲学的な議論",
 
-        referencesTitle: "参照",
+        referencesTitle: "参照"
       },
 
       futureResearch: {
@@ -762,15 +763,15 @@ export default {
           "人間の本質",
           "意味",
           "文明",
-          "倫理",
+          "倫理"
         ],
 
-        footer: "新しいセクションがまもなく追加されます",
+        footer: "新しいセクションがまもなく追加されます"
       },
 
       imageAlt: {
-        hero: "宗教比較",
-      },
-    },
-  },
+        hero: "宗教比較"
+      }
+    }
+  }
 };

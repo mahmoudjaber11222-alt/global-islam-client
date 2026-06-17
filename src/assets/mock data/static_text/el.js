@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Τιρμιδί",
           abudawood: "Αμπού Νταούντ",
           nasai: "Νασάι",
-          ibnmajah: "Ιμπν Ματζάχ",
-        },
-      },
+          ibnmajah: "Ιμπν Ματζάχ"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Η τρέχουσα γλώσσα δεν υποστηρίζεται ακόμη",
       msg: "Αυτή η γλώσσα δεν υποστηρίζεται ακόμα από τη βάση δεδομένων hadith.",
       description:
-        "Τα Αγγλικά έχουν επιλεγεί αυτόματα ως εναλλακτική γλώσσα για να συνεχίσετε την περιήγηση και την αναζήτηση. Μπορείτε επίσης να δοκιμάσετε την Προηγμένη λειτουργία.",
+        "Τα Αγγλικά έχουν επιλεγεί αυτόματα ως εναλλακτική γλώσσα για να συνεχίσετε την περιήγηση και την αναζήτηση. Μπορείτε επίσης να δοκιμάσετε την Προηγμένη λειτουργία."
     },
 
     initialPlaceholder:
       "Αναζήτηση hadith για λεπτομέρειες όπως αξιολόγηση, αφηγητές και αναφορά",
 
     loading: {
-      label: "Φόρτωση hadith...",
+      label: "Φόρτωση hadith..."
     },
 
     hadithCard: {
@@ -38,27 +38,27 @@ export default {
         referencesTitle: "Αναφορές",
         referenceLabel: "Αναφορά",
         inBookReference: "Αναφορά στο βιβλίο",
-        arabicReference: "Αραβική αναφορά",
-      },
+        arabicReference: "Αραβική αναφορά"
+      }
     },
 
     emptyState: "Δεν βρέθηκαν hadith",
 
     pagination: {
       prev: "Προηγούμενο",
-      next: "Επόμενο",
-    },
+      next: "Επόμενο"
+    }
   },
 
   switch: {
     title: {
       advanced: "Προηγμένη λειτουργία",
-      normal: "Κανονική λειτουργία",
+      normal: "Κανονική λειτουργία"
     },
     description: {
       advanced: "Σημασιολογική αναζήτηση με βαθύτερη κατανόηση",
-      normal: "Γρήγορη αναζήτηση με φίλτρα",
-    },
+      normal: "Γρήγορη αναζήτηση με φίλτρα"
+    }
   },
 
   navbar: {
@@ -72,23 +72,23 @@ export default {
         islamicHistory: "Ιστορία του Ισλάμ",
         prayerInIslam: "Προσευχή στο Ισλάμ",
         womenInIslam: "Γυναίκες στο Ισλάμ",
-        purification: "Καθαρισμός και πλύση",
+        purification: "Καθαρισμός και πλύση"
       },
       learn: "Μάθηση",
       learnNested: {
         quranTajweed: "Μάθε Κοράνι και Tajweed",
-        arabic: "Μάθε Αραβικά",
+        arabic: "Μάθε Αραβικά"
       },
       dashboard: "Πίνακας ελέγχου",
-      aiAssistant: "Βοηθός AI",
-    },
+      aiAssistant: "Βοηθός AI"
+    }
   },
 
   hero: {
     title: {
       explore: "Εξερεύνησε το Ισλάμ με",
       clarity: "Σαφήνεια",
-      peace: "& Ειρήνη",
+      peace: "& Ειρήνη"
     },
 
     description:
@@ -97,25 +97,25 @@ export default {
     actions: {
       introductionToIslam: "Μάθε για το Ισλάμ",
       islamQA: "Ισλάμ Ε&Α (Βοηθός ΤΝ)",
-      continueWebsite: "Συνέχεια στον ιστότοπο",
-    },
+      continueWebsite: "Συνέχεια στον ιστότοπο"
+    }
   },
   learning: {
     quran: {
       title: "Μάθετε το Κοράνι και Τατζγουίντ",
       subtitle:
-        "Βελτιώστε την απαγγελία του Κορανίου και κατανοήστε τους κανόνες του Τατζγουίντ βήμα προς βήμα.",
+        "Βελτιώστε την απαγγελία του Κορανίου και κατανοήστε τους κανόνες του Τατζγουίντ βήμα προς βήμα."
     },
     arabic: {
       title: "Μάθετε αραβικά",
       subtitle:
-        "Αναπτύξτε τις δεξιότητές σας στην αραβική γλώσσα μέσα από σαφή και οργανωμένα μαθήματα.",
+        "Αναπτύξτε τις δεξιότητές σας στην αραβική γλώσσα μέσα από σαφή και οργανωμένα μαθήματα."
     },
     default: {
       title: "Ενότητα μάθησης",
       subtitle:
-        "Εξερευνήστε εκπαιδευτικό περιεχόμενο σχεδιασμένο για να ενισχύσει τις γνώσεις και την κατανόησή σας.",
-    },
+        "Εξερευνήστε εκπαιδευτικό περιεχόμενο σχεδιασμένο για να ενισχύσει τις γνώσεις και την κατανόησή σας."
+    }
   },
   explore: {
     searchBar: {
@@ -125,57 +125,57 @@ export default {
 
       placeholder: "Παράδειγμα: Χαντίθ για την καλοσύνη προς τους γονείς",
 
-      button: "Αναζήτηση",
+      button: "Αναζήτηση"
     },
 
     header: {
       title: "Βιβλιοθήκη Αναζήτησης Χαντίθ",
       subtitle:
-        "Εξερεύνησε άμεσα αυθεντικά Χαντίθ με μια σύγχρονη εμπειρία ανάγνωσης.",
+        "Εξερεύνησε άμεσα αυθεντικά Χαντίθ με μια σύγχρονη εμπειρία ανάγνωσης."
     },
 
     content: {
       heroTitle: "Ανακάλυψε αυθεντικές συλλογές Χαντίθ με ισχυρή αναζήτηση",
 
       loading: {
-        label: "Αναζήτηση συλλογών Χαντίθ...",
+        label: "Αναζήτηση συλλογών Χαντίθ..."
       },
 
       error: {
         title: "Αδυναμία φόρτωσης Χαντίθ",
         message:
-          "Δεν μπορέσαμε να ανακτήσουμε τις αφηγήσεις αυτή τη στιγμή. Έλεγξε τη σύνδεσή σου και προσπάθησε ξανά.",
+          "Δεν μπορέσαμε να ανακτήσουμε τις αφηγήσεις αυτή τη στιγμή. Έλεγξε τη σύνδεσή σου και προσπάθησε ξανά."
       },
 
       empty: {
-        title: "Δεν βρέθηκαν αντίστοιχα Χαντίθ",
+        title: "Δεν βρέθηκαν αντίστοιχα Χαντίθ"
       },
 
       card: {
         reference: "Αναφορά Χαντίθ",
-        readMore: "Διάβασε ολόκληρο το χαντίθ",
-      },
-    },
+        readMore: "Διάβασε ολόκληρο το χαντίθ"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Ενημερώσεις Μουσουλμανικής Κοινότητας",
       subtitle:
-        "Μείνε ενημερωμένος με σημαντικές ενημερώσεις από τον μουσουλμανικό κόσμο",
+        "Μείνε ενημερωμένος με σημαντικές ενημερώσεις από τον μουσουλμανικό κόσμο"
     },
 
     prayer: {
       title: "Αντίστροφη Μέτρηση Προσευχής",
       subtitle: "Προετοιμάσου για την επόμενη προσευχή",
       button: "Προβολή ωρών προσευχής",
-      nextPrayerLabel: "Επόμενη προσευχή στις:",
+      nextPrayerLabel: "Επόμενη προσευχή στις:"
     },
 
     athkar: {
       title: "Πρωινά & Βραδινά Αθκάρ",
       subtitle: "Καθημερινή μνήμη για να διατηρείς την καρδιά σου συνδεδεμένη",
-      button: "Δείτε περισσότερα αθκάρ",
+      button: "Δείτε περισσότερα αθκάρ"
     },
 
     qibla: {
@@ -188,22 +188,22 @@ export default {
       warning:
         "Αν η συσκευή σου δεν υποστηρίζει αισθητήρες προσανατολισμού, η ακρίβεια της πυξίδας μπορεί να επηρεαστεί.",
 
-      errorTitle: "Άρνηση Άδειας",
-    },
+      errorTitle: "Άρνηση Άδειας"
+    }
   },
 
   prayers: {
     nextLabel: "Επόμενη προσευχή στις",
     header: {
       title: "Ώρες Προσευχής",
-      subtitle: "Μια καθημερινή στιγμή σύνδεσης με τον Δημιουργό σου",
+      subtitle: "Μια καθημερινή στιγμή σύνδεσης με τον Δημιουργό σου"
     },
     times: {
       Fajr: "Φατζρ",
       Dhuhr: "Ζουχρ",
       Asr: "Άσρ",
       Maghrib: "Μαγκρίμπ",
-      Isha: "Ισά",
+      Isha: "Ισά"
     },
     qibla: {
       loading: "Λήψη τοποθεσίας...",
@@ -211,51 +211,51 @@ export default {
         "Αν το λειτουργικό σύστημα δεν υποστηρίζει προσανατολισμό, αυτό επηρεάζει τους υπολογισμούς κατεύθυνσης της πυξίδας.",
       errorTitle: "Άρνηση Άδειας",
       enableLocation: "Ενεργοποίηση Τοποθεσίας",
-      refreshLocation: "Ανανέωση κατεύθυνσης Κίμπλα",
+      refreshLocation: "Ανανέωση κατεύθυνσης Κίμπλα"
     },
 
     list: {
       warning:
-        "Οι ώρες μπορεί να διαφέρουν ελαφρώς ανάλογα με τη μέθοδο υπολογισμού.",
-    },
+        "Οι ώρες μπορεί να διαφέρουν ελαφρώς ανάλογα με τη μέθοδο υπολογισμού."
+    }
   },
 
   quran: {
     header: {
       title: "Κοράνι",
-      subtitle: "Ο καθημερινός σου σύντροφος για απαγγελία και στοχασμό",
+      subtitle: "Ο καθημερινός σου σύντροφος για απαγγελία και στοχασμό"
     },
 
     search: {
       noResultTitle: "Τα δεδομένα είναι κενά",
-      noResultMessage: "Δεν υπάρχουν δεδομένα για εμφάνιση",
-    },
+      noResultMessage: "Δεν υπάρχουν δεδομένα για εμφάνιση"
+    }
   },
 
   athkar: {
     title: "Καθημερινές Μνείες",
-    subtitle: "Μείνε συνεπής με την καθημερινή σου μνήμη και στοχασμό",
+    subtitle: "Μείνε συνεπής με την καθημερινή σου μνήμη και στοχασμό"
   },
 
   ai: {
     header: {
       title: "Παγκόσμιος Βοηθός ΤΝ Ισλάμ",
       subtitle:
-        "Λάβε σαφείς ισλαμικές απαντήσεις βασισμένες στο Κοράνι, τη Σούννα και αξιόπιστη επιστήμη",
+        "Λάβε σαφείς ισλαμικές απαντήσεις βασισμένες στο Κοράνι, τη Σούννα και αξιόπιστη επιστήμη"
     },
 
     loading: {
-      label: "Φόρτωση...",
+      label: "Φόρτωση..."
     },
 
     error: {
       title: "Έφτασες το όριο αιτημάτων",
       message:
-        "Δεν είναι δυνατή η πρόσβαση στην υπηρεσία γνώσης αυτή τη στιγμή. Δοκίμασε ξανά σύντομα.",
+        "Δεν είναι δυνατή η πρόσβαση στην υπηρεσία γνώσης αυτή τη στιγμή. Δοκίμασε ξανά σύντομα."
     },
 
     input: {
-      placeholder: "Κάνε μια ερώτηση για το Ισλάμ...",
+      placeholder: "Κάνε μια ερώτηση για το Ισλάμ..."
     },
 
     suggestions: [
@@ -265,15 +265,15 @@ export default {
       "Μπορώ να προσευχηθώ ενώ ταξιδεύω;",
       "Επιτρέπεται η χρήση αρώματος κατά την προσευχή;",
       "Τι ακυρώνει την προσευχή;",
-      "Η κρίση για την καθυστέρηση των προσευχών λόγω εργασίας",
+      "Η κρίση για την καθυστέρηση των προσευχών λόγω εργασίας"
     ],
 
     footer: {
       disclaimer:
         "Ο βοηθός ΤΝ έχει σχεδιαστεί για να παρέχει απαντήσεις βασισμένες σε επιλεγμένες και αξιόπιστες πηγές γνώσης, συμπεριλαμβανομένων ισλαμικών αναφορών και επαληθευμένου εκπαιδευτικού υλικού.",
 
-      note: "Οι απαντήσεις είναι για ενημερωτικούς σκοπούς και δεν πρέπει να αντικαθιστούν τη γνώμη λογίων όταν απαιτείται.",
-    },
+      note: "Οι απαντήσεις είναι για ενημερωτικούς σκοπούς και δεν πρέπει να αντικαθιστούν τη γνώμη λογίων όταν απαιτείται."
+    }
   },
 
   footer: {
@@ -281,13 +281,13 @@ export default {
       "Όλο το περιεχόμενο που εμφανίζεται προέρχεται από τις αρχικές αξιόπιστες πηγές του. Καλωσορίζουμε σχόλια ή αναφορές σφαλμάτων ώστε να εξεταστούν και να διορθωθούν.",
 
     tagline:
-      "Χτισμένο με φροντίδα για την παροχή αυθεντικού ισλαμικού περιεχομένου",
+      "Χτισμένο με φροντίδα για την παροχή αυθεντικού ισλαμικού περιεχομένου"
   },
 
   hadith: {
     header: {
       hadithLabel: "Χαντίθ",
-      backButton: "Επιστροφή",
+      backButton: "Επιστροφή"
     },
 
     sections: {
@@ -295,8 +295,8 @@ export default {
       arabicText: "Αραβικό Κείμενο",
       explanation: "Επεξήγηση",
       authentication: "Αξιολόγηση Αυθεντικότητας",
-      lessons: "Οφέλη & Διδάγματα",
-    },
+      lessons: "Οφέλη & Διδάγματα"
+    }
   },
   other: {
     part: "Μέρος",
@@ -304,12 +304,12 @@ export default {
     verse: "Στίχος",
     chapter: "Κεφάλαιο",
     page: "Σελίδα",
-    breakingNews: "Έκτακτες ειδήσεις",
+    breakingNews: "Έκτακτες ειδήσεις"
   },
   dailyRemined: {
     title: "Το Φως της Σήμερα",
     subtitle:
-      "Σταματήστε για λίγο και συλλογιστείτε ένα εδάφιο και ένα Χαντίθ επιλεγμένα για την ημέρα σας.",
+      "Σταματήστε για λίγο και συλλογιστείτε ένα εδάφιο και ένα Χαντίθ επιλεγμένα για την ημέρα σας."
   },
   baseFooter: {
     contact: {
@@ -317,16 +317,17 @@ export default {
       name: "Το όνομά σας",
       email: "Το email σας",
       msg: "Το μήνυμά σας",
-      sendMsg: "Αποστολή μηνύματος",
+      sendMsg: "Αποστολή μηνύματος"
     },
     followUs: "Ακολουθήστε μας",
     QA: "Γρήγορη πρόσβαση",
     logoB:
       "Κοράνι, Χαντίθ, ώρες προσευχής, βοηθός AI και καθημερινά ισλαμικά εργαλεία—all σε μία σύγχρονη πλατφόρμα.",
     whatsapp: "Συνομιλία στο WhatsApp",
-    rsr: "Με επιφύλαξη παντός δικαιώματος",
+    rsr: "Με επιφύλαξη παντός δικαιώματος"
   },
   compareRelg: {
+    note: `Αυτή η σελίδα παρουσιάζει μια συγκριτική επισκόπηση των κυριότερων θρησκειών του κόσμου. Από ισλαμική σκοπιά, το Κοράνι επιβεβαιώνει ότι προηγούμενες θεϊκές αποκαλύψεις στάλθηκαν σε παλαιότερα έθνη, αλλά με την πάροδο του χρόνου υπέστησαν ανθρώπινη αλλοίωση (tahrif). Το Κοράνι αναφέρει: «Πράγματι, Εμείς στείλαμε κάτω το Κοράνι, και πράγματι, Εμείς θα είμαστε ο φύλακάς του» (15:9). Αυτή η σελίδα εξετάζει αυτές τις διαφορές υπό το πρίσμα ιστορικών και κειμενικών αποδείξεων.`,
     mainTitle: "Ένα Ορθολογικό Ταξίδι Μέσα από τις Θρησκείες",
     headerTitle: "Ερωτήματα που Καθορίζουν την Ανθρώπινη Ύπαρξη",
     story: `
@@ -389,8 +390,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -410,8 +411,8 @@ export default {
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -430,8 +431,8 @@ export default {
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -463,10 +464,10 @@ export default {
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -500,8 +501,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -521,8 +522,8 @@ export default {
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -542,8 +543,8 @@ export default {
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -575,10 +576,10 @@ export default {
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -610,8 +611,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -630,8 +631,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -650,8 +651,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -689,11 +690,11 @@ export default {
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -705,7 +706,7 @@ export default {
         subtitleHighlight:
           "τον Δημιουργό, τον σκοπό της ύπαρξης, την ηθική και το τι περιμένει πέρα από τον θάνατο.",
 
-        scrollIndicator: "Κάντε Κύλιση για να Ξεκινήσετε το Ταξίδι",
+        scrollIndicator: "Κάντε Κύλιση για να Ξεκινήσετε το Ταξίδι"
       },
 
       storySection: {
@@ -718,7 +719,7 @@ export default {
           "Κάθε άνθρωπος φτάνει τελικά σε μια στιγμή σιωπής όπου οι περισπασμοί ξεθωριάζουν — και τα πιο βαθιά ερωτήματα επιτέλους αναδύονται.",
 
         ending: "Αυτό το τρένο είναι ο Πλανήτης Γη,",
-        ending2: "και το ταξίδι είναι η ζωή σας.",
+        ending2: "και το ταξίδι είναι η ζωή σας."
       },
 
       coreQuestions: {
@@ -729,7 +730,7 @@ export default {
 
         philosophicalDiscussionTitle: "Φιλοσοφική Συζήτηση",
 
-        referencesTitle: "Παραπομπές",
+        referencesTitle: "Παραπομπές"
       },
 
       futureResearch: {
@@ -757,15 +758,15 @@ export default {
           "Ανθρώπινη Φύση",
           "Νόημα",
           "Πολιτισμοί",
-          "Δεοντολογία",
+          "Δεοντολογία"
         ],
 
-        footer: "Νέες Ενότητες Θα Προστεθούν Σύντομα",
+        footer: "Νέες Ενότητες Θα Προστεθούν Σύντομα"
       },
 
       imageAlt: {
-        hero: "Σύγκριση θρησκειών",
-      },
-    },
-  },
+        hero: "Σύγκριση θρησκειών"
+      }
+    }
+  }
 };

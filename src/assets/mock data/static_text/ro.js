@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Limba curentă nu este încă suportată",
       msg: "Această limbă nu este momentan suportată în baza de date a hadithurilor.",
       description:
-        "Engleza a fost selectată automat ca limbă de rezervă pentru a putea continua căutarea și navigarea hadithurilor fără probleme. De asemenea, poți încerca Modul Avansat pentru suport mai larg pentru mai multe limbi și rezultate îmbunătățite.",
+        "Engleza a fost selectată automat ca limbă de rezervă pentru a putea continua căutarea și navigarea hadithurilor fără probleme. De asemenea, poți încerca Modul Avansat pentru suport mai larg pentru mai multe limbi și rezultate îmbunătățite."
     },
 
     initialPlaceholder:
       "Caută un hadith pentru a vedea detalii precum gradarea, naratorii și referințele",
 
     loading: {
-      label: "Se încarcă hadithurile...",
+      label: "Se încarcă hadithurile..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Referințe",
         referenceLabel: "Referință",
         inBookReference: "Referință în carte",
-        arabicReference: "Referință în arabă",
-      },
+        arabicReference: "Referință în arabă"
+      }
     },
 
     emptyState: "Nu au fost găsite hadithuri",
 
     pagination: {
       prev: "Anterior",
-      next: "Următor",
-    },
+      next: "Următor"
+    }
   },
 
   switch: {
     title: {
       advanced: "Mod avansat",
-      normal: "Mod normal",
+      normal: "Mod normal"
     },
 
     description: {
       advanced: "Căutare semantică cu înțelegere mai profundă",
-      normal: "Căutare rapidă bazată pe filtre",
-    },
+      normal: "Căutare rapidă bazată pe filtre"
+    }
   },
 
   navbar: {
@@ -75,24 +75,24 @@ export default {
         islamicHistory: "Istorie islamică",
         prayerInIslam: "Rugăciunea în Islam",
         womenInIslam: "Femeile în Islam",
-        purification: "Purificare și abluțiune",
+        purification: "Purificare și abluțiune"
       },
 
       learn: "Învață",
       learnNested: {
         quranTajweed: "Învață Coranul și tajwid",
-        arabic: "Învață limba arabă",
+        arabic: "Învață limba arabă"
       },
 
       dashboard: "Panou de control",
-      aiAssistant: "Asistent AI",
-    },
+      aiAssistant: "Asistent AI"
+    }
   },
   hero: {
     title: {
       explore: "Explorează Islamul cu",
       clarity: "Claritate",
-      peace: "& Pace",
+      peace: "& Pace"
     },
 
     description:
@@ -101,25 +101,25 @@ export default {
     actions: {
       introductionToIslam: "Învață despre Islam",
       islamQA: "Întrebări și Răspunsuri Islamice (Asistent AI)",
-      continueWebsite: "Continuă pe site",
-    },
+      continueWebsite: "Continuă pe site"
+    }
   },
   learning: {
     quran: {
       title: "Învață Coranul și Tajwid",
       subtitle:
-        "Îmbunătățește-ți recitarea Coranului și înțelege regulile Tajwid pas cu pas.",
+        "Îmbunătățește-ți recitarea Coranului și înțelege regulile Tajwid pas cu pas."
     },
     arabic: {
       title: "Învață limba arabă",
       subtitle:
-        "Dezvoltă-ți abilitățile de limbă arabă prin lecții clare și structurate.",
+        "Dezvoltă-ți abilitățile de limbă arabă prin lecții clare și structurate."
     },
     default: {
       title: "Secțiunea de învățare",
       subtitle:
-        "Explorează conținut educațional conceput pentru a-ți consolida cunoștințele și înțelegerea.",
-    },
+        "Explorează conținut educațional conceput pentru a-ți consolida cunoștințele și înțelegerea."
+    }
   },
 
   explore: {
@@ -131,13 +131,13 @@ export default {
 
       placeholder: "Exemplu: hadith despre bunătatea față de părinți",
 
-      button: "Caută",
+      button: "Caută"
     },
 
     header: {
       title: "Biblioteca de căutare hadith",
       subtitle:
-        "Explorează instant hadith-uri autentice cu o experiență modernă de citire.",
+        "Explorează instant hadith-uri autentice cu o experiență modernă de citire."
     },
 
     content: {
@@ -145,43 +145,43 @@ export default {
         "Descoperă colecții autentice de hadith cu o căutare puternică",
 
       loading: {
-        label: "Se caută colecțiile de hadith...",
+        label: "Se caută colecțiile de hadith..."
       },
 
       error: {
         title: "Nu s-au putut încărca hadith-urile",
         message:
-          "Nu am putut prelua relatările în acest moment. Verifică conexiunea și încearcă din nou.",
+          "Nu am putut prelua relatările în acest moment. Verifică conexiunea și încearcă din nou."
       },
 
       empty: {
-        title: "Nu au fost găsite hadith-uri potrivite",
+        title: "Nu au fost găsite hadith-uri potrivite"
       },
 
       card: {
         reference: "Referință hadith",
-        readMore: "Citește hadith-ul complet",
-      },
-    },
+        readMore: "Citește hadith-ul complet"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Actualizări comunitare musulmane",
-      subtitle: "Rămâi informat cu actualizări importante din lumea musulmană",
+      subtitle: "Rămâi informat cu actualizări importante din lumea musulmană"
     },
 
     prayer: {
       title: "Numărătoare inversă pentru rugăciune",
       subtitle: "Pregătește-te pentru următoarea rugăciune",
       button: "Vezi orele de rugăciune",
-      nextPrayerLabel: "Următoarea rugăciune la:",
+      nextPrayerLabel: "Următoarea rugăciune la:"
     },
 
     athkar: {
       title: "Dhikr de dimineață și seară",
       subtitle: "Amintire zilnică pentru conectarea inimii",
-      button: "Vezi mai multe dhikr",
+      button: "Vezi mai multe dhikr"
     },
 
     qibla: {
@@ -194,22 +194,22 @@ export default {
       warning:
         "Dacă dispozitivul nu suportă senzori de orientare, precizia busolei poate fi afectată.",
 
-      errorTitle: "Permisiune refuzată",
-    },
+      errorTitle: "Permisiune refuzată"
+    }
   },
 
   prayers: {
     nextLabel: "Următoarea rugăciune la",
     header: {
       title: "Orele de rugăciune",
-      subtitle: "Un moment zilnic de conexiune cu Creatorul tău",
+      subtitle: "Un moment zilnic de conexiune cu Creatorul tău"
     },
     times: {
       Fajr: "Fajr",
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
     qibla: {
       loading: "Se obține locația...",
@@ -217,50 +217,50 @@ export default {
         "Dacă sistemul de operare nu suportă orientarea, acest lucru afectează calculul busolei.",
       errorTitle: "Permisiune refuzată",
       enableLocation: "Activează locația",
-      refreshLocation: "Reîmprospătează direcția Qibla",
+      refreshLocation: "Reîmprospătează direcția Qibla"
     },
 
     list: {
-      warning: "Orele pot varia ușor în funcție de metoda de calcul.",
-    },
+      warning: "Orele pot varia ușor în funcție de metoda de calcul."
+    }
   },
 
   quran: {
     header: {
       title: "Coran",
-      subtitle: "Însoțitorul tău zilnic pentru recitare și reflecție",
+      subtitle: "Însoțitorul tău zilnic pentru recitare și reflecție"
     },
 
     search: {
       noResultTitle: "Nu există date",
-      noResultMessage: "Nu există date de afișat",
-    },
+      noResultMessage: "Nu există date de afișat"
+    }
   },
 
   athkar: {
     title: "Dhikr zilnic",
-    subtitle: "Rămâi consecvent în amintirea și reflecția zilnică",
+    subtitle: "Rămâi consecvent în amintirea și reflecția zilnică"
   },
 
   ai: {
     header: {
       title: "Asistent AI Islamic Global",
       subtitle:
-        "Primește răspunsuri clare islamice bazate pe Coran, Sunnah și cunoștințe de încredere",
+        "Primește răspunsuri clare islamice bazate pe Coran, Sunnah și cunoștințe de încredere"
     },
 
     loading: {
-      label: "Se încarcă...",
+      label: "Se încarcă..."
     },
 
     error: {
       title: "Limita de cereri a fost atinsă",
       message:
-        "Serviciul de cunoștințe nu este disponibil momentan. Încearcă din nou mai târziu.",
+        "Serviciul de cunoștințe nu este disponibil momentan. Încearcă din nou mai târziu."
     },
 
     input: {
-      placeholder: "Pune o întrebare despre Islam...",
+      placeholder: "Pune o întrebare despre Islam..."
     },
 
     suggestions: [
@@ -270,28 +270,28 @@ export default {
       "Pot să mă rog în timpul călătoriei?",
       "Este permis parfumul în timpul rugăciunii?",
       "Ce anulează rugăciunea?",
-      "Amânarea rugăciunii din cauza muncii",
+      "Amânarea rugăciunii din cauza muncii"
     ],
 
     footer: {
       disclaimer:
         "Acest asistent AI oferă răspunsuri bazate pe surse de cunoștințe verificate, inclusiv referințe islamice și materiale educaționale.",
 
-      note: "Răspunsurile sunt informative și nu înlocuiesc sfatul savanților atunci când este necesar.",
-    },
+      note: "Răspunsurile sunt informative și nu înlocuiesc sfatul savanților atunci când este necesar."
+    }
   },
 
   footer: {
     disclaimer:
       "Tot conținutul afișat provine din surse originale de încredere. Apreciem feedback-ul și raportările de erori pentru revizuire și corectare.",
 
-    tagline: "Construit cu grijă pentru conținut islamic autentic",
+    tagline: "Construit cu grijă pentru conținut islamic autentic"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadith",
-      backButton: "Înapoi",
+      backButton: "Înapoi"
     },
 
     sections: {
@@ -299,8 +299,8 @@ export default {
       arabicText: "Text arab",
       explanation: "Explicație",
       authentication: "Autenticitate",
-      lessons: "Lecții și beneficii",
-    },
+      lessons: "Lecții și beneficii"
+    }
   },
   other: {
     part: "Parte",
@@ -308,12 +308,12 @@ export default {
     verse: "Verset",
     chapter: "Capitol",
     page: "Pagină",
-    breakingNews: "Știri de ultimă oră",
+    breakingNews: "Știri de ultimă oră"
   },
   dailyRemined: {
     title: "Lumina Zilei",
     subtitle:
-      "Oprește-te puțin și reflectează asupra unui verset și unui hadith alese pentru ziua ta.",
+      "Oprește-te puțin și reflectează asupra unui verset și unui hadith alese pentru ziua ta."
   },
   baseFooter: {
     contact: {
@@ -321,16 +321,17 @@ export default {
       name: "Numele tău",
       email: "Emailul tău",
       msg: "Mesajul tău",
-      sendMsg: "Trimite mesaj",
+      sendMsg: "Trimite mesaj"
     },
     followUs: "Urmărește-ne",
     QA: "Acces rapid",
     logoB:
       "Coran, Hadith, orele de rugăciune, asistent AI și instrumente islamice zilnice—all într-o platformă modernă.",
     whatsapp: "Chat pe WhatsApp",
-    rsr: "Toate drepturile rezervate",
+    rsr: "Toate drepturile rezervate"
   },
   compareRelg: {
+    note: `Această pagină prezintă o privire de ansamblu comparativă asupra principalelor religii ale lumii. Din perspectivă islamică, Coranul afirmă că revelațiile divine anterioare au fost trimise națiunilor din trecut, dar, de-a lungul timpului, au suferit alterări umane (tahrif). Coranul stipulează: „Într-adevăr, Noi am coborât Coranul și, cu siguranță, Noi vom fi păzitorii săi” (15:9). Această pagină examinează aceste diferențe în lumina dovezilor istorice și textuale.`,
     mainTitle: "O călătorie rațională prin religii",
     headerTitle: "Întrebări care definesc existența umană",
     story: `
@@ -393,8 +394,8 @@ Din punct de vedere filosofic, budismul se confruntă cu provocarea de a explica
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -414,8 +415,8 @@ Problema filosofică ridicată aici nu privește atât transcendența în sine, 
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -434,8 +435,8 @@ Provocarea apare când divinitatea deplină și umanitatea deplină sunt unite �
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -467,10 +468,10 @@ Din perspectivă filosofică islamică, acest concept caută să păstreze trans
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -504,8 +505,8 @@ Unii argumentează, de asemenea, că accentul puternic pe retragerea din viața 
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -525,8 +526,8 @@ Din perspectivă de analiză textuală, unii cărturari – inclusiv Richard Ell
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -546,8 +547,8 @@ Criticii susțin, de asemenea, că creștinismul a pus istoric mai mult accent p
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -579,10 +580,10 @@ Legea islamică (Sharia) este de asemenea prezentată ca un cadru etic și jurid
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -614,8 +615,8 @@ Din această perspectivă, responsabilitatea fără memorie conștientă pare de
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -634,8 +635,8 @@ Susținătorii eticii seculare argumentează, totuși, că moralitatea poate ap�
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -654,8 +655,8 @@ Teologii creștini răspund frecvent că mântuirea implică atât o credință 
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -693,11 +694,11 @@ Acest cadru urmărește să păstreze atât responsabilitatea individuală, cât
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -709,7 +710,7 @@ Acest cadru urmărește să păstreze atât responsabilitatea individuală, cât
         subtitleHighlight:
           "Creatorul, scopul existenței, moralitatea și ce ne așteaptă după moarte.",
 
-        scrollIndicator: "Derulați în jos pentru a începe călătoria",
+        scrollIndicator: "Derulați în jos pentru a începe călătoria"
       },
 
       storySection: {
@@ -722,7 +723,7 @@ Acest cadru urmărește să păstreze atât responsabilitatea individuală, cât
           "Fiecare ființă umană atinge în cele din urmă un moment de liniște când distragerile dispar – iar cele mai profunde întrebări ies în sfârșit la suprafață.",
 
         ending: "Acest tren este planeta Pământ,",
-        ending2: "iar călătoria este însăși viața ta.",
+        ending2: "iar călătoria este însăși viața ta."
       },
 
       coreQuestions: {
@@ -733,7 +734,7 @@ Acest cadru urmărește să păstreze atât responsabilitatea individuală, cât
 
         philosophicalDiscussionTitle: "Discuție filosofică",
 
-        referencesTitle: "Referințe",
+        referencesTitle: "Referințe"
       },
 
       futureResearch: {
@@ -761,15 +762,15 @@ Acest cadru urmărește să păstreze atât responsabilitatea individuală, cât
           "Natură umană",
           "Sens",
           "Civilizație",
-          "Etică",
+          "Etică"
         ],
 
-        footer: "Noi secțiuni vor fi adăugate în curând",
+        footer: "Noi secțiuni vor fi adăugate în curând"
       },
 
       imageAlt: {
-        hero: "Compararea religiilor",
-      },
-    },
-  },
+        hero: "Compararea religiilor"
+      }
+    }
+  }
 };

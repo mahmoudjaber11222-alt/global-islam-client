@@ -56,14 +56,14 @@ function LeftNav({
   btnTheme = "outline",
   title = "Dashboard",
   items = [],
-  quickAction = "",
+  quickAction = ""
 }) {
   const [open, setOpen] = useState(false);
   function handleLinkClick() {
     setOpen(false);
   }
   return (
-    <div className="h-screen w-full">
+    <div className="h-full w-full ">
       <button
         onClick={() => setOpen(true)}
         className="
@@ -87,7 +87,8 @@ function LeftNav({
 
       <aside
         className={`
-          fixed md:static z-50
+      
+          absolute md:static z-50
           top-0 left-0
           h-full w-72 md:w-80
           bg-white border-r border-gray-200
@@ -114,7 +115,7 @@ function LeftNav({
           </button>
         </div>
 
-        <div className="h-px bg-gray-200" />
+        <div className=" bg-gray-200" />
 
         <nav className="flex-1 overflow-y-auto ">
           <List>

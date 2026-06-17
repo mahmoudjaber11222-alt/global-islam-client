@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Nykyistä kieltä ei vielä tueta",
       msg: "Tätä kieltä ei tällä hetkellä tueta hadith-tietokannassa.",
       description:
-        "Englanti on valittu automaattisesti varakieleksi, jotta voit jatkaa hakua ja selaamista ongelmitta. Voit myös kokeilla edistynyttä tilaa laajempaan monikieliseen tukeen.",
+        "Englanti on valittu automaattisesti varakieleksi, jotta voit jatkaa hakua ja selaamista ongelmitta. Voit myös kokeilla edistynyttä tilaa laajempaan monikieliseen tukeen."
     },
 
     initialPlaceholder:
       "Etsi hadith nähdäksesi tiedot kuten luokitus, kertojat ja viite",
 
     loading: {
-      label: "Ladataan haditheja...",
+      label: "Ladataan haditheja..."
     },
 
     hadithCard: {
@@ -38,27 +38,27 @@ export default {
         referencesTitle: "Viitteet",
         referenceLabel: "Viite",
         inBookReference: "Kirjaviite",
-        arabicReference: "Arabialainen viite",
-      },
+        arabicReference: "Arabialainen viite"
+      }
     },
 
     emptyState: "Haditheja ei löytynyt",
 
     pagination: {
       prev: "Edellinen",
-      next: "Seuraava",
-    },
+      next: "Seuraava"
+    }
   },
 
   switch: {
     title: {
       advanced: "Edistynyt tila",
-      normal: "Normaali tila",
+      normal: "Normaali tila"
     },
     description: {
       advanced: "Semanttinen haku syvemmällä ymmärryksellä",
-      normal: "Nopea suodatinpohjainen haku",
-    },
+      normal: "Nopea suodatinpohjainen haku"
+    }
   },
 
   navbar: {
@@ -72,16 +72,16 @@ export default {
         islamicHistory: "Islamin historia",
         prayerInIslam: "Rukous islamissa",
         womenInIslam: "Naiset islamissa",
-        purification: "Puhdistautuminen",
+        purification: "Puhdistautuminen"
       },
       learn: "Opi",
       learnNested: {
         quranTajweed: "Opi Koraani ja tajwid",
-        arabic: "Opi arabiaa",
+        arabic: "Opi arabiaa"
       },
       dashboard: "Kojelauta",
-      aiAssistant: "AI-avustaja",
-    },
+      aiAssistant: "AI-avustaja"
+    }
   },
 
   hero: {
@@ -90,7 +90,7 @@ export default {
     title: {
       explore: "Tutustu islamiin",
       clarity: "Selkeyden",
-      peace: "& Rauhan kanssa",
+      peace: "& Rauhan kanssa"
     },
 
     description:
@@ -99,25 +99,25 @@ export default {
     actions: {
       introductionToIslam: "Opi islamista",
       islamQA: "Islam Q&A (tekoälyavustaja)",
-      continueWebsite: "Jatka sivustolle",
-    },
+      continueWebsite: "Jatka sivustolle"
+    }
   },
   learning: {
     quran: {
       title: "Opiskele Koraania ja Tajwidia",
       subtitle:
-        "Paranna Koraanin resitointiasi ja ymmärrä Tajwidin säännöt vaihe vaiheelta.",
+        "Paranna Koraanin resitointiasi ja ymmärrä Tajwidin säännöt vaihe vaiheelta."
     },
     arabic: {
       title: "Opiskele arabiaa",
       subtitle:
-        "Kehitä arabian kielen taitojasi selkeiden ja jäsenneltyjen oppituntien avulla.",
+        "Kehitä arabian kielen taitojasi selkeiden ja jäsenneltyjen oppituntien avulla."
     },
     default: {
       title: "Oppimisosio",
       subtitle:
-        "Tutustu opetussisältöihin, jotka on suunniteltu vahvistamaan tietämystäsi ja ymmärrystäsi.",
-    },
+        "Tutustu opetussisältöihin, jotka on suunniteltu vahvistamaan tietämystäsi ja ymmärrystäsi."
+    }
   },
   explore: {
     searchBar: {
@@ -128,56 +128,56 @@ export default {
 
       placeholder: "Esimerkki: hadith vanhempien kunnioittamisesta",
 
-      button: "Hae",
+      button: "Hae"
     },
 
     header: {
       title: "Hadith-hakukirjasto",
       subtitle:
-        "Tutki aitoja haditheja välittömästi modernilla lukukokemuksella.",
+        "Tutki aitoja haditheja välittömästi modernilla lukukokemuksella."
     },
 
     content: {
       heroTitle: "Löydä aidot hadith-kokoelmat tehokkaalla haulla",
 
       loading: {
-        label: "Haetaan hadith-kokoelmia...",
+        label: "Haetaan hadith-kokoelmia..."
       },
 
       error: {
         title: "Hadithia ei voitu ladata",
         message:
-          "Emme voineet hakea kertomuksia juuri nyt. Tarkista yhteys ja yritä uudelleen.",
+          "Emme voineet hakea kertomuksia juuri nyt. Tarkista yhteys ja yritä uudelleen."
       },
 
       empty: {
-        title: "Vastaavia haditheja ei löytynyt",
+        title: "Vastaavia haditheja ei löytynyt"
       },
 
       card: {
         reference: "Hadith-viite",
-        readMore: "Lue koko hadith",
-      },
-    },
+        readMore: "Lue koko hadith"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Muslimiyhteisön uutiset",
-      subtitle: "Pysy ajan tasalla tärkeistä päivityksistä muslimimaailmasta",
+      subtitle: "Pysy ajan tasalla tärkeistä päivityksistä muslimimaailmasta"
     },
 
     prayer: {
       title: "Rukouksen laskuri",
       subtitle: "Valmistaudu seuraavaan rukoukseen",
       button: "Näytä rukousajat",
-      nextPrayerLabel: "Seuraava rukous:",
+      nextPrayerLabel: "Seuraava rukous:"
     },
 
     athkar: {
       title: "Aamu- ja ilta-adhkar",
       subtitle: "Päivittäiset muistamiset sydämen yhteyden ylläpitämiseksi",
-      button: "Näytä lisää adhkareita",
+      button: "Näytä lisää adhkareita"
     },
 
     qibla: {
@@ -190,8 +190,8 @@ export default {
       warning:
         "Jos laitteesi ei tue suuntasensoreita, kompassin tarkkuus voi heikentyä.",
 
-      errorTitle: "Lupa evätty",
-    },
+      errorTitle: "Lupa evätty"
+    }
   },
 
   prayers: {
@@ -199,7 +199,7 @@ export default {
 
     header: {
       title: "Rukousajat",
-      subtitle: "Päivittäinen hetki yhteydessä Luojaasi",
+      subtitle: "Päivittäinen hetki yhteydessä Luojaasi"
     },
 
     times: {
@@ -207,7 +207,7 @@ export default {
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
 
     qibla: {
@@ -216,50 +216,50 @@ export default {
         "Jos käyttöjärjestelmä ei tue suuntausta, se vaikuttaa kompassilaskelmiin.",
       errorTitle: "Lupa evätty",
       enableLocation: "Ota sijainti käyttöön",
-      refreshLocation: "Päivitä qibla-suunta",
+      refreshLocation: "Päivitä qibla-suunta"
     },
 
     list: {
-      warning: "Ajat voivat vaihdella hieman laskentamenetelmän mukaan.",
-    },
+      warning: "Ajat voivat vaihdella hieman laskentamenetelmän mukaan."
+    }
   },
 
   quran: {
     header: {
       title: "Koraani",
-      subtitle: "Päivittäinen kumppanisi lukemiseen ja pohdintaan",
+      subtitle: "Päivittäinen kumppanisi lukemiseen ja pohdintaan"
     },
 
     search: {
       noResultTitle: "Ei tietoja",
-      noResultMessage: "Ei näytettäviä tietoja",
-    },
+      noResultMessage: "Ei näytettäviä tietoja"
+    }
   },
 
   athkar: {
     title: "Päivittäiset muistamiset",
-    subtitle: "Säilytä jatkuvuus päivittäisessä dhikrissä ja pohdinnassa",
+    subtitle: "Säilytä jatkuvuus päivittäisessä dhikrissä ja pohdinnassa"
   },
 
   ai: {
     header: {
       title: "Globaali islamilainen tekoälyavustaja",
       subtitle:
-        "Saat selkeitä islamilaisia vastauksia, jotka perustuvat Koraaniin, sunnaan ja luotettaviin oppineisiin",
+        "Saat selkeitä islamilaisia vastauksia, jotka perustuvat Koraaniin, sunnaan ja luotettaviin oppineisiin"
     },
 
     loading: {
-      label: "Ladataan...",
+      label: "Ladataan..."
     },
 
     error: {
       title: "Pyyntöraja saavutettu",
       message:
-        "Tietopalveluun ei voida nyt yhdistää. Yritä myöhemmin uudelleen.",
+        "Tietopalveluun ei voida nyt yhdistää. Yritä myöhemmin uudelleen."
     },
 
     input: {
-      placeholder: "Kysy islamista...",
+      placeholder: "Kysy islamista..."
     },
 
     suggestions: [
@@ -269,28 +269,28 @@ export default {
       "Voinko rukoilla matkustaessa?",
       "Onko hajuveden käyttö sallittua rukouksessa?",
       "Mikä mitätöi rukouksen?",
-      "Rukouksen viivästyttäminen työn takia",
+      "Rukouksen viivästyttäminen työn takia"
     ],
 
     footer: {
       disclaimer:
         "Tämä tekoälyavustaja on suunniteltu tarjoamaan vastauksia luotettaviin tietolähteisiin, mukaan lukien islamilaiset viitteet ja varmennettu koulutusmateriaali.",
 
-      note: "Vastaukset ovat vain tiedoksi eivätkä korvaa tarvittaessa oppineiden ohjausta.",
-    },
+      note: "Vastaukset ovat vain tiedoksi eivätkä korvaa tarvittaessa oppineiden ohjausta."
+    }
   },
 
   footer: {
     disclaimer:
       "Kaikki näytetty sisältö perustuu alkuperäisiin luotettaviin lähteisiin. Palautetta ja virheilmoituksia otetaan mielellään vastaan.",
 
-    tagline: "Huolella rakennettu aidon islamilaisen sisällön palvelemiseksi",
+    tagline: "Huolella rakennettu aidon islamilaisen sisällön palvelemiseksi"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadith",
-      backButton: "Takaisin",
+      backButton: "Takaisin"
     },
 
     sections: {
@@ -298,8 +298,8 @@ export default {
       arabicText: "Arabian kielinen teksti",
       explanation: "Selitys",
       authentication: "Aitous",
-      lessons: "Hyödyt ja opetukset",
-    },
+      lessons: "Hyödyt ja opetukset"
+    }
   },
   other: {
     part: "Osa",
@@ -307,12 +307,12 @@ export default {
     verse: "Jae",
     chapter: "Luku",
     page: "Sivu",
-    breakingNews: "Viimeisimmät uutiset",
+    breakingNews: "Viimeisimmät uutiset"
   },
   dailyRemined: {
     title: "Tämän Päivän Valo",
     subtitle:
-      "Pysähdy hetkeksi ja pohdi päivääsi varten valittua jaetta ja hadithia.",
+      "Pysähdy hetkeksi ja pohdi päivääsi varten valittua jaetta ja hadithia."
   },
   baseFooter: {
     contact: {
@@ -320,16 +320,17 @@ export default {
       name: "Nimesi",
       email: "Sähköpostisi",
       msg: "Viestisi",
-      sendMsg: "Lähetä viesti",
+      sendMsg: "Lähetä viesti"
     },
     followUs: "Seuraa meitä",
     QA: "Pikavalinta",
     logoB:
       "Koraani, Hadith, rukousajat, AI-avustaja ja päivittäiset islamilaiset työkalut—all yhdellä modernilla alustalla.",
     whatsapp: "Chattaa WhatsAppissa",
-    rsr: "Kaikki oikeudet pidätetään",
+    rsr: "Kaikki oikeudet pidätetään"
   },
   compareRelg: {
+    note: `Tämä sivu tarjoaa vertailevan katsauksen maailman valtauskontoihin. Islamilaisesta näkökulmasta Koraani vahvistaa, että aikaisempia jumalallisia ilmoituksia lähetettiin varhaisemmille kansoille, mutta ajan myötä ne kokivat ihmisten tekemiä muutoksia (tahrif). Koraanissa sanotaan: "Me olemme lähettäneet alas johdatuksen, ja Me totisesti varjelemme sen" (15:9). Tällä sivulla tarkastellaan näitä eroja historiallisten ja tekstuaalisten todisteiden valossa.`,
     mainTitle: "Rationaalinen matka uskontojen läpi",
     headerTitle: "Kysymykset, jotka määrittelevät ihmisen olemassaolon",
     story: `
@@ -392,8 +393,8 @@ Hinduperinteissä, jotka omaksuvat jumalallisen inkarnaation ja fyysiset esityks
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -413,8 +414,8 @@ Lisäksi jotkut kohdat kuvaavat Jumalaa hyvin inhimillisillä termeillä, kuten 
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -433,8 +434,8 @@ Haaste syntyy, kun sekä täysi jumaluus että täysi ihmisyys yhdistyvät yhdes
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -466,10 +467,10 @@ Islamilaisesta filosofisesta näkökulmasta tämä ymmärrys pyrkii säilyttäm�
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -503,8 +504,8 @@ Jotkut väittävät myös, että voimakas painotus maallisesta elämästä irrot
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -524,8 +525,8 @@ Tekstikritiikin näkökulmasta jotkut tutkijat – mukaan lukien Richard Elliott
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -545,8 +546,8 @@ Kriitikot väittävät myös, että kristinusko on historiallisesti painottanut 
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -578,10 +579,10 @@ Islamilainen laki (Sharia) esitetään myös kattavana eettisenä ja oikeudellis
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -613,8 +614,8 @@ Tästä näkökulmasta vastuu ilman tietoista muistia voi tuntua irralliselta me
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -633,8 +634,8 @@ Maallisen etiikan kannattajat kuitenkin väittävät, että moraali voi silti sy
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -653,8 +654,8 @@ Kristityt teologit vastaavat usein, että pelastus edellyttää sekä vilpitönt
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -692,11 +693,11 @@ Tämä viitekehys pyrkii säilyttämään sekä yksilön vastuun että absoluutt
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -708,7 +709,7 @@ Tämä viitekehys pyrkii säilyttämään sekä yksilön vastuun että absoluutt
         subtitleHighlight:
           "Luojaa, olemassaolon tarkoitusta, moraalia ja sitä, mikä odottaa kuoleman jälkeen.",
 
-        scrollIndicator: "Vieritä alaspäin aloittaaksesi matkan",
+        scrollIndicator: "Vieritä alaspäin aloittaaksesi matkan"
       },
 
       storySection: {
@@ -721,7 +722,7 @@ Tämä viitekehys pyrkii säilyttämään sekä yksilön vastuun että absoluutt
           "Jokainen ihminen saapuu lopulta hiljaisuuden hetkeen, jossa häiriötekijät katoavat – ja syvimmät kysymykset nousevat vihdoin esiin.",
 
         ending: "Tuo juna on maapallo,",
-        ending2: "ja matka on sinun elämäsi.",
+        ending2: "ja matka on sinun elämäsi."
       },
 
       coreQuestions: {
@@ -732,7 +733,7 @@ Tämä viitekehys pyrkii säilyttämään sekä yksilön vastuun että absoluutt
 
         philosophicalDiscussionTitle: "Filosofinen keskustelu",
 
-        referencesTitle: "Lähteet",
+        referencesTitle: "Lähteet"
       },
 
       futureResearch: {
@@ -760,15 +761,15 @@ Tämä viitekehys pyrkii säilyttämään sekä yksilön vastuun että absoluutt
           "Ihmisluonto",
           "Merkitys",
           "Sivilisaatiot",
-          "Etiikka",
+          "Etiikka"
         ],
 
-        footer: "Uusia osioita lisätään pian",
+        footer: "Uusia osioita lisätään pian"
       },
 
       imageAlt: {
-        hero: "Uskontojen vertailu",
-      },
-    },
-  },
+        hero: "Uskontojen vertailu"
+      }
+    }
+  }
 };

@@ -11,23 +11,23 @@ export default {
           tirmidhi: "तिर्मिज़ी",
           abudawood: "अबू दाऊद",
           nasai: "नसाई",
-          ibnmajah: "इब्न माजह",
-        },
-      },
+          ibnmajah: "इब्न माजह"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "वर्तमान भाषा अभी समर्थित नहीं है",
       msg: "यह भाषा वर्तमान में हदीस डेटासेट द्वारा अभी समर्थित नहीं है।",
       description:
-        "अंग्रेज़ी को स्वचालित रूप से बैकअप भाषा के रूप में चुना गया है ताकि आप बिना किसी समस्या के हदीस खोज और ब्राउज़ कर सकें। आप व्यापक बहुभाषी समर्थन और बेहतर परिणामों के लिए उन्नत मोड भी आज़मा सकते हैं।",
+        "अंग्रेज़ी को स्वचालित रूप से बैकअप भाषा के रूप में चुना गया है ताकि आप बिना किसी समस्या के हदीस खोज और ब्राउज़ कर सकें। आप व्यापक बहुभाषी समर्थन और बेहतर परिणामों के लिए उन्नत मोड भी आज़मा सकते हैं।"
     },
 
     initialPlaceholder:
       "ग्रेडिंग, वर्णनकर्ताओं और संदर्भ जैसी जानकारी देखने के लिए हदीस खोजें",
 
     loading: {
-      label: "हदीस लोड हो रही हैं...",
+      label: "हदीस लोड हो रही हैं..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "संदर्भ",
         referenceLabel: "संदर्भ",
         inBookReference: "पुस्तक में संदर्भ",
-        arabicReference: "अरबी संदर्भ",
-      },
+        arabicReference: "अरबी संदर्भ"
+      }
     },
 
     emptyState: "कोई हदीस नहीं मिली",
 
     pagination: {
       prev: "पिछला",
-      next: "अगला",
-    },
+      next: "अगला"
+    }
   },
 
   switch: {
     title: {
       advanced: "उन्नत मोड",
-      normal: "सामान्य मोड",
+      normal: "सामान्य मोड"
     },
 
     description: {
       advanced: "गहरी समझ के साथ अर्थ-आधारित खोज",
-      normal: "फ़िल्टर आधारित तेज़ खोज",
-    },
+      normal: "फ़िल्टर आधारित तेज़ खोज"
+    }
   },
 
   navbar: {
@@ -75,19 +75,19 @@ export default {
         islamicHistory: "इस्लामी इतिहास",
         prayerInIslam: "इस्लाम में नमाज़",
         womenInIslam: "इस्लाम में महिलाएँ",
-        purification: "पवित्रता और वुज़ू",
+        purification: "पवित्रता और वुज़ू"
       },
 
       learn: "सीखें",
 
       learnNested: {
         quranTajweed: "कुरआन और तजवीद सीखें",
-        arabic: "अरबी सीखें",
+        arabic: "अरबी सीखें"
       },
 
       dashboard: "डैशबोर्ड",
-      aiAssistant: "एआई सहायक",
-    },
+      aiAssistant: "एआई सहायक"
+    }
   },
   hero: {
     // translations/heroTexts.js
@@ -95,7 +95,7 @@ export default {
     title: {
       explore: "के साथ इस्लाम का अन्वेषण करें",
       clarity: "स्पष्टता",
-      peace: "& शांति",
+      peace: "& शांति"
     },
 
     description:
@@ -104,25 +104,25 @@ export default {
     actions: {
       introductionToIslam: "इस्लाम के बारे में जानें",
       islamQA: "इस्लाम प्रश्नोत्तर (एआई सहायक)",
-      continueWebsite: "वेबसाइट पर आगे बढ़ें",
-    },
+      continueWebsite: "वेबसाइट पर आगे बढ़ें"
+    }
   },
   learning: {
     quran: {
       title: "कुरआन और तजवीद सीखें",
       subtitle:
-        "अपनी कुरआन की तिलावत को बेहतर बनाएं और तजवीद के नियमों को चरण दर चरण समझें।",
+        "अपनी कुरआन की तिलावत को बेहतर बनाएं और तजवीद के नियमों को चरण दर चरण समझें।"
     },
     arabic: {
       title: "अरबी सीखें",
       subtitle:
-        "स्पष्ट और व्यवस्थित पाठों के माध्यम से अपनी अरबी भाषा कौशल विकसित करें।",
+        "स्पष्ट और व्यवस्थित पाठों के माध्यम से अपनी अरबी भाषा कौशल विकसित करें।"
     },
     default: {
       title: "शिक्षण अनुभाग",
       subtitle:
-        "अपने ज्ञान और समझ को मजबूत करने के लिए तैयार की गई शैक्षिक सामग्री का अन्वेषण करें।",
-    },
+        "अपने ज्ञान और समझ को मजबूत करने के लिए तैयार की गई शैक्षिक सामग्री का अन्वेषण करें।"
+    }
   },
   explore: {
     searchBar: {
@@ -133,55 +133,55 @@ export default {
 
       placeholder: "उदाहरण: माता-पिता के प्रति दया पर हदीस",
 
-      button: "खोजें",
+      button: "खोजें"
     },
 
     header: {
       title: "हदीस खोज पुस्तकालय",
-      subtitle: "आधुनिक पढ़ने के अनुभव के साथ प्रामाणिक हदीस तुरंत खोजें।",
+      subtitle: "आधुनिक पढ़ने के अनुभव के साथ प्रामाणिक हदीस तुरंत खोजें।"
     },
 
     content: {
       heroTitle: "शक्तिशाली खोज के साथ प्रामाणिक हदीस संग्रह खोजें",
 
       loading: {
-        label: "हदीस संग्रह खोजा जा रहा है...",
+        label: "हदीस संग्रह खोजा जा रहा है..."
       },
 
       error: {
         title: "हदीस लोड नहीं हो सका",
         message:
-          "हम अभी विवरण प्राप्त नहीं कर सके। कृपया अपना इंटरनेट कनेक्शन जांचें और पुनः प्रयास करें।",
+          "हम अभी विवरण प्राप्त नहीं कर सके। कृपया अपना इंटरनेट कनेक्शन जांचें और पुनः प्रयास करें।"
       },
 
       empty: {
-        title: "कोई मेल खाने वाली हदीस नहीं मिली",
+        title: "कोई मेल खाने वाली हदीस नहीं मिली"
       },
 
       card: {
         reference: "हदीस संदर्भ",
-        readMore: "पूरा हदीस पढ़ें",
-      },
-    },
+        readMore: "पूरा हदीस पढ़ें"
+      }
+    }
   },
 
   home: {
     news: {
       title: "मुस्लिम समुदाय अपडेट",
-      subtitle: "मुस्लिम दुनिया से महत्वपूर्ण अपडेट से अवगत रहें",
+      subtitle: "मुस्लिम दुनिया से महत्वपूर्ण अपडेट से अवगत रहें"
     },
 
     prayer: {
       title: "नमाज़ काउंटडाउन",
       subtitle: "अगली नमाज़ के लिए तैयार हों",
       button: "नमाज़ समय देखें",
-      nextPrayerLabel: "अगली नमाज़ का समय:",
+      nextPrayerLabel: "अगली नमाज़ का समय:"
     },
 
     athkar: {
       title: "सुबह और शाम के अज़कार",
       subtitle: "दिल को जुड़ा रखने के लिए दैनिक यादें",
-      button: "और देखें",
+      button: "और देखें"
     },
 
     qibla: {
@@ -194,8 +194,8 @@ export default {
       warning:
         "यदि आपका डिवाइस ओरिएंटेशन सेंसर सपोर्ट नहीं करता, तो कंपास की सटीकता प्रभावित हो सकती है।",
 
-      errorTitle: "अनुमति अस्वीकृत",
-    },
+      errorTitle: "अनुमति अस्वीकृत"
+    }
   },
 
   prayers: {
@@ -203,7 +203,7 @@ export default {
 
     header: {
       title: "नमाज़ के समय",
-      subtitle: "अपने रब के साथ दैनिक जुड़ाव का एक क्षण",
+      subtitle: "अपने रब के साथ दैनिक जुड़ाव का एक क्षण"
     },
 
     times: {
@@ -211,7 +211,7 @@ export default {
       Dhuhr: "ज़ुहर",
       Asr: "असर",
       Maghrib: "मगरिब",
-      Isha: "इशा",
+      Isha: "इशा"
     },
 
     qibla: {
@@ -220,50 +220,50 @@ export default {
         "यदि आपका OS ओरिएंटेशन सपोर्ट नहीं करता, तो यह कंपास गणना को प्रभावित करेगा।",
       errorTitle: "अनुमति अस्वीकृत",
       enableLocation: "स्थान सक्षम करें",
-      refreshLocation: "क़िबला दिशा रीफ़्रेश करें",
+      refreshLocation: "क़िबला दिशा रीफ़्रेश करें"
     },
 
     list: {
-      warning: "गणना विधि के आधार पर समय थोड़ा भिन्न हो सकता है।",
-    },
+      warning: "गणना विधि के आधार पर समय थोड़ा भिन्न हो सकता है।"
+    }
   },
 
   quran: {
     header: {
       title: "क़ुरआन",
-      subtitle: "तिलावत और चिंतन के लिए आपका दैनिक साथी",
+      subtitle: "तिलावत और चिंतन के लिए आपका दैनिक साथी"
     },
 
     search: {
       noResultTitle: "कोई डेटा नहीं",
-      noResultMessage: "दिखाने के लिए कोई डेटा उपलब्ध नहीं है",
-    },
+      noResultMessage: "दिखाने के लिए कोई डेटा उपलब्ध नहीं है"
+    }
   },
 
   athkar: {
     title: "दैनिक ज़िक्र",
-    subtitle: "अपने दैनिक स्मरण और चिंतन में निरंतरता बनाए रखें",
+    subtitle: "अपने दैनिक स्मरण और चिंतन में निरंतरता बनाए रखें"
   },
 
   ai: {
     header: {
       title: "वैश्विक इस्लामी एआई सहायक",
       subtitle:
-        "क़ुरआन, सुन्नत और विश्वसनीय विद्वानों पर आधारित स्पष्ट इस्लामी उत्तर प्राप्त करें",
+        "क़ुरआन, सुन्नत और विश्वसनीय विद्वानों पर आधारित स्पष्ट इस्लामी उत्तर प्राप्त करें"
     },
 
     loading: {
-      label: "लोड हो रहा है...",
+      label: "लोड हो रहा है..."
     },
 
     error: {
       title: "अनुरोध सीमा समाप्त",
       message:
-        "अभी ज्ञान सेवा से जुड़ना संभव नहीं है। कृपया थोड़ी देर बाद प्रयास करें।",
+        "अभी ज्ञान सेवा से जुड़ना संभव नहीं है। कृपया थोड़ी देर बाद प्रयास करें।"
     },
 
     input: {
-      placeholder: "इस्लाम के बारे में प्रश्न पूछें...",
+      placeholder: "इस्लाम के बारे में प्रश्न पूछें..."
     },
 
     suggestions: [
@@ -273,28 +273,28 @@ export default {
       "क्या मैं यात्रा में नमाज़ पढ़ सकता हूँ?",
       "क्या नमाज़ के दौरान इत्र लगाना जायज़ है?",
       "नमाज़ को क्या अमान्य करता है?",
-      "काम की वजह से नमाज़ देर से पढ़ने का हुक्म",
+      "काम की वजह से नमाज़ देर से पढ़ने का हुक्म"
     ],
 
     footer: {
       disclaimer:
         "यह एआई सहायक क़ुरआन, सुन्नत और सत्यापित शैक्षिक सामग्री सहित विश्वसनीय ज्ञान स्रोतों पर आधारित उत्तर प्रदान करने के लिए डिज़ाइन किया गया है।",
 
-      note: "उत्तर केवल जानकारी के उद्देश्य से हैं और आवश्यकता होने पर विद्वानों की सलाह का स्थान नहीं लेते।",
-    },
+      note: "उत्तर केवल जानकारी के उद्देश्य से हैं और आवश्यकता होने पर विद्वानों की सलाह का स्थान नहीं लेते।"
+    }
   },
 
   footer: {
     disclaimer:
       "सभी प्रदर्शित सामग्री उनके मूल विश्वसनीय स्रोतों से ली गई है। किसी भी त्रुटि की सूचना या प्रतिक्रिया का स्वागत है।",
 
-    tagline: "प्रामाणिक इस्लामी सामग्री के लिए सावधानीपूर्वक निर्मित",
+    tagline: "प्रामाणिक इस्लामी सामग्री के लिए सावधानीपूर्वक निर्मित"
   },
 
   hadith: {
     header: {
       hadithLabel: "हदीस",
-      backButton: "वापस जाएँ",
+      backButton: "वापस जाएँ"
     },
 
     sections: {
@@ -302,8 +302,8 @@ export default {
       arabicText: "अरबी पाठ",
       explanation: "व्याख्या",
       authentication: "प्रमाणीकरण",
-      lessons: "लाभ और शिक्षाएँ",
-    },
+      lessons: "लाभ और शिक्षाएँ"
+    }
   },
   other: {
     part: "भाग",
@@ -311,11 +311,11 @@ export default {
     verse: "श्लोक",
     chapter: "अध्याय",
     page: "पृष्ठ",
-    breakingNews: "ब्रेकिंग न्यूज़",
+    breakingNews: "ब्रेकिंग न्यूज़"
   },
   dailyRemined: {
     title: "आज की रोशनी",
-    subtitle: "रुकें और अपने दिन के लिए चुनी गई एक आयत और हदीस पर चिंतन करें।",
+    subtitle: "रुकें और अपने दिन के लिए चुनी गई एक आयत और हदीस पर चिंतन करें।"
   },
   baseFooter: {
     contact: {
@@ -323,16 +323,17 @@ export default {
       name: "आपका नाम",
       email: "आपका ईमेल",
       msg: "आपका संदेश",
-      sendMsg: "संदेश भेजें",
+      sendMsg: "संदेश भेजें"
     },
     followUs: "हमें फ़ॉलो करें",
     QA: "त्वरित पहुँच",
     logoB:
       "कुरान, हदीस, नमाज़ के समय, AI सहायक और दैनिक इस्लामी टूल—all एक आधुनिक प्लेटफ़ॉर्म में।",
     whatsapp: "WhatsApp पर चैट करें",
-    rsr: "सभी अधिकार सुरक्षित",
+    rsr: "सभी अधिकार सुरक्षित"
   },
   compareRelg: {
+    note: "यह पृष्ठ दुनिया के प्रमुख धर्मों का एक तुलनात्मक अवलोकन प्रस्तुत करता है। इस्लामी दृष्टिकोण से, क़ुरआन इस बात की पुष्टि करता है कि पिछले दिव्य प्रकाश (वही) पहले के राष्ट्रों में भेजे गए थे, लेकिन समय के साथ उनमें मानवीय बदलाव (तहरीफ़) हो गए। क़ुरआन में कहा गया है: 'निस्संदेह, हमने ही इस क़ुरआन को उतारा है, और निश्चित रूप से हम ही इसके रक्षक हैं' (15:9)। यह पृष्ठ ऐतिहासिक और पाठ्य साक्ष्यों के आलोक में इन अंतरों की जांच करता है।",
     mainTitle: "धर्मों के बीच एक तार्किक यात्रा",
     headerTitle: "मानव अस्तित्व को परिभाषित करने वाले प्रश्न",
     story: `
@@ -395,8 +396,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -416,8 +417,8 @@ export default {
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -436,8 +437,8 @@ export default {
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -469,10 +470,10 @@ export default {
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -506,8 +507,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -527,8 +528,8 @@ export default {
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -548,8 +549,8 @@ export default {
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -581,10 +582,10 @@ export default {
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -616,8 +617,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -636,8 +637,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -656,8 +657,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -695,11 +696,11 @@ export default {
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -711,7 +712,7 @@ export default {
         subtitleHighlight:
           "निर्माता, अस्तित्व का उद्देश्य, नैतिकता और मृत्यु के बाद हमारा क्या होगा।",
 
-        scrollIndicator: "यात्रा शुरू करने के लिए नीचे स्क्रॉल करें",
+        scrollIndicator: "यात्रा शुरू करने के लिए नीचे स्क्रॉल करें"
       },
 
       storySection: {
@@ -724,7 +725,7 @@ export default {
           "हर इंसान अंततः शांति के एक ऐसे क्षण में आता है जहाँ विकर्षण दूर हो जाते हैं – और सबसे गहरे सवाल अंततः सामने आते हैं।",
 
         ending: "यह ट्रेन पृथ्वी ग्रह है,",
-        ending2: "और यात्रा आपका जीवन है।",
+        ending2: "और यात्रा आपका जीवन है।"
       },
 
       coreQuestions: {
@@ -735,7 +736,7 @@ export default {
 
         philosophicalDiscussionTitle: "दार्शनिक चर्चा",
 
-        referencesTitle: "संदर्भ",
+        referencesTitle: "संदर्भ"
       },
 
       futureResearch: {
@@ -763,15 +764,15 @@ export default {
           "मानव स्वभाव",
           "अर्थ",
           "सभ्यताएं",
-          "नीतिशास्त्र",
+          "नीतिशास्त्र"
         ],
 
-        footer: "नए अनुभाग जल्द ही जोड़े जाएंगे",
+        footer: "नए अनुभाग जल्द ही जोड़े जाएंगे"
       },
 
       imageAlt: {
-        hero: "धर्मों की तुलना",
-      },
-    },
-  },
+        hero: "धर्मों की तुलना"
+      }
+    }
+  }
 };

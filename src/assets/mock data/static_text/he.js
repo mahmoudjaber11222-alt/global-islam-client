@@ -11,16 +11,16 @@ export default {
           tirmidhi: "תירמידי",
           abudawood: "אבו דאוד",
           nasai: "נסאי",
-          ibnmajah: "אבן מג'ה",
-        },
-      },
+          ibnmajah: "אבן מג'ה"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "השפה הנוכחית עדיין לא נתמכת",
       msg: "שפה זו אינה נתמכת כרגע במסד הנתונים של החדית'.",
       description:
-        "אנגלית נבחרה אוטומטית כשפת גיבוי כדי שתוכל להמשיך לגלוש ולחפש. ניתן גם לנסות מצב מתקדם לתמיכה רחבה יותר.",
+        "אנגלית נבחרה אוטומטית כשפת גיבוי כדי שתוכל להמשיך לגלוש ולחפש. ניתן גם לנסות מצב מתקדם לתמיכה רחבה יותר."
     },
 
     initialPlaceholder: "חפש חדית' כדי לראות פרטים כמו דירוג, מוסרים והפניה",
@@ -35,24 +35,24 @@ export default {
         referencesTitle: "הפניות",
         referenceLabel: "הפניה",
         inBookReference: "הפניה בספר",
-        arabicReference: "הפניה בערבית",
-      },
+        arabicReference: "הפניה בערבית"
+      }
     },
 
     emptyState: "לא נמצאו חדית'ים",
 
     pagination: {
       prev: "הקודם",
-      next: "הבא",
-    },
+      next: "הבא"
+    }
   },
 
   switch: {
     title: { advanced: "מצב מתקדם", normal: "מצב רגיל" },
     description: {
       advanced: "חיפוש סמנטי עם הבנה עמוקה",
-      normal: "חיפוש מהיר מבוסס פילטרים",
-    },
+      normal: "חיפוש מהיר מבוסס פילטרים"
+    }
   },
 
   navbar: {
@@ -66,23 +66,23 @@ export default {
         islamicHistory: "היסטוריה אסלאמית",
         prayerInIslam: "תפילה באסלאם",
         womenInIslam: "נשים באסלאם",
-        purification: "טהרה והיטהרות",
+        purification: "טהרה והיטהרות"
       },
       learn: "לימוד",
       learnNested: {
         quranTajweed: "לימוד קוראן ותאג'וויד",
-        arabic: "לימוד ערבית",
+        arabic: "לימוד ערבית"
       },
       dashboard: "לוח בקרה",
-      aiAssistant: "עוזר AI",
-    },
+      aiAssistant: "עוזר AI"
+    }
   },
 
   hero: {
     title: {
       explore: "גלה את האסלאם עם",
       clarity: "בהירות",
-      peace: "& שלום",
+      peace: "& שלום"
     },
 
     description:
@@ -91,23 +91,22 @@ export default {
     actions: {
       introductionToIslam: "למד על האסלאם",
       islamQA: "שאלות ותשובות על האסלאם (עוזר AI)",
-      continueWebsite: "המשך לאתר",
-    },
+      continueWebsite: "המשך לאתר"
+    }
   },
   learning: {
     quran: {
       title: "לימוד הקוראן וטג'וויד",
-      subtitle: "שפר את קריאת הקוראן שלך והבן את כללי הטג'וויד שלב אחר שלב.",
+      subtitle: "שפר את קריאת הקוראן שלך והבן את כללי הטג'וויד שלב אחר שלב."
     },
     arabic: {
       title: "לימוד ערבית",
-      subtitle:
-        "פתח את כישורי השפה הערבית שלך באמצעות שיעורים ברורים ומסודרים.",
+      subtitle: "פתח את כישורי השפה הערבית שלך באמצעות שיעורים ברורים ומסודרים."
     },
     default: {
       title: "מדור לימוד",
-      subtitle: "חקור תוכן חינוכי שנועד לחזק את הידע וההבנה שלך.",
-    },
+      subtitle: "חקור תוכן חינוכי שנועד לחזק את הידע וההבנה שלך."
+    }
   },
   explore: {
     searchBar: {
@@ -117,55 +116,54 @@ export default {
 
       placeholder: "לדוגמה: חדית' על חסד להורים",
 
-      button: "חפש",
+      button: "חפש"
     },
 
     header: {
       title: "ספריית חיפוש חדית'",
-      subtitle: "גלה חדית'ים אותנטיים באופן מיידי עם חוויית קריאה מודרנית.",
+      subtitle: "גלה חדית'ים אותנטיים באופן מיידי עם חוויית קריאה מודרנית."
     },
 
     content: {
       heroTitle: "גלה אוספי חדית' אותנטיים עם חיפוש עוצמתי",
 
       loading: {
-        label: "מחפש אוספי חדית'...",
+        label: "מחפש אוספי חדית'..."
       },
 
       error: {
         title: "לא ניתן לטעון חדית'",
-        message:
-          "לא הצלחנו לאחזר את המסורות כרגע. בדוק את החיבור שלך ונסה שוב.",
+        message: "לא הצלחנו לאחזר את המסורות כרגע. בדוק את החיבור שלך ונסה שוב."
       },
 
       empty: {
-        title: "לא נמצאו חדית'ים מתאימים",
+        title: "לא נמצאו חדית'ים מתאימים"
       },
 
       card: {
         reference: "הפניה לחדית'",
-        readMore: "קרא את כל החדית'",
-      },
-    },
+        readMore: "קרא את כל החדית'"
+      }
+    }
   },
 
   home: {
     news: {
       title: "עדכוני קהילת המוסלמים",
-      subtitle: "הישאר מעודכן עם עדכונים חשובים מהעולם המוסלמי",
+      subtitle: "הישאר מעודכן עם עדכונים חשובים מהעולם המוסלמי"
     },
 
     prayer: {
       title: "ספירה לאחור לתפילה",
       subtitle: "הכן את עצמך לתפילה הבאה",
       button: "צפה בזמני תפילה",
-      nextPrayerLabel: "התפילה הבאה בשעה:",
+      nextPrayerLabel: "התפילה הבאה בשעה:"
     },
 
     athkar: {
       title: "אזכורים בוקר וערב",
       subtitle: "זיכרון יומיומי לשמירת הלב מחובר",
-      button: "ראה עוד אזכורים",
+      button: "ראה עוד אזכורים"
     },
 
     qibla: {
@@ -177,71 +175,71 @@ export default {
 
       warning: "אם המכשיר שלך לא תומך בחיישני כיוון, דיוק המצפן עלול להיפגע.",
 
-      errorTitle: "הרשאה נדחתה",
-    },
+      errorTitle: "הרשאה נדחתה"
+    }
   },
 
   prayers: {
     nextLabel: "התפילה הבאה בשעה",
     header: {
       title: "זמני תפילה",
-      subtitle: "רגע יומי של חיבור לבורא שלך",
+      subtitle: "רגע יומי של חיבור לבורא שלך"
     },
     times: {
       Fajr: "פג'ר",
       Dhuhr: "דוהר",
       Asr: "עאסר",
       Maghrib: "מגריב",
-      Isha: "עישה",
+      Isha: "עישה"
     },
     qibla: {
       loading: "מקבל מיקום...",
       warning: "אם מערכת ההפעלה אינה תומכת בכיוון, זה ישפיע על חישובי המצפן.",
       errorTitle: "הרשאה נדחתה",
       enableLocation: "אפשר מיקום",
-      refreshLocation: "רענן כיוון קיבלה",
+      refreshLocation: "רענן כיוון קיבלה"
     },
 
     list: {
-      warning: "הזמנים עשויים להשתנות מעט בהתאם לשיטת החישוב.",
-    },
+      warning: "הזמנים עשויים להשתנות מעט בהתאם לשיטת החישוב."
+    }
   },
 
   quran: {
     header: {
       title: "קוראן",
-      subtitle: "השותף היומי שלך לקריאה ולהתבוננות",
+      subtitle: "השותף היומי שלך לקריאה ולהתבוננות"
     },
 
     search: {
       noResultTitle: "אין נתונים",
-      noResultMessage: "אין נתונים להצגה",
-    },
+      noResultMessage: "אין נתונים להצגה"
+    }
   },
 
   athkar: {
     title: "אזכורים יומיים",
-    subtitle: "היה עקבי בזיכרון ובהתבוננות היומית שלך",
+    subtitle: "היה עקבי בזיכרון ובהתבוננות היומית שלך"
   },
 
   ai: {
     header: {
       title: "עוזר AI אסלאמי עולמי",
       subtitle:
-        "קבל תשובות אסלאמיות ברורות המבוססות על הקוראן, הסונה ולימוד מוסמך",
+        "קבל תשובות אסלאמיות ברורות המבוססות על הקוראן, הסונה ולימוד מוסמך"
     },
 
     loading: {
-      label: "טוען...",
+      label: "טוען..."
     },
 
     error: {
       title: "הגעת למגבלת הבקשות",
-      message: "לא ניתן לגשת לשירות הידע כרגע. נסה שוב בקרוב.",
+      message: "לא ניתן לגשת לשירות הידע כרגע. נסה שוב בקרוב."
     },
 
     input: {
-      placeholder: "שאל שאלה על האסלאם...",
+      placeholder: "שאל שאלה על האסלאם..."
     },
 
     suggestions: [
@@ -251,28 +249,28 @@ export default {
       "האם מותר להתפלל בזמן נסיעה?",
       "האם מותר להשתמש בבושם בזמן תפילה?",
       "מה מבטל תפילה?",
-      "דחיית תפילות בגלל עבודה",
+      "דחיית תפילות בגלל עבודה"
     ],
 
     footer: {
       disclaimer:
         "עוזר ה-AI נועד לספק תשובות המבוססות על מקורות ידע אמינים ומאומתים, כולל מקורות אסלאמיים וחומר חינוכי.",
 
-      note: "התשובות הן למטרות מידע בלבד ואינן מחליפות ייעוץ של תלמידי חכמים במידת הצורך.",
-    },
+      note: "התשובות הן למטרות מידע בלבד ואינן מחליפות ייעוץ של תלמידי חכמים במידת הצורך."
+    }
   },
 
   footer: {
     disclaimer:
       "כל התוכן המוצג מקורו במקורות מהימנים מקוריים. אנו מקבלים משוב ודיווחים על טעויות לצורך בדיקה ותיקון.",
 
-    tagline: "נבנה בקפידה לשירות תוכן אסלאמי אותנטי",
+    tagline: "נבנה בקפידה לשירות תוכן אסלאמי אותנטי"
   },
 
   hadith: {
     header: {
       hadithLabel: "חדית'",
-      backButton: "חזור",
+      backButton: "חזור"
     },
 
     sections: {
@@ -280,8 +278,8 @@ export default {
       arabicText: "טקסט בערבית",
       explanation: "הסבר",
       authentication: "מהימנות",
-      lessons: "לקחים ותועלות",
-    },
+      lessons: "לקחים ותועלות"
+    }
   },
   other: {
     part: "חלק",
@@ -289,11 +287,11 @@ export default {
     verse: "פסוק",
     chapter: "פרק",
     page: "עמוד",
-    breakingNews: "חדשות חמות",
+    breakingNews: "חדשות חמות"
   },
   dailyRemined: {
     title: "אור להיום",
-    subtitle: "עצור והרהר בפסוק ובחדית' שנבחרו ליום שלך.",
+    subtitle: "עצור והרהר בפסוק ובחדית' שנבחרו ליום שלך."
   },
   baseFooter: {
     contact: {
@@ -301,16 +299,17 @@ export default {
       name: "השם שלך",
       email: "האימייל שלך",
       msg: "ההודעה שלך",
-      sendMsg: "שלח הודעה",
+      sendMsg: "שלח הודעה"
     },
     followUs: "עקוב אחרינו",
     QA: "גישה מהירה",
     logoB:
       "הקוראן, חדית', זמני תפילה, עוזר AI וכלים איסלאמיים יומיים — הכל בפלטפורמה מודרנית אחת.",
     whatsapp: "צ'אט בוואטסאפ",
-    rsr: "כל הזכויות שמורות",
+    rsr: "כל הזכויות שמורות"
   },
   compareRelg: {
+    note: `דף זה מציג סקירה השוואתית של הדתות הגדולות בעולם. מנקודת מבט אסלאמית, הקוראן מאשר כי התגלויות אלוהיות קודמות נשלחו לאומות קדומות, אך במהלך הזמן הן עברו שינויים בידי אדם (תחריף). הקוראן מציין: 'אכן, אנחנו הורדנו את הקוראן, ואכן, אנחנו נשמור עליו' (15:9). דף זה בוחן הבדלים אלו לאור ראיות היסטוריות וטקסטואליות.`,
     mainTitle: "מסע רציונלי בין דתות",
     headerTitle: "השאלות שמגדירות את הקיום האנושי",
     story: `
@@ -373,8 +372,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -394,8 +393,8 @@ export default {
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -414,8 +413,8 @@ export default {
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -447,10 +446,10 @@ export default {
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -484,8 +483,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -505,8 +504,8 @@ export default {
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -526,8 +525,8 @@ export default {
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -559,10 +558,10 @@ export default {
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -594,8 +593,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -614,8 +613,8 @@ export default {
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -634,8 +633,8 @@ export default {
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -673,11 +672,11 @@ export default {
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -688,7 +687,7 @@ export default {
 
         subtitleHighlight: "הבורא, תכלית הקיום, מוסר ומה שמחכה מעבר למוות.",
 
-        scrollIndicator: "גללו למטה כדי להתחיל את המסע",
+        scrollIndicator: "גללו למטה כדי להתחיל את המסע"
       },
 
       storySection: {
@@ -701,7 +700,7 @@ export default {
           "כל בן אנוש מגיע בסופו של דבר לרגע של שקט שבו הסחות הדעת דועכות – והשאלות העמוקות ביותר צפות סוף סוף.",
 
         ending: "הרכבת הזו היא כדור הארץ,",
-        ending2: "והמסע הוא החיים שלכם.",
+        ending2: "והמסע הוא החיים שלכם."
       },
 
       coreQuestions: {
@@ -712,7 +711,7 @@ export default {
 
         philosophicalDiscussionTitle: "דיון פילוסופי",
 
-        referencesTitle: "מקורות",
+        referencesTitle: "מקורות"
       },
 
       futureResearch: {
@@ -740,15 +739,15 @@ export default {
           "טבע האדם",
           "משמעות",
           "תרבויות",
-          "אתיקה",
+          "אתיקה"
         ],
 
-        footer: "חלקים חדשים יתווספו בקרוב",
+        footer: "חלקים חדשים יתווספו בקרוב"
       },
 
       imageAlt: {
-        hero: "השוואת דתות",
-      },
-    },
-  },
+        hero: "השוואת דתות"
+      }
+    }
+  }
 };

@@ -11,6 +11,11 @@ import { StaticTextContext } from "./context/StaticTextContext.jsx";
 import HadithOfTheDay from "./components/Overview/HadithOfTheDay.jsx";
 import VerseOfTheDay from "./components/Overview/VerseOfTheDay.jsx";
 import CompareR from "./pages/CompareR.jsx";
+import LearnCMS from "./pages/Dashboard/LearnCMS.jsx";
+import LearnView from "./pages/Dashboard/LearnView.jsx";
+import LearnCustom from "./pages/Learn/LearnCustom.jsx";
+import QuastionCreate from "./pages/Dashboard/QuastionCreate.jsx";
+import OtherQuestions from "./components/Compare Religions/OtherQuestions.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
@@ -20,7 +25,7 @@ createRoot(document.getElementById("root")).render(
         </StaticTextContext>
       </LanguageContext>
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 );
 
 // import lang from "./context/LanguageContext.jsx";

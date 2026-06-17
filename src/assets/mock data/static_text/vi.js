@@ -11,16 +11,16 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Ngôn ngữ hiện tại chưa được hỗ trợ",
       msg: "Ngôn ngữ này hiện chưa được hỗ trợ trong cơ sở dữ liệu hadith.",
       description:
-        "Tiếng Anh đã được chọn tự động để bạn vẫn có thể tìm kiếm và sử dụng. Bạn cũng có thể thử Chế độ nâng cao.",
+        "Tiếng Anh đã được chọn tự động để bạn vẫn có thể tìm kiếm và sử dụng. Bạn cũng có thể thử Chế độ nâng cao."
     },
 
     initialPlaceholder:
@@ -36,27 +36,27 @@ export default {
         referencesTitle: "Tham chiếu",
         referenceLabel: "Tham chiếu",
         inBookReference: "Tham chiếu trong sách",
-        arabicReference: "Tham chiếu tiếng Ả Rập",
-      },
+        arabicReference: "Tham chiếu tiếng Ả Rập"
+      }
     },
 
     emptyState: "Không tìm thấy hadith",
 
     pagination: {
       prev: "Trước",
-      next: "Tiếp",
-    },
+      next: "Tiếp"
+    }
   },
 
   switch: {
     title: {
       advanced: "Chế độ nâng cao",
-      normal: "Chế độ thường",
+      normal: "Chế độ thường"
     },
     description: {
       advanced: "Tìm kiếm ngữ nghĩa hiểu sâu hơn",
-      normal: "Tìm kiếm nhanh theo bộ lọc",
-    },
+      normal: "Tìm kiếm nhanh theo bộ lọc"
+    }
   },
 
   navbar: {
@@ -70,23 +70,23 @@ export default {
         islamicHistory: "Lịch sử Hồi giáo",
         prayerInIslam: "Cầu nguyện trong Hồi giáo",
         womenInIslam: "Phụ nữ trong Hồi giáo",
-        purification: "Thanh tẩy",
+        purification: "Thanh tẩy"
       },
       learn: "Học",
       learnNested: {
         quranTajweed: "Học Qur'an & Tajweed",
-        arabic: "Học tiếng Ả Rập",
+        arabic: "Học tiếng Ả Rập"
       },
       dashboard: "Bảng điều khiển",
-      aiAssistant: "Trợ lý AI",
-    },
+      aiAssistant: "Trợ lý AI"
+    }
   },
 
   hero: {
     title: {
       explore: "Khám phá Hồi giáo với",
       clarity: "Sự rõ ràng",
-      peace: "& Bình an",
+      peace: "& Bình an"
     },
 
     description:
@@ -95,81 +95,81 @@ export default {
     actions: {
       introductionToIslam: "Tìm hiểu về Hồi giáo",
       islamQA: "Hỏi đáp Hồi giáo (Trợ lý AI)",
-      continueWebsite: "Tiếp tục vào trang web",
-    },
+      continueWebsite: "Tiếp tục vào trang web"
+    }
   },
   learning: {
     quran: {
       title: "Học Kinh Qur'an & Tajweed",
       subtitle:
-        "Cải thiện việc đọc Kinh Qur'an của bạn và hiểu các quy tắc Tajweed từng bước một.",
+        "Cải thiện việc đọc Kinh Qur'an của bạn và hiểu các quy tắc Tajweed từng bước một."
     },
     arabic: {
       title: "Học tiếng Ả Rập",
       subtitle:
-        "Phát triển kỹ năng tiếng Ả Rập của bạn thông qua các bài học rõ ràng và có cấu trúc.",
+        "Phát triển kỹ năng tiếng Ả Rập của bạn thông qua các bài học rõ ràng và có cấu trúc."
     },
     default: {
       title: "Phần học tập",
       subtitle:
-        "Khám phá nội dung giáo dục được thiết kế để củng cố kiến thức và sự hiểu biết của bạn.",
-    },
+        "Khám phá nội dung giáo dục được thiết kế để củng cố kiến thức và sự hiểu biết của bạn."
+    }
   },
   explore: {
     searchBar: {
       title: "Tìm kiếm bộ sưu tập Hadith",
       subtitle: "Tìm kiếm tự nhiên theo chủ đề, ý nghĩa hoặc câu đầy đủ.",
       placeholder: "Ví dụ: hadith về lòng hiếu thảo với cha mẹ",
-      button: "Tìm kiếm",
+      button: "Tìm kiếm"
     },
 
     header: {
       title: "Thư viện tìm kiếm Hadith",
       subtitle:
-        "Khám phá ngay các hadith xác thực với trải nghiệm đọc hiện đại.",
+        "Khám phá ngay các hadith xác thực với trải nghiệm đọc hiện đại."
     },
 
     content: {
       heroTitle: "Khám phá các bộ sưu tập Hadith xác thực với tìm kiếm mạnh mẽ",
 
       loading: {
-        label: "Đang tìm kiếm bộ sưu tập Hadith...",
+        label: "Đang tìm kiếm bộ sưu tập Hadith..."
       },
 
       error: {
         title: "Không thể tải Hadith",
         message:
-          "Hiện không thể lấy các lời truyền. Vui lòng kiểm tra kết nối và thử lại.",
+          "Hiện không thể lấy các lời truyền. Vui lòng kiểm tra kết nối và thử lại."
       },
 
       empty: {
-        title: "Không tìm thấy Hadith phù hợp",
+        title: "Không tìm thấy Hadith phù hợp"
       },
 
       card: {
         reference: "Tham chiếu Hadith",
-        readMore: "Đọc toàn bộ hadith",
-      },
-    },
+        readMore: "Đọc toàn bộ hadith"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Cập nhật cộng đồng Hồi giáo",
-      subtitle: "Cập nhật những tin tức quan trọng từ thế giới Hồi giáo",
+      subtitle: "Cập nhật những tin tức quan trọng từ thế giới Hồi giáo"
     },
 
     prayer: {
       title: "Đếm ngược thời gian cầu nguyện",
       subtitle: "Chuẩn bị cho buổi cầu nguyện tiếp theo",
       button: "Xem thời gian cầu nguyện",
-      nextPrayerLabel: "Cầu nguyện tiếp theo lúc:",
+      nextPrayerLabel: "Cầu nguyện tiếp theo lúc:"
     },
 
     athkar: {
       title: "Azkar sáng và tối",
       subtitle: "Nhắc nhở hằng ngày để kết nối trái tim",
-      button: "Xem thêm azkar",
+      button: "Xem thêm azkar"
     },
 
     qibla: {
@@ -180,22 +180,22 @@ export default {
       refreshLocation: "Làm mới hướng Qibla",
       warning:
         "Nếu thiết bị không hỗ trợ cảm biến định hướng, độ chính xác la bàn có thể bị ảnh hưởng.",
-      errorTitle: "Quyền bị từ chối",
-    },
+      errorTitle: "Quyền bị từ chối"
+    }
   },
 
   prayers: {
     nextLabel: "Cầu nguyện tiếp theo lúc",
     header: {
       title: "Thời gian cầu nguyện",
-      subtitle: "Khoảnh khắc kết nối hằng ngày với Đấng Tạo Hóa",
+      subtitle: "Khoảnh khắc kết nối hằng ngày với Đấng Tạo Hóa"
     },
     times: {
       Fajr: "Fajr",
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Isha",
+      Isha: "Isha"
     },
     qibla: {
       loading: "Đang lấy vị trí...",
@@ -203,48 +203,48 @@ export default {
         "Nếu hệ điều hành không hỗ trợ định hướng, điều này ảnh hưởng đến tính toán la bàn.",
       errorTitle: "Quyền bị từ chối",
       enableLocation: "Bật vị trí",
-      refreshLocation: "Làm mới hướng Qibla",
+      refreshLocation: "Làm mới hướng Qibla"
     },
     list: {
-      warning: "Thời gian có thể thay đổi nhẹ tùy phương pháp tính toán.",
-    },
+      warning: "Thời gian có thể thay đổi nhẹ tùy phương pháp tính toán."
+    }
   },
 
   quran: {
     header: {
       title: "Kinh Qur'an",
-      subtitle: "Người bạn đồng hành hằng ngày cho việc đọc và suy ngẫm",
+      subtitle: "Người bạn đồng hành hằng ngày cho việc đọc và suy ngẫm"
     },
 
     search: {
       noResultTitle: "Không có dữ liệu",
-      noResultMessage: "Không có dữ liệu để hiển thị",
-    },
+      noResultMessage: "Không có dữ liệu để hiển thị"
+    }
   },
 
   athkar: {
     title: "Azkar hằng ngày",
-    subtitle: "Duy trì đều đặn việc tưởng nhớ và suy ngẫm mỗi ngày",
+    subtitle: "Duy trì đều đặn việc tưởng nhớ và suy ngẫm mỗi ngày"
   },
 
   ai: {
     header: {
       title: "Trợ lý AI Hồi giáo toàn cầu",
       subtitle:
-        "Nhận câu trả lời Hồi giáo rõ ràng dựa trên Qur'an, Sunnah và kiến thức đáng tin cậy",
+        "Nhận câu trả lời Hồi giáo rõ ràng dựa trên Qur'an, Sunnah và kiến thức đáng tin cậy"
     },
 
     loading: {
-      label: "Đang tải...",
+      label: "Đang tải..."
     },
 
     error: {
       title: "Đã đạt giới hạn yêu cầu",
-      message: "Dịch vụ tri thức hiện không khả dụng. Vui lòng thử lại sau.",
+      message: "Dịch vụ tri thức hiện không khả dụng. Vui lòng thử lại sau."
     },
 
     input: {
-      placeholder: "Đặt câu hỏi về Hồi giáo...",
+      placeholder: "Đặt câu hỏi về Hồi giáo..."
     },
 
     suggestions: [
@@ -254,26 +254,26 @@ export default {
       "Tôi có thể cầu nguyện khi đang đi du lịch không?",
       "Có được dùng nước hoa khi cầu nguyện không?",
       "Điều gì làm vô hiệu hóa lời cầu nguyện?",
-      "Trì hoãn cầu nguyện vì công việc",
+      "Trì hoãn cầu nguyện vì công việc"
     ],
 
     footer: {
       disclaimer:
         "Trợ lý AI này cung cấp câu trả lời dựa trên nguồn kiến thức đáng tin cậy, bao gồm tài liệu Hồi giáo và tài liệu giáo dục đã được xác minh.",
-      note: "Câu trả lời chỉ mang tính thông tin và không thay thế lời khuyên của học giả khi cần thiết.",
-    },
+      note: "Câu trả lời chỉ mang tính thông tin và không thay thế lời khuyên của học giả khi cần thiết."
+    }
   },
 
   footer: {
     disclaimer:
       "Tất cả nội dung được hiển thị đều đến từ các nguồn gốc đáng tin cậy. Chúng tôi hoan nghênh phản hồi hoặc báo lỗi để xem xét và chỉnh sửa.",
-    tagline: "Được xây dựng cẩn thận để phục vụ nội dung Hồi giáo xác thực",
+    tagline: "Được xây dựng cẩn thận để phục vụ nội dung Hồi giáo xác thực"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadith",
-      backButton: "Quay lại",
+      backButton: "Quay lại"
     },
 
     sections: {
@@ -281,8 +281,8 @@ export default {
       arabicText: "Văn bản tiếng Ả Rập",
       explanation: "Giải thích",
       authentication: "Tính xác thực",
-      lessons: "Bài học & lợi ích",
-    },
+      lessons: "Bài học & lợi ích"
+    }
   },
   other: {
     part: "Phần",
@@ -290,12 +290,12 @@ export default {
     verse: "Câu",
     chapter: "Chương",
     page: "Trang",
-    breakingNews: "Tin nóng",
+    breakingNews: "Tin nóng"
   },
   dailyRemined: {
     title: "Ánh Sáng Hôm Nay",
     subtitle:
-      "Hãy dừng lại và suy ngẫm về một câu kinh và Hadith được chọn cho ngày của bạn.",
+      "Hãy dừng lại và suy ngẫm về một câu kinh và Hadith được chọn cho ngày của bạn."
   },
   baseFooter: {
     contact: {
@@ -303,16 +303,17 @@ export default {
       name: "Tên của bạn",
       email: "Email của bạn",
       msg: "Tin nhắn của bạn",
-      sendMsg: "Gửi tin nhắn",
+      sendMsg: "Gửi tin nhắn"
     },
     followUs: "Theo dõi chúng tôi",
     QA: "Truy cập nhanh",
     logoB:
       "Kinh Qur'an, Hadith, giờ cầu nguyện, trợ lý AI và các công cụ Hồi giáo hàng ngày—all trong một nền tảng hiện đại.",
     whatsapp: "Trò chuyện trên WhatsApp",
-    rsr: "Đã đăng ký bản quyền",
+    rsr: "Đã đăng ký bản quyền"
   },
   compareRelg: {
+    note: `Trang này trình bày một cái nhìn tổng quan so sánh về các tôn giáo lớn trên thế giới. Từ góc nhìn Hồi giáo, Thiên Kinh Qur'an khẳng định rằng các mặc khải thiêng liêng trước đây đã được gửi đến các dân tộc thời xưa, nhưng theo thời gian đã bị con người làm thay đổi (tahrif). Kinh Qur'an có chép: 'Chính Ta đã ban xuống Kinh Qur'an, và chính Ta sẽ là Đấng bảo vệ nó' (15:9). Trang này xem xét những điểm khác biệt đó dưới ánh sáng của các bằng chứng lịch sử và văn bản.`,
     mainTitle: "Hành trình hợp lý qua các tôn giáo",
     headerTitle: "Những câu hỏi định nghĩa sự tồn tại của con người",
     story: `
@@ -375,8 +376,8 @@ Trong các truyền thống Ấn Độ giáo thừa nhận các hóa thân thầ
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -396,8 +397,8 @@ Ngoài ra, một số đoạn sử dụng ngôn ngữ con người để mô t�
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -416,8 +417,8 @@ Vấn đề nảy sinh khi tính thần thánh trọn vẹn và tính nhân lo�
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -449,10 +450,10 @@ Từ góc độ triết học Hồi giáo, khái niệm này tìm cách duy trì
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -486,8 +487,8 @@ Một số người cũng lập luận rằng việc nhấn mạnh mạnh mẽ v
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -507,8 +508,8 @@ Dưới góc độ phân tích văn bản, một số học giả — bao gồm 
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -528,8 +529,8 @@ Các nhà phê bình cũng lập luận rằng Kitô giáo trong lịch sử nh�
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -561,10 +562,10 @@ Luật Hồi giáo (Sharia) cũng được trình bày như một khung đạo �
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -596,8 +597,8 @@ Từ góc độ này, trách nhiệm mà không có ký ức ý thức dường 
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -616,8 +617,8 @@ Tuy nhiên, những người ủng hộ đạo đức thế tục lập luận r
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -636,8 +637,8 @@ Các nhà thần học Kitô giáo thường trả lời rằng sự cứu rỗi
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -675,11 +676,11 @@ Khuôn khổ này hướng tới việc duy trì cả trách nhiệm cá nhân v
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -691,7 +692,7 @@ Khuôn khổ này hướng tới việc duy trì cả trách nhiệm cá nhân v
         subtitleHighlight:
           "Đấng Tạo Hóa, mục đích tồn tại, đạo đức và điều gì chờ đợi chúng ta sau cái chết.",
 
-        scrollIndicator: "Cuộn xuống để bắt đầu hành trình",
+        scrollIndicator: "Cuộn xuống để bắt đầu hành trình"
       },
 
       storySection: {
@@ -704,7 +705,7 @@ Khuôn khổ này hướng tới việc duy trì cả trách nhiệm cá nhân v
           "Mỗi con người cuối cùng đều đạt đến một khoảnh khắc im lặng khi những yếu tố gây nhiễu biến mất — và những câu hỏi sâu sắc nhất cuối cùng cũng lộ diện.",
 
         ending: "Chuyến tàu này chính là hành tinh Trái Đất,",
-        ending2: "và hành trình này chính là cuộc đời của bạn.",
+        ending2: "và hành trình này chính là cuộc đời của bạn."
       },
 
       coreQuestions: {
@@ -715,7 +716,7 @@ Khuôn khổ này hướng tới việc duy trì cả trách nhiệm cá nhân v
 
         philosophicalDiscussionTitle: "Thảo luận triết học",
 
-        referencesTitle: "Tài liệu tham khảo",
+        referencesTitle: "Tài liệu tham khảo"
       },
 
       futureResearch: {
@@ -743,15 +744,15 @@ Khuôn khổ này hướng tới việc duy trì cả trách nhiệm cá nhân v
           "Bản chất con người",
           "Ý nghĩa",
           "Văn minh",
-          "Đạo đức học",
+          "Đạo đức học"
         ],
 
-        footer: "Các phần mới sẽ sớm được thêm vào",
+        footer: "Các phần mới sẽ sớm được thêm vào"
       },
 
       imageAlt: {
-        hero: "So sánh các tôn giáo",
-      },
-    },
-  },
+        hero: "So sánh các tôn giáo"
+      }
+    }
+  }
 };

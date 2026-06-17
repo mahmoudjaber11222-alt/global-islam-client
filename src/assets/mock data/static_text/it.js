@@ -11,23 +11,23 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "La lingua corrente non è ancora supportata",
       msg: "Questa lingua non è ancora supportata dal database degli hadith.",
       description:
-        "L'inglese è stato selezionato automaticamente come lingua di riserva così puoi comunque cercare e consultare gli hadith senza problemi. Puoi anche provare la Modalità Avanzata per un supporto multilingue più ampio e risultati migliori.",
+        "L'inglese è stato selezionato automaticamente come lingua di riserva così puoi comunque cercare e consultare gli hadith senza problemi. Puoi anche provare la Modalità Avanzata per un supporto multilingue più ampio e risultati migliori."
     },
 
     initialPlaceholder:
       "Cerca un hadith per visualizzare dettagli come classificazione, narratori e riferimento",
 
     loading: {
-      label: "Caricamento degli hadith...",
+      label: "Caricamento degli hadith..."
     },
 
     hadithCard: {
@@ -39,28 +39,28 @@ export default {
         referencesTitle: "Riferimenti",
         referenceLabel: "Riferimento",
         inBookReference: "Riferimento nel libro",
-        arabicReference: "Riferimento arabo",
-      },
+        arabicReference: "Riferimento arabo"
+      }
     },
 
     emptyState: "Nessun hadith trovato",
 
     pagination: {
       prev: "Precedente",
-      next: "Successivo",
-    },
+      next: "Successivo"
+    }
   },
 
   switch: {
     title: {
       advanced: "Modalità avanzata",
-      normal: "Modalità normale",
+      normal: "Modalità normale"
     },
 
     description: {
       advanced: "Ricerca semantica con comprensione più approfondita",
-      normal: "Ricerca rapida basata su filtri",
-    },
+      normal: "Ricerca rapida basata su filtri"
+    }
   },
 
   navbar: {
@@ -75,26 +75,26 @@ export default {
         islamicHistory: "Storia islamica",
         prayerInIslam: "La preghiera nell'Islam",
         womenInIslam: "Le donne nell'Islam",
-        purification: "Purificazione e abluzione",
+        purification: "Purificazione e abluzione"
       },
 
       learn: "Imparare",
 
       learnNested: {
         quranTajweed: "Imparare il Corano e il Tajweed",
-        arabic: "Imparare l'arabo",
+        arabic: "Imparare l'arabo"
       },
 
       dashboard: "Dashboard",
-      aiAssistant: "Assistente IA",
-    },
+      aiAssistant: "Assistente IA"
+    }
   },
 
   hero: {
     title: {
       explore: "Atrask islamą su",
       clarity: "Aiškumu",
-      peace: "& ramybe",
+      peace: "& ramybe"
     },
 
     description:
@@ -103,25 +103,25 @@ export default {
     actions: {
       introductionToIslam: "Sužinok apie islamą",
       islamQA: "Islamo klausimai ir atsakymai (AI asistentas)",
-      continueWebsite: "Tęsti į svetainę",
-    },
+      continueWebsite: "Tęsti į svetainę"
+    }
   },
   learning: {
     quran: {
       title: "Impara il Corano e il Tajwid",
       subtitle:
-        "Migliora la tua recitazione del Corano e comprendi le regole del Tajwid passo dopo passo.",
+        "Migliora la tua recitazione del Corano e comprendi le regole del Tajwid passo dopo passo."
     },
     arabic: {
       title: "Impara l’arabo",
       subtitle:
-        "Sviluppa le tue competenze in lingua araba attraverso lezioni chiare e strutturate.",
+        "Sviluppa le tue competenze in lingua araba attraverso lezioni chiare e strutturate."
     },
     default: {
       title: "Sezione di apprendimento",
       subtitle:
-        "Esplora contenuti educativi progettati per rafforzare le tue conoscenze e comprensione.",
-    },
+        "Esplora contenuti educativi progettati per rafforzare le tue conoscenze e comprensione."
+    }
   },
   explore: {
     searchBar: {
@@ -131,56 +131,56 @@ export default {
 
       placeholder: "Pavyzdys: hadis apie gerumą tėvams",
 
-      button: "Ieškoti",
+      button: "Ieškoti"
     },
 
     header: {
       title: "Hadisų paieškos biblioteka",
       subtitle:
-        "Iškart tyrinėk autentiškus hadisu su modernia skaitymo patirtimi.",
+        "Iškart tyrinėk autentiškus hadisu su modernia skaitymo patirtimi."
     },
 
     content: {
       heroTitle: "Atrask autentiškas hadisų kolekcijas su galinga paieška",
 
       loading: {
-        label: "Ieškoma hadisų kolekcijų...",
+        label: "Ieškoma hadisų kolekcijų..."
       },
 
       error: {
         title: "Nepavyko įkelti hadisų",
         message:
-          "Šiuo metu nepavyko gauti pasakojimų. Patikrink ryšį ir bandyk dar kartą.",
+          "Šiuo metu nepavyko gauti pasakojimų. Patikrink ryšį ir bandyk dar kartą."
       },
 
       empty: {
-        title: "Nerasta atitinkančių hadisų",
+        title: "Nerasta atitinkančių hadisų"
       },
 
       card: {
         reference: "Hadiso nuoroda",
-        readMore: "Skaityti visą hadisą",
-      },
-    },
+        readMore: "Skaityti visą hadisą"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Musulmonų bendruomenės naujienos",
-      subtitle: "Sek svarbiausius atnaujinimus iš musulmonų pasaulio",
+      subtitle: "Sek svarbiausius atnaujinimus iš musulmonų pasaulio"
     },
 
     prayer: {
       title: "Maldos atgalinis skaičiavimas",
       subtitle: "Pasiruošk kitai maldai",
       button: "Peržiūrėti maldų laikus",
-      nextPrayerLabel: "Kita malda:",
+      nextPrayerLabel: "Kita malda:"
     },
 
     athkar: {
       title: "Rytiniai ir vakariniai zikrai",
       subtitle: "Kasdienis prisiminimas širdies ryšiui stiprinti",
-      button: "Žiūrėti daugiau zikrų",
+      button: "Žiūrėti daugiau zikrų"
     },
 
     qibla: {
@@ -193,22 +193,22 @@ export default {
       warning:
         "Jei jūsų įrenginys nepalaiko orientacijos jutiklių, kompaso tikslumas gali būti paveiktas.",
 
-      errorTitle: "Leidimas atmestas",
-    },
+      errorTitle: "Leidimas atmestas"
+    }
   },
 
   prayers: {
     nextLabel: "Kita malda:",
     header: {
       title: "Maldų laikai",
-      subtitle: "Kasdienis ryšio su Kūrėju momentas",
+      subtitle: "Kasdienis ryšio su Kūrėju momentas"
     },
     times: {
       Fajr: "Fadžr",
       Dhuhr: "Dhuhr",
       Asr: "Asr",
       Maghrib: "Maghrib",
-      Isha: "Iša",
+      Isha: "Iša"
     },
     qibla: {
       loading: "Gaunama vieta...",
@@ -216,50 +216,50 @@ export default {
         "Jei operacinė sistema nepalaiko orientacijos, tai paveiks kompaso skaičiavimus.",
       errorTitle: "Leidimas atmestas",
       enableLocation: "Įgalinti vietą",
-      refreshLocation: "Atnaujinti kiblės kryptį",
+      refreshLocation: "Atnaujinti kiblės kryptį"
     },
 
     list: {
       warning:
-        "Laikai gali šiek tiek skirtis priklausomai nuo skaičiavimo metodo.",
-    },
+        "Laikai gali šiek tiek skirtis priklausomai nuo skaičiavimo metodo."
+    }
   },
 
   quran: {
     header: {
       title: "Koranas",
-      subtitle: "Tavo kasdienis skaitymo ir apmąstymo palydovas",
+      subtitle: "Tavo kasdienis skaitymo ir apmąstymo palydovas"
     },
 
     search: {
       noResultTitle: "Duomenų nėra",
-      noResultMessage: "Nėra ką rodyti",
-    },
+      noResultMessage: "Nėra ką rodyti"
+    }
   },
 
   athkar: {
     title: "Kasdieniai zikrai",
-    subtitle: "Išlaikyk nuoseklumą kasdieniame prisiminime ir apmąstyme",
+    subtitle: "Išlaikyk nuoseklumą kasdieniame prisiminime ir apmąstyme"
   },
 
   ai: {
     header: {
       title: "Pasaulinis islamo AI asistentas",
       subtitle:
-        "Gauk aiškius islamo atsakymus, pagrįstus Koranu, Sunna ir patikimomis žiniomis",
+        "Gauk aiškius islamo atsakymus, pagrįstus Koranu, Sunna ir patikimomis žiniomis"
     },
 
     loading: {
-      label: "Kraunama...",
+      label: "Kraunama..."
     },
 
     error: {
       title: "Pasiektas užklausų limitas",
-      message: "Žinių paslauga šiuo metu nepasiekiama. Pabandyk vėliau.",
+      message: "Žinių paslauga šiuo metu nepasiekiama. Pabandyk vėliau."
     },
 
     input: {
-      placeholder: "Užduok klausimą apie islamą...",
+      placeholder: "Užduok klausimą apie islamą..."
     },
 
     suggestions: [
@@ -269,28 +269,28 @@ export default {
       "Ar galiu melstis keliaujant?",
       "Ar galima naudoti kvepalus maldos metu?",
       "Kas panaikina maldą?",
-      "Maldų atidėjimas dėl darbo",
+      "Maldų atidėjimas dėl darbo"
     ],
 
     footer: {
       disclaimer:
         "Šis AI asistentas pateikia atsakymus, pagrįstus patikimais ir kruopščiai atrinktais žinių šaltiniais, įskaitant islamo nuorodas ir patikrintą mokomąją medžiagą.",
 
-      note: "Atsakymai yra informacinio pobūdžio ir nepakeičia mokslininkų konsultacijų, kai jos reikalingos.",
-    },
+      note: "Atsakymai yra informacinio pobūdžio ir nepakeičia mokslininkų konsultacijų, kai jos reikalingos."
+    }
   },
 
   footer: {
     disclaimer:
       "Visas rodomas turinys yra iš originalių patikimų šaltinių. Laukiame atsiliepimų ir klaidų pranešimų peržiūrai ir taisymui.",
 
-    tagline: "Sukurta kruopščiai, siekiant pateikti autentišką islamo turinį",
+    tagline: "Sukurta kruopščiai, siekiant pateikti autentišką islamo turinį"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadisas",
-      backButton: "Grįžti",
+      backButton: "Grįžti"
     },
 
     sections: {
@@ -298,8 +298,8 @@ export default {
       arabicText: "Arabų tekstas",
       explanation: "Paaiškinimas",
       authentication: "Autentiškumas",
-      lessons: "Pamokos ir nauda",
-    },
+      lessons: "Pamokos ir nauda"
+    }
   },
   other: {
     part: "Parte",
@@ -307,13 +307,13 @@ export default {
     verse: "Versetto",
     chapter: "Capitolo",
     page: "Pagina",
-    breakingNews: "Ultime notizie",
+    breakingNews: "Ultime notizie"
   },
 
   dailyRemined: {
     title: "Luce di Oggi",
     subtitle:
-      "Fermati un momento e rifletti su un versetto e un hadith scelti per la tua giornata.",
+      "Fermati un momento e rifletti su un versetto e un hadith scelti per la tua giornata."
   },
   baseFooter: {
     contact: {
@@ -321,16 +321,17 @@ export default {
       name: "Il tuo nome",
       email: "La tua email",
       msg: "Il tuo messaggio",
-      sendMsg: "Invia messaggio",
+      sendMsg: "Invia messaggio"
     },
     followUs: "Seguici",
     QA: "Accesso rapido",
     logoB:
       "Corano, Hadith, orari delle preghiere, assistente IA e strumenti islamici quotidiani — tutto in un'unica piattaforma moderna.",
     whatsapp: "Chatta su WhatsApp",
-    rsr: "Tutti i diritti riservati",
+    rsr: "Tutti i diritti riservati"
   },
   compareRelg: {
+    note: 'Questa pagina presenta una panoramica comparativa delle principali religioni del mondo. Da una prospettiva islamica, il Corano afferma che le precedenti rivelazioni divine furono inviate alle nazioni passate, ma che nel tempo hanno subito alterazioni umane (tahrif). Il Corano dichiara: "In verità, Noi abbiamo fatto scendere il Monito, e Noi ne siamo i custodi" (15:9). Questa pagina esamina queste differenze alla luce delle evidenze storiche e testuali.',
     mainTitle: "Un viaggio razionale attraverso le religioni",
     headerTitle: "Le domande che definiscono l'esistenza umana",
     story: `
@@ -393,8 +394,8 @@ Nelle tradizioni induiste che abbracciano l'incarnazione divina e le rappresenta
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -414,8 +415,8 @@ Inoltre, alcuni passaggi usano un linguaggio molto umano per descrivere Dio, com
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -434,8 +435,8 @@ La sfida emerge quando piena divinità e piena umanità sono unite in un'unica p
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -467,10 +468,10 @@ Da una prospettiva filosofica islamica, questa comprensione cerca di preservare 
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -504,8 +505,8 @@ Alcuni sostengono inoltre che il forte accento sul distacco dalla vita mondana, 
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -525,8 +526,8 @@ Dal punto di vista della critica testuale, alcuni studiosi — tra cui Richard E
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -546,8 +547,8 @@ I critici sostengono inoltre che il Cristianesimo abbia storicamente posto maggi
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -579,10 +580,10 @@ La legge islamica (Sharia) è anche presentata come un quadro etico e legale com
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -614,8 +615,8 @@ Da questa prospettiva, la responsabilità senza memoria consapevole può apparir
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -634,8 +635,8 @@ Tuttavia, i sostenitori dell'etica laica sostengono che la moralità possa ancor
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -654,8 +655,8 @@ I teologi cristiani rispondono spesso che la salvezza implica sia una fede since
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -693,11 +694,11 @@ Questo quadro cerca di preservare sia la responsabilità individuale che la gius
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -709,7 +710,7 @@ Questo quadro cerca di preservare sia la responsabilità individuale che la gius
         subtitleHighlight:
           "il Creatore, lo scopo dell'esistenza, la moralità e cosa ci attende dopo la morte.",
 
-        scrollIndicator: "Scorri verso il basso per iniziare il viaggio",
+        scrollIndicator: "Scorri verso il basso per iniziare il viaggio"
       },
 
       storySection: {
@@ -722,7 +723,7 @@ Questo quadro cerca di preservare sia la responsabilità individuale che la gius
           "Ogni essere umano giunge alla fine a un momento di silenzio in cui le distrazioni svaniscono – e le domande più profonde emergono finalmente in superficie.",
 
         ending: "Questo treno è il pianeta Terra,",
-        ending2: "e il viaggio è la vostra vita.",
+        ending2: "e il viaggio è la vostra vita."
       },
 
       coreQuestions: {
@@ -733,7 +734,7 @@ Questo quadro cerca di preservare sia la responsabilità individuale che la gius
 
         philosophicalDiscussionTitle: "Discussione filosofica",
 
-        referencesTitle: "Riferimenti",
+        referencesTitle: "Riferimenti"
       },
 
       futureResearch: {
@@ -761,15 +762,15 @@ Questo quadro cerca di preservare sia la responsabilità individuale che la gius
           "Natura umana",
           "Senso",
           "Civiltà",
-          "Etica",
+          "Etica"
         ],
 
-        footer: "Nuove sezioni saranno aggiunte presto",
+        footer: "Nuove sezioni saranno aggiunte presto"
       },
 
       imageAlt: {
-        hero: "Confronto tra religioni",
-      },
-    },
-  },
+        hero: "Confronto tra religioni"
+      }
+    }
+  }
 };

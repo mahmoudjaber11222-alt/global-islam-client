@@ -14,6 +14,7 @@ import useLanguage from "../hooks/useLanguage";
 import useInput from "../hooks/useInput";
 import { motion } from "framer-motion";
 import BaseFooter from "./Footer";
+import OtherQuestions from "../components/Compare Religions/OtherQuestions";
 
 const fadeUp = {
   hidden: {
@@ -419,8 +420,33 @@ export default function CompareR({ heroImage }) {
         {/* CONTENT */}
         <div
           dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-          className="relative z-10 max-w-7xl mx-auto px-5 py-24"
+          className="relative z-10 max-w-400 mx-auto px-5 py-24"
         >
+          <div
+            dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
+            className="relative my-8 overflow-hidden rounded-[2rem] border border-cyan-500/20 bg-gradient-to-br from-[#0E1A33] via-[#071019] to-[#102347] px-8 py-10 md:px-12 md:py-14"
+          >
+            <div className="absolute -top-10 -right-10 text-8xl opacity-10">
+              ✦
+            </div>
+            <div className="absolute -bottom-10 -left-10 text-8xl opacity-10">
+              ✦
+            </div>
+
+            <div className="flex items-start gap-5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-cyan-400/15 text-4xl">
+                📜
+              </div>
+
+              <div className="text-xl md:text-3xl font-semibold leading-relaxed text-slate-100">
+                {data?.compareRelg?.note}
+              </div>
+
+              <div className="hidden md:flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-amber-400/15 text-4xl">
+                ✨
+              </div>
+            </div>
+          </div>
           {/* CORE QUESTIONS */}
           <div className="mb-24">
             <div className="flex items-center gap-4 mb-12">
@@ -459,9 +485,9 @@ export default function CompareR({ heroImage }) {
                       className="relative z-10 w-full flex items-center justify-between p-8 md:p-10 text-left"
                     >
                       <div className="max-w-4xl">
-                        <p className="text-xs uppercase tracking-[0.35em] text-cyan-300 mb-4">
+                        {/* <p className="text-xs uppercase tracking-[0.35em] text-cyan-300 mb-4">
                           {question.id}
-                        </p>
+                        </p> */}
 
                         <h3 className="text-3xl md:text-5xl leading-[1.15] font-semibold tracking-[-0.03em] text-white">
                           {question.title}
@@ -609,92 +635,8 @@ export default function CompareR({ heroImage }) {
             </div>
 
             {/* MAIN CARD */}
-            <div className="relative overflow-hidden rounded-[42px] border border-white/10 bg-white/[0.04] backdrop-blur-2xl shadow-[0_0_100px_rgba(0,0,0,0.45)]">
-              {/* BACKGROUND EFFECTS */}
-              <div className="absolute inset-0">
-                <div className="absolute -top-40 -left-32 w-[500px] h-[500px] bg-purple-500/15 blur-[140px] animate-pulse" />
 
-                <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 blur-[160px] animate-pulse" />
-
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/[0.05] via-transparent to-cyan-500/[0.05]" />
-              </div>
-
-              {/* CONTENT */}
-              <div className="relative z-10 px-8 md:px-16 py-20">
-                {/* LOADER */}
-                <div className="flex justify-center mb-14">
-                  <div className="relative w-36 h-36">
-                    {/* OUTER RING */}
-                    <div className="absolute inset-0 rounded-full border border-white/10" />
-
-                    {/* SPINNING RING */}
-                    <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-cyan-300 border-r-blue-400 animate-spin" />
-
-                    {/* SECOND SPIN */}
-                    <div className="absolute inset-4 rounded-full border-[2px] border-transparent border-b-purple-400 border-l-pink-300 animate-spin [animation-direction:reverse] [animation-duration:4s]" />
-
-                    {/* INNER GLOW */}
-                    <div className="absolute inset-8 rounded-full bg-gradient-to-br from-cyan-400/20 to-purple-500/20 blur-xl" />
-
-                    {/* CENTER DOT */}
-                    <div className="absolute inset-[42%] rounded-full bg-white shadow-[0_0_30px_rgba(255,255,255,0.8)]" />
-                  </div>
-                </div>
-
-                {/* TITLE */}
-                <div className="text-center">
-                  <p className="text-sm uppercase tracking-[0.35em] text-cyan-300 mb-5">
-                    {data?.compareRelg?.staticText?.futureResearch?.loaderBadge}
-                  </p>
-
-                  <h3 className="text-5xl md:text-7xl leading-[1] font-semibold tracking-[-0.04em] text-white">
-                    {
-                      data?.compareRelg?.staticText?.futureResearch
-                        ?.headingLine1
-                    }
-                    <br />
-                    {
-                      data?.compareRelg?.staticText?.futureResearch
-                        ?.headingLine2
-                    }
-                  </h3>
-
-                  <p className="mt-10 max-w-4xl mx-auto text-xl md:text-2xl leading-[2] text-white/70 font-light">
-                    {data?.compareRelg?.staticText?.futureResearch?.description}
-                  </p>
-                </div>
-
-                {/* FLOATING TOPICS */}
-                <div className="mt-16 flex flex-wrap justify-center gap-4">
-                  {data?.compareRelg?.staticText?.futureResearch?.topics.map(
-                    (item, index) => (
-                      <div
-                        key={item}
-                        className="group relative overflow-hidden px-5 py-3 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-xl hover:border-cyan-400/30 transition-all duration-500 hover:scale-105"
-                        style={{
-                          animationDelay: `${index * 120}ms`
-                        }}
-                      >
-                        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-gradient-to-r from-cyan-500/[0.08] to-purple-500/[0.08]" />
-
-                        <span className="relative z-10 text-white/75 tracking-wide">
-                          {item}
-                        </span>
-                      </div>
-                    )
-                  )}
-                </div>
-
-                {/* BOTTOM LINE */}
-                <div className="mt-20 flex flex-col items-center">
-                  <div className="w-48 h-[2px] bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
-
-                  <p className="mt-5 text-white/45 tracking-[0.25em] uppercase text-xs text-center">
-                    {data?.compareRelg?.staticText?.futureResearch?.footer}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <OtherQuestions />
           </div>
         </div>
         <BaseFooter />

@@ -11,16 +11,16 @@ export default {
           tirmidhi: "Tirmidhi",
           abudawood: "Abu Dawood",
           nasai: "Nasai",
-          ibnmajah: "Ibn Majah",
-        },
-      },
+          ibnmajah: "Ibn Majah"
+        }
+      }
     },
 
     fallbackLanguageToast: {
       title: "Bahasa semasa belum disokong",
       msg: "Bahasa ini belum disokong dalam pangkalan data hadith.",
       description:
-        "Bahasa Inggeris dipilih secara automatik sebagai sandaran supaya anda boleh terus mencari dan melayari.",
+        "Bahasa Inggeris dipilih secara automatik sebagai sandaran supaya anda boleh terus mencari dan melayari."
     },
 
     initialPlaceholder:
@@ -36,21 +36,21 @@ export default {
         referencesTitle: "Rujukan",
         referenceLabel: "Rujukan",
         inBookReference: "Rujukan dalam buku",
-        arabicReference: "Rujukan Arab",
-      },
+        arabicReference: "Rujukan Arab"
+      }
     },
 
     emptyState: "Tiada hadith ditemui",
 
-    pagination: { prev: "Sebelum", next: "Seterusnya" },
+    pagination: { prev: "Sebelum", next: "Seterusnya" }
   },
 
   switch: {
     title: { advanced: "Mod Lanjutan", normal: "Mod Normal" },
     description: {
       advanced: "Carian semantik lebih mendalam",
-      normal: "Carian pantas berasaskan penapis",
-    },
+      normal: "Carian pantas berasaskan penapis"
+    }
   },
 
   navbar: {
@@ -64,23 +64,23 @@ export default {
         islamicHistory: "Sejarah Islam",
         prayerInIslam: "Solat dalam Islam",
         womenInIslam: "Wanita dalam Islam",
-        purification: "Penyucian",
+        purification: "Penyucian"
       },
       learn: "Belajar",
       learnNested: {
         quranTajweed: "Belajar Al-Quran & Tajwid",
-        arabic: "Belajar Bahasa Arab",
+        arabic: "Belajar Bahasa Arab"
       },
       dashboard: "Papan Pemuka",
-      aiAssistant: "Pembantu AI",
-    },
+      aiAssistant: "Pembantu AI"
+    }
   },
 
   hero: {
     title: {
       explore: "Terokai Islam dengan",
       clarity: "Kejelasan",
-      peace: "& Kedamaian",
+      peace: "& Kedamaian"
     },
 
     description:
@@ -89,25 +89,25 @@ export default {
     actions: {
       introductionToIslam: "Pelajari Tentang Islam",
       islamQA: "Soal Jawab Islam (Pembantu AI)",
-      continueWebsite: "Terus ke Laman Web",
-    },
+      continueWebsite: "Terus ke Laman Web"
+    }
   },
   learning: {
     quran: {
       title: "Belajar Al-Quran & Tajwid",
       subtitle:
-        "Tingkatkan bacaan Al-Quran anda dan fahami peraturan Tajwid langkah demi langkah.",
+        "Tingkatkan bacaan Al-Quran anda dan fahami peraturan Tajwid langkah demi langkah."
     },
     arabic: {
       title: "Belajar Bahasa Arab",
       subtitle:
-        "Bina kemahiran bahasa Arab anda melalui pelajaran yang jelas dan tersusun.",
+        "Bina kemahiran bahasa Arab anda melalui pelajaran yang jelas dan tersusun."
     },
     default: {
       title: "Bahagian Pembelajaran",
       subtitle:
-        "Terokai kandungan pendidikan yang direka untuk mengukuhkan pengetahuan dan pemahaman anda.",
-    },
+        "Terokai kandungan pendidikan yang direka untuk mengukuhkan pengetahuan dan pemahaman anda."
+    }
   },
   explore: {
     searchBar: {
@@ -118,56 +118,56 @@ export default {
 
       placeholder: "Contoh: hadis tentang berbuat baik kepada ibu bapa",
 
-      button: "Cari",
+      button: "Cari"
     },
 
     header: {
       title: "Perpustakaan Carian Hadis",
       subtitle:
-        "Terokai hadis sahih serta-merta dengan pengalaman membaca moden.",
+        "Terokai hadis sahih serta-merta dengan pengalaman membaca moden."
     },
 
     content: {
       heroTitle: "Temui koleksi hadis sahih dengan carian berkuasa",
 
       loading: {
-        label: "Mencari koleksi hadis...",
+        label: "Mencari koleksi hadis..."
       },
 
       error: {
         title: "Gagal memuatkan hadis",
         message:
-          "Kami tidak dapat mendapatkan riwayat pada masa ini. Sila semak sambungan anda dan cuba lagi.",
+          "Kami tidak dapat mendapatkan riwayat pada masa ini. Sila semak sambungan anda dan cuba lagi."
       },
 
       empty: {
-        title: "Tiada hadis yang sepadan ditemui",
+        title: "Tiada hadis yang sepadan ditemui"
       },
 
       card: {
         reference: "Rujukan Hadis",
-        readMore: "Baca hadis penuh",
-      },
-    },
+        readMore: "Baca hadis penuh"
+      }
+    }
   },
 
   home: {
     news: {
       title: "Kemas Kini Komuniti Muslim",
-      subtitle: "Kekal dimaklumkan dengan kemas kini penting dari dunia Muslim",
+      subtitle: "Kekal dimaklumkan dengan kemas kini penting dari dunia Muslim"
     },
 
     prayer: {
       title: "Kiraan Detik Solat",
       subtitle: "Bersedia untuk solat seterusnya",
       button: "Lihat Waktu Solat",
-      nextPrayerLabel: "Solat seterusnya pada:",
+      nextPrayerLabel: "Solat seterusnya pada:"
     },
 
     athkar: {
       title: "Zikir Pagi & Petang",
       subtitle: "Zikir harian untuk menghubungkan hati",
-      button: "Lihat lebih zikir",
+      button: "Lihat lebih zikir"
     },
 
     qibla: {
@@ -180,22 +180,22 @@ export default {
       warning:
         "Jika peranti anda tidak menyokong sensor orientasi, ketepatan kompas mungkin terjejas.",
 
-      errorTitle: "Kebenaran Ditolak",
-    },
+      errorTitle: "Kebenaran Ditolak"
+    }
   },
 
   prayers: {
     nextLabel: "Solat seterusnya pada",
     header: {
       title: "Waktu Solat",
-      subtitle: "Detik harian hubungan dengan Pencipta",
+      subtitle: "Detik harian hubungan dengan Pencipta"
     },
     times: {
       Fajr: "Subuh",
       Dhuhr: "Zohor",
       Asr: "Asar",
       Maghrib: "Maghrib",
-      Isha: "Isyak",
+      Isha: "Isyak"
     },
     qibla: {
       loading: "Mendapatkan lokasi...",
@@ -203,51 +203,51 @@ export default {
         "Jika sistem operasi tidak menyokong orientasi, ini akan mempengaruhi pengiraan arah kompas.",
       errorTitle: "Kebenaran Ditolak",
       enableLocation: "Aktifkan Lokasi",
-      refreshLocation: "Kemas kini arah kiblat",
+      refreshLocation: "Kemas kini arah kiblat"
     },
 
     list: {
       warning:
-        "Waktu mungkin sedikit berbeza bergantung kepada kaedah pengiraan.",
-    },
+        "Waktu mungkin sedikit berbeza bergantung kepada kaedah pengiraan."
+    }
   },
 
   quran: {
     header: {
       title: "Al-Quran",
-      subtitle: "Teman harian anda untuk bacaan dan renungan",
+      subtitle: "Teman harian anda untuk bacaan dan renungan"
     },
 
     search: {
       noResultTitle: "Tiada data",
-      noResultMessage: "Tiada data untuk dipaparkan",
-    },
+      noResultMessage: "Tiada data untuk dipaparkan"
+    }
   },
 
   athkar: {
     title: "Zikir Harian",
-    subtitle: "Kekal konsisten dalam zikir dan renungan harian",
+    subtitle: "Kekal konsisten dalam zikir dan renungan harian"
   },
 
   ai: {
     header: {
       title: "Pembantu AI Islam Global",
       subtitle:
-        "Dapatkan jawapan Islam yang jelas berasaskan Al-Quran, Sunnah dan ilmu yang dipercayai",
+        "Dapatkan jawapan Islam yang jelas berasaskan Al-Quran, Sunnah dan ilmu yang dipercayai"
     },
 
     loading: {
-      label: "Memuatkan...",
+      label: "Memuatkan..."
     },
 
     error: {
       title: "Had permintaan dicapai",
       message:
-        "Perkhidmatan pengetahuan tidak dapat diakses sekarang. Sila cuba sebentar lagi.",
+        "Perkhidmatan pengetahuan tidak dapat diakses sekarang. Sila cuba sebentar lagi."
     },
 
     input: {
-      placeholder: "Tanya soalan tentang Islam...",
+      placeholder: "Tanya soalan tentang Islam..."
     },
 
     suggestions: [
@@ -257,15 +257,15 @@ export default {
       "Bolehkah saya solat ketika bermusafir?",
       "Adakah dibenarkan memakai minyak wangi semasa solat?",
       "Apa yang membatalkan solat?",
-      "Menangguhkan solat kerana kerja",
+      "Menangguhkan solat kerana kerja"
     ],
 
     footer: {
       disclaimer:
         "Pembantu AI ini direka untuk memberikan jawapan berdasarkan sumber pengetahuan yang dipilih dan dipercayai, termasuk rujukan Islam dan bahan pendidikan yang disahkan.",
 
-      note: "Jawapan adalah untuk tujuan maklumat dan tidak menggantikan nasihat ulama apabila diperlukan.",
-    },
+      note: "Jawapan adalah untuk tujuan maklumat dan tidak menggantikan nasihat ulama apabila diperlukan."
+    }
   },
 
   footer: {
@@ -273,13 +273,13 @@ export default {
       "Semua kandungan yang dipaparkan adalah daripada sumber asal yang dipercayai. Kami mengalu-alukan maklum balas atau laporan ralat untuk disemak dan diperbetulkan.",
 
     tagline:
-      "Dibina dengan teliti untuk menyampaikan kandungan Islam yang autentik",
+      "Dibina dengan teliti untuk menyampaikan kandungan Islam yang autentik"
   },
 
   hadith: {
     header: {
       hadithLabel: "Hadis",
-      backButton: "Kembali",
+      backButton: "Kembali"
     },
 
     sections: {
@@ -287,8 +287,8 @@ export default {
       arabicText: "Teks Arab",
       explanation: "Penerangan",
       authentication: "Kesahihan",
-      lessons: "Pengajaran & Manfaat",
-    },
+      lessons: "Pengajaran & Manfaat"
+    }
   },
   other: {
     part: "Bahagian",
@@ -296,12 +296,12 @@ export default {
     verse: "Ayat",
     chapter: "Bab",
     page: "Halaman",
-    breakingNews: "Berita terkini",
+    breakingNews: "Berita terkini"
   },
   dailyRemined: {
     title: "Cahaya Hari Ini",
     subtitle:
-      "Berhenti seketika dan renungkan ayat serta hadis yang dipilih untuk hari anda.",
+      "Berhenti seketika dan renungkan ayat serta hadis yang dipilih untuk hari anda."
   },
   baseFooter: {
     contact: {
@@ -309,16 +309,17 @@ export default {
       name: "Nama Anda",
       email: "E-mel Anda",
       msg: "Mesej Anda",
-      sendMsg: "Hantar Mesej",
+      sendMsg: "Hantar Mesej"
     },
     followUs: "Ikuti Kami",
     QA: "Akses Pantas",
     logoB:
       "Al-Quran, Hadis, waktu solat, pembantu AI dan alat Islam harian—all dalam satu platform moden.",
     whatsapp: "Sembang di WhatsApp",
-    rsr: "Hak cipta terpelihara",
+    rsr: "Hak cipta terpelihara"
   },
   compareRelg: {
+    note: `Halaman ini membentangkan tinjauan perbandingan tentang agama-agama utama di dunia. Dari perspektif Islam, Al-Quran mengesahkan bahawa wahyu ilahi yang terdahulu telah diutus kepada umat-umat terdahulu, namun lama-kelamaan mengalami perubahan oleh manusia (tahrif). Al-Quran menyatakan: 'Sesungguhnya Kamilah yang menurunkan Al-Quran, dan sesungguhnya Kamilah yang benar-benar memeliharanya' (15:9). Halaman ini meneliti perbezaan tersebut berdasarkan bukti sejarah dan tekstual.`,
     mainTitle: "Perjalanan Rasional Merentasi Agama",
     headerTitle: "Soalan-soalan yang Mentakrifkan Kewujudan Manusia",
     story: `
@@ -381,8 +382,8 @@ Dalam tradisi Hindu yang menerima penjelmaan ilahi dan gambaran fizikal, ketuhan
             refs: [
               "https://plato.stanford.edu/archives/sum2025/entries/buddha/",
               "https://plato.stanford.edu/archives/fall2024/entries/ethics-indian-buddhism/",
-              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422",
-            ],
+              "https://academic.oup.com/reference/62357/reference-article-abstract/554508422"
+            ]
           },
 
           judaism: {
@@ -402,8 +403,8 @@ Selain itu, beberapa petikan menggunakan bahasa manusia untuk menggambarkan Tuha
               "https://en.wikipedia.org/wiki/Judaism",
               "https://www.britannica.com/topic/Judaism",
               "https://www.sefaria.org/Genesis.6.6",
-              "https://www.sefaria.org/Exodus.31.17",
-            ],
+              "https://www.sefaria.org/Exodus.31.17"
+            ]
           },
 
           christianity: {
@@ -422,8 +423,8 @@ Cabaran timbul apabila ketuhanan penuh dan kemanusiaan penuh digabungkan dalam s
             refs: [
               "https://en.wikipedia.org/wiki/Trinity",
               "https://www.britannica.com/topic/Trinity-Christianity",
-              "https://www.britannica.com/topic/Incarnation-Christianity",
-            ],
+              "https://www.britannica.com/topic/Incarnation-Christianity"
+            ]
           },
 
           islam: {
@@ -455,10 +456,10 @@ Dari perspektif falsafah Islam, konsep ini berusaha mengekalkan transendensi mut
               "https://quran.com/2/255",
               "https://sunnah.com/bukhari:7375",
               "https://www.abuaminaelias.com/what-are-the-islamic-evidences-for-the-existence-of-the-creator/",
-              "https://www.islamweb.net/en/fatwa/252391/",
-            ],
-          },
-        },
+              "https://www.islamweb.net/en/fatwa/252391/"
+            ]
+          }
+        }
       },
       q2: {
         id: "q2",
@@ -492,8 +493,8 @@ Sesetengah pihak juga berhujah bahawa penekanan yang kuat terhadap pengasingan d
             refs: [
               "https://plato.stanford.edu/entries/buddha/",
               "https://www.britannica.com/topic/nirvana-religion",
-              "https://www.britannica.com/topic/moksha-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/moksha-Indian-religion"
+            ]
           },
 
           judaism: {
@@ -513,8 +514,8 @@ Dari sudut kritikan teks, sesetengah sarjana – termasuk Richard Elliott Friedm
               "https://www.britannica.com/topic/Judaism",
               "https://en.wikipedia.org/wiki/Tanakh",
               "https://en.wikipedia.org/wiki/Documentary_hypothesis",
-              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman",
-            ],
+              "https://en.wikipedia.org/wiki/Richard_Elliott_Friedman"
+            ]
           },
 
           christianity: {
@@ -534,8 +535,8 @@ Pengkritik juga berhujah bahawa agama Kristian secara sejarah memberi penekanan 
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Historical_reliability_of_the_Gospels",
               "https://en.wikipedia.org/wiki/Textual_criticism",
-              "https://en.wikipedia.org/wiki/Bart_D._Ehrman",
-            ],
+              "https://en.wikipedia.org/wiki/Bart_D._Ehrman"
+            ]
           },
 
           islam: {
@@ -567,10 +568,10 @@ Undang-undang Islam (Syariah) juga dikemukakan sebagai kerangka etika dan undang
               "https://quran.com/9/60",
               "https://www.birmingham.ac.uk/research/projects/quran-manuscript.aspx",
               "https://sunnah.com/bukhari:5027",
-              "https://www.britannica.com/topic/Shariah",
-            ],
-          },
-        },
+              "https://www.britannica.com/topic/Shariah"
+            ]
+          }
+        }
       },
       q3: {
         id: "q3",
@@ -602,8 +603,8 @@ Dari perspektif ini, tanggungjawab tanpa ingatan sedar mungkin kelihatan terputu
             refs: [
               "https://www.britannica.com/topic/reincarnation",
               "https://plato.stanford.edu/entries/buddha/",
-              "https://www.britannica.com/topic/karma-Indian-religion",
-            ],
+              "https://www.britannica.com/topic/karma-Indian-religion"
+            ]
           },
 
           atheism_materialism: {
@@ -622,8 +623,8 @@ Walau bagaimanapun, penyokong etika sekular berhujah bahawa moraliti masih boleh
             refs: [
               "https://plato.stanford.edu/entries/naturalism/",
               "https://plato.stanford.edu/entries/atheism-agnosticism/",
-              "https://www.britannica.com/topic/materialism-philosophy",
-            ],
+              "https://www.britannica.com/topic/materialism-philosophy"
+            ]
           },
 
           christianity: {
@@ -642,8 +643,8 @@ Ahli teologi Kristian sering menjawab bahawa penyelamatan merangkumi kepercayaan
             refs: [
               "https://www.britannica.com/topic/Christianity",
               "https://en.wikipedia.org/wiki/Salvation_in_Christianity",
-              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1",
-            ],
+              "https://www.bbc.co.uk/bitesize/guides/zyhmk2p/revision/1"
+            ]
           },
 
           islam: {
@@ -681,11 +682,11 @@ Kerangka ini berusaha mengekalkan tanggungjawab individu dan keadilan mutlak, sa
               "https://quran.com/67/2",
               "https://quran.com/99/7-8",
               "https://sunnah.com/muslim:2577",
-              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/",
-            ],
-          },
-        },
-      },
+              "https://www.muslimaid.org/media-centre/blog/what-will-happen-after-death-according-to-islam/"
+            ]
+          }
+        }
+      }
     },
     other: {},
     staticText: {
@@ -697,7 +698,7 @@ Kerangka ini berusaha mengekalkan tanggungjawab individu dan keadilan mutlak, sa
         subtitleHighlight:
           "Pencipta, tujuan kewujudan, moral, dan apa yang menanti selepas kematian.",
 
-        scrollIndicator: "Tatal ke bawah untuk memulakan perjalanan",
+        scrollIndicator: "Tatal ke bawah untuk memulakan perjalanan"
       },
 
       storySection: {
@@ -710,7 +711,7 @@ Kerangka ini berusaha mengekalkan tanggungjawab individu dan keadilan mutlak, sa
           "Setiap manusia akhirnya mencapai saat kesunyian apabila kesibukan menghilang – dan soalan-soalan paling mendalam akhirnya muncul ke permukaan.",
 
         ending: "Kereta api ini ialah planet Bumi,",
-        ending2: "dan perjalanan itu adalah kehidupan anda sendiri.",
+        ending2: "dan perjalanan itu adalah kehidupan anda sendiri."
       },
 
       coreQuestions: {
@@ -721,7 +722,7 @@ Kerangka ini berusaha mengekalkan tanggungjawab individu dan keadilan mutlak, sa
 
         philosophicalDiscussionTitle: "Perbincangan Falsafah",
 
-        referencesTitle: "Rujukan",
+        referencesTitle: "Rujukan"
       },
 
       futureResearch: {
@@ -749,15 +750,15 @@ Kerangka ini berusaha mengekalkan tanggungjawab individu dan keadilan mutlak, sa
           "Fitrah Manusia",
           "Makna",
           "Tamadun",
-          "Etika",
+          "Etika"
         ],
 
-        footer: "Bahagian baharu akan ditambah tidak lama lagi",
+        footer: "Bahagian baharu akan ditambah tidak lama lagi"
       },
 
       imageAlt: {
-        hero: "Perbandingan Agama",
-      },
-    },
-  },
+        hero: "Perbandingan Agama"
+      }
+    }
+  }
 };

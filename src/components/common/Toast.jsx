@@ -46,7 +46,7 @@ function Toast({
   description = "",
   theme = "white", // "white" | "dark" | "success" | "error" | "warning"
   preventScroll = false,
-  allowClose = true,
+  allowClose = true
 }) {
   const [visible, setVisible] = useState(true);
 
@@ -55,32 +55,32 @@ function Toast({
       container: "bg-white border border-gray-200 text-gray-800",
       title: "text-gray-900",
       description: "text-gray-500",
-      close: "text-gray-400 hover:text-gray-600",
+      close: "text-gray-400 hover:text-gray-600"
     },
     dark: {
       container: "bg-gray-900 border border-gray-800 text-gray-100",
       title: "text-white",
       description: "text-gray-400",
-      close: "text-gray-500 hover:text-gray-300",
+      close: "text-gray-500 hover:text-gray-300"
     },
     success: {
       container: "bg-green-50 border border-green-200 text-green-800",
       title: "text-green-900",
       description: "text-green-700",
-      close: "text-green-500 hover:text-green-700",
+      close: "text-green-500 hover:text-green-700"
     },
     error: {
       container: "bg-red-50 border border-red-200 text-red-800",
       title: "text-red-900",
       description: "text-red-700",
-      close: "text-red-500 hover:text-red-700",
+      close: "text-red-500 hover:text-red-700"
     },
     warning: {
       container: "bg-yellow-50 border border-yellow-200 text-yellow-800",
       title: "text-yellow-900",
       description: "text-yellow-700",
-      close: "text-yellow-500 hover:text-yellow-700",
-    },
+      close: "text-yellow-500 hover:text-yellow-700"
+    }
   };
 
   const t = THEMES[theme];
@@ -101,7 +101,7 @@ function Toast({
         shadow-md
         flex gap-3 items-start
         animate-fadeIn
-        ${t.container}
+        ${t?.container}
       `}
     >
       {/* Icon */}
@@ -130,7 +130,7 @@ function Toast({
         absolute top-2 right-2
         text-sm
         transition-colors duration-200
-        ${t.close}
+        ${t?.close}
         `}
         >
           ✕
