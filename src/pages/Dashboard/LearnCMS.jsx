@@ -6,6 +6,7 @@ import Toast from "../../components/common/Toast";
 function LearnCMS() {
   const [content, setContent] = useState("");
   const [link, setLink] = useState("");
+  const [imgLink, setImgLink] = useState("");
   const [header, setHeader] = useState("");
   const [type, setType] = useState("quran");
   const { user } = useUser() || "";
@@ -18,12 +19,17 @@ function LearnCMS() {
     title: "Success",
     detail: ""
   });
+
   const submitObject = {
     title: header,
     content,
     link,
-    type
+    type,
+    img_url: imgLink
+      ? `https://i.ytimg.com/vi/${imgLink}/maxresdefault.jpg`
+      : ""
   };
+  console.log(submitObject);
 
   async function onSubmit() {
     try {
@@ -80,6 +86,8 @@ function LearnCMS() {
       )}
       <div className="w-full sm:px-8 px-2 lg:w-[65%] mx-auto">
         <CreateCard
+          imgLink={imgLink}
+          setImgLink={setImgLink}
           loading={loading}
           onSubmit={onSubmit}
           content={content}

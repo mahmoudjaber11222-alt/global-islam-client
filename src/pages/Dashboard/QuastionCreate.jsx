@@ -372,6 +372,7 @@ export default function QuastionCreate() {
 
           <button
             onClick={addReligion}
+            type="button"
             className="
           w-full sm:w-auto
           px-5 py-3

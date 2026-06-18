@@ -44,7 +44,7 @@ export default function LearnCard({
       {/* Image */}
       <div className="h-40 w-full overflow-hidden bg-gray-100">
         <img
-          src={card?.thumbnail || placeholder}
+          src={card?.thumbnail || card?.img_url || placeholder}
           alt={card?.title}
           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
         />

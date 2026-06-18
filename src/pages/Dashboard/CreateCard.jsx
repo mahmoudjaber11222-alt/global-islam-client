@@ -9,6 +9,8 @@ export default function CreateCard({
   setType,
   loading,
   onSubmit,
+  imgLink,
+  setImgLink
 }) {
   return (
     <div className="mx-auto w-full  mt-15">
@@ -69,6 +71,97 @@ export default function CreateCard({
               placeholder="https://youtube.com/..."
               className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
             />
+          </div>
+
+          {/* Youtube Image */}
+          <div className="space-y-3">
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-700">
+                YouTube Video ID
+              </label>
+
+              <input
+                type="text"
+                required
+                value={imgLink}
+                onChange={(e) => setImgLink(e.target.value)}
+                placeholder="Example: dQw4w9WgXcQ"
+                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              />
+
+              <p className="mt-2 text-xs text-slate-500">
+                Enter only the YouTube Video ID. It will be used automatically
+                to get the video's thumbnail image.
+              </p>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-blue-200 bg-blue-50">
+              <details className="group">
+                <summary className="flex cursor-pointer items-center justify-between px-4 py-3 font-medium text-blue-900">
+                  <span>📖 How do I find the YouTube Video ID?</span>
+                  <span className="transition group-open:rotate-180">▼</span>
+                </summary>
+
+                <div className="border-t border-blue-200 px-4 py-4 text-sm text-slate-700">
+                  <p className="mb-4">Follow these simple steps:</p>
+
+                  <ol className="list-decimal space-y-4 pl-5">
+                    <li>Open the YouTube video you want to use.</li>
+
+                    <li>
+                      Look at the address bar at the top of your browser.
+                      <div className="mt-2 rounded-lg bg-white p-3 text-xs text-slate-600 break-all">
+                        https://www.youtube.com/watch?v=
+                        <span className="font-semibold text-blue-700">
+                          dQw4w9WgXcQ
+                        </span>
+                      </div>
+                    </li>
+
+                    <li>
+                      Find the text that comes after
+                      <code className="mx-1 rounded bg-slate-100 px-1 py-0.5">
+                        ?v=
+                      </code>
+                      .
+                    </li>
+
+                    <li>
+                      In this example, the Video ID is:
+                      <div className="mt-2 rounded-lg bg-white p-3 text-center font-mono text-base font-bold text-blue-700">
+                        dQw4w9WgXcQ
+                      </div>
+                    </li>
+
+                    <li>
+                      Copy only this part:
+                      <div className="mt-2 rounded-lg bg-white p-3 text-center font-mono text-base font-bold text-blue-700">
+                        dQw4w9WgXcQ
+                      </div>
+                      <p className="mt-2 text-xs text-slate-500">
+                        ❌ Do not copy the entire YouTube link.
+                      </p>
+                    </li>
+
+                    <li>
+                      Paste the Video ID into the field above. The thumbnail
+                      image will be generated automatically.
+                    </li>
+                  </ol>
+
+                  <div className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-emerald-900">
+                    💡 <strong>Quick Tip:</strong> If the video link is:
+                    <div className="mt-2 rounded bg-white p-2 font-mono text-xs break-all">
+                      https://www.youtube.com/watch?v=dQw4w9WgXcQ
+                    </div>
+                    then enter only:
+                    <div className="mt-2 rounded bg-white p-2 text-center font-mono font-bold text-emerald-700">
+                      dQw4w9WgXcQ
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
           </div>
 
           {/* Type */}

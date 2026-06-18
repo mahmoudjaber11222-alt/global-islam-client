@@ -1,6 +1,9 @@
 import { Link, Navigate, Outlet, useNavigate, useParams } from "react-router";
 import SectionTitle from "../../components/common/SectionTitle";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { FiSearch } from "react-icons/fi";
+import { CiWarning } from "react-icons/ci";
+
 import logo from "../../assets/logo.svg";
 import Navbar from "../../components/Navbar";
 import useInput from "../../hooks/useInput";
@@ -16,6 +19,7 @@ import LearnCustom from "./LearnCustom";
 const avalibleLearningResources = ["quran", "arabic"];
 function Learn() {
   const { languages, handleLanguage, selectedLanguage } = useLanguage();
+  const [term, setTerm] = useState("");
   const [playlist, setPlalist] = useState();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -35,6 +39,12 @@ function Learn() {
   const { id: learnType } = useParams();
   const navigate = useNavigate();
   const data = getData(learnType);
+  const filteredData = data?.filter(
+    (item) =>
+      item?.title?.toLowerCase()?.includes(term?.toLowerCase()) ||
+      item?.content?.toLowerCase()?.includes(term?.toLowerCase()) ||
+      !term
+  );
   const { translatedText } = useStaticText();
   useEffect(() => {
     if (!avalibleLearningResources.includes(learnType)) {
@@ -133,10 +143,33 @@ function Learn() {
 
             {/* Grid + Custom Section */}
             <div className="flex flex-col gap-10">
+              <input
+                placeholder={`${translatedText?.contentNormal?.searchSection?.button}...`}
+                className="
+    w-full
+  
+    h-14
+    px-5
+    rounded-2xl
+    border border-slate-300
+    bg-white
+    text-slate-800
+    placeholder:text-slate-400
+    text-base
+    outline-none
+    transition-colors
+    duration-200
+    focus:border-slate-900
+    focus:ring-2
+    focus:ring-slate-200
+  "
+                onChange={(e) => setTerm(e.target.value)}
+                value={term}
+              />
               {/* Cards Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-                {data?.length ? (
-                  data.map((card, i) => (
+                {filteredData?.length ? (
+                  filteredData.map((card, i) => (
                     <LearnCard
                       key={i}
                       card={card}
@@ -144,14 +177,28 @@ function Learn() {
                     />
                   ))
                 ) : (
-                  <div className="col-span-full text-center text-slate-500 py-10">
-                    No cards available
+                  <div className="col-span-full flex flex-col items-center justify-center py-20">
+                    <div className="relative flex items-center justify-center">
+                      {/* soft yellow glow */}
+                      <div className="absolute h-24 w-24 rounded-full bg-yellow-400/20 blur-2xl" />
+
+                      {/* icon container */}
+                      <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-yellow-500/30 bg-yellow-400/10">
+                        <CiWarning className="h-11 w-11 text-yellow-500" />
+                      </div>
+                    </div>
+
+                    {/* subtle indicator */}
+                    <div className="mt-6 flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 rounded-full bg-yellow-500/60 animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-yellow-500/60 animate-pulse delay-150" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-yellow-500/60 animate-pulse delay-300" />
+                    </div>
                   </div>
                 )}
               </div>
 
               {/* Custom Section */}
-              <LearnCustom type={learnType} />
             </div>
           </div>
         </main>

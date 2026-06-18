@@ -50,10 +50,9 @@ function QuestionCard({ question }) {
     <div
       dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
       key={question.id}
-      className=" w-full overflow-hidden rounded-[36px] border border-white/10 bg-white/[0.03]  transition-all duration-500 hover:border-cyan-400/20 hover:bg-white/[0.05]"
+      className="font-en w-full overflow-hidden rounded-[36px] border border-white/10 bg-white/[0.03]  transition-all duration-500 hover:border-cyan-400/20 hover:bg-white/[0.05]"
     >
       {/* CARD GLOW */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-700 bg-gradient-to-r from-cyan-500/[0.04] via-transparent to-purple-500/[0.04]" />
 
       {/* HEADER */}
       <button

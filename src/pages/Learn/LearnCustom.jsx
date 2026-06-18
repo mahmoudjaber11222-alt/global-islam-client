@@ -5,8 +5,15 @@ import Loader from "../../components/common/Loader";
 const IMAGE_PLACEHOLDER =
   "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1200&q=60";
 
-function LearnCustom({ type }) {
+function LearnCustom({ type, term }) {
   const [cards, setCards] = useState([]);
+  const filteredCards = cards?.filter(
+    (item) =>
+      (item?.title?.toLowerCase()?.includes(term?.toLowerCase()) ||
+        item?.content?.toLowerCase()?.includes(term?.toLowerCase()) ||
+        !term) &&
+      item?.type?.toLowerCase() === type?.toLowerCase()
+  );
   const [loading, setLoading] = useState(true);
   const { selectedLanguage } = useLnaguage();
   useEffect(() => {
@@ -27,9 +34,7 @@ function LearnCustom({ type }) {
 
     fetchCards();
   }, []);
-  const filteredCards = cards?.filter(
-    (item) => item?.type?.toLowerCase() === type?.toLowerCase()
-  );
+
   if (loading) return <Loader />;
 
   return (

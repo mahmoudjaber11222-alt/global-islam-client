@@ -13,6 +13,13 @@ export default function QuastionView() {
   const [msg, setMsg] = useState({ title: "", type: "", detail: "" });
   const [showToast, setShowToast] = useState(false);
   const { user } = useUser() || "";
+  const [term, setTerm] = useState("");
+  const filteredData = cards?.filter(
+    (item) =>
+      item?.title?.toLowerCase()?.includes(term?.toLowerCase()) ||
+      item?.brief?.toLowerCase()?.includes(term?.toLowerCase()) ||
+      !term
+  );
   const token = user?.token;
   useEffect(() => {
     const fetchCards = async () => {
@@ -107,7 +114,31 @@ export default function QuastionView() {
         </div>
       )}
 
-      {cards?.length === 0 ? (
+      <input
+        placeholder={"Search questions | title or brief"}
+        className="
+            my-8
+    w-full
+  
+    h-14
+    px-5
+    rounded-2xl
+    border border-slate-300
+    bg-white
+    text-slate-800
+    placeholder:text-slate-400
+    text-base
+    outline-none
+    transition-colors
+    duration-200
+    focus:border-slate-900
+    focus:ring-2
+    focus:ring-slate-200
+  "
+        onChange={(e) => setTerm(e.target.value)}
+        value={term}
+      />
+      {filteredData?.length === 0 ? (
         <div className="col-span-full flex items-center justify-center py-16">
           <div className="rounded-md border border-dashed border-gray-300 bg-gray-50 px-8 py-10 text-center">
             <p className="text-sm font-medium text-gray-700">
@@ -120,7 +151,7 @@ export default function QuastionView() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {cards.map((card) => (
+          {filteredData.map((card) => (
             <div
               key={card.id}
               className="border rounded-md overflow-hidden flex flex-col bg-white"

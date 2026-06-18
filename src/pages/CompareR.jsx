@@ -53,7 +53,7 @@ export default function CompareR({ heroImage }) {
   }
   return (
     <>
-      <div className="w-full h-fit">
+      <div className="w-full h-fit font-en">
         <Navbar
           logo={
             <img
@@ -166,7 +166,7 @@ export default function CompareR({ heroImage }) {
                   <Sparkles className="w-5 h-5 text-cyan-300" />
                 </motion.div>
 
-                <span className="text-sm tracking-[0.32em] uppercase text-white/85 font-medium">
+                <span className="text-sm tracking-[0.32em] uppercase text-white/85 font-medium font-en">
                   {data?.compareRelg?.headerTitle}
                 </span>
               </motion.div>
@@ -197,7 +197,7 @@ export default function CompareR({ heroImage }) {
                     delay: 0.45,
                     ease: [0.16, 1, 0.3, 1]
                   }}
-                  className="block bg-gradient-to-b from-white via-white to-white/70 bg-clip-text text-transparent"
+                  className="font-en block bg-gradient-to-b from-white via-white to-white/70 bg-clip-text text-transparent"
                 >
                   {data?.compareRelg?.mainTitle}
                 </motion.span>
@@ -221,7 +221,7 @@ export default function CompareR({ heroImage }) {
           font-light
         "
               >
-                <span>
+                <span className="font-en">
                   {data?.compareRelg?.staticText?.hero?.subtitle.split("—")[0]}
                 </span>
 
@@ -247,7 +247,7 @@ export default function CompareR({ heroImage }) {
                     delay: 1.45,
                     duration: 1.4
                   }}
-                  className="text-white font-normal"
+                  className="text-white font-normal font-en"
                 >
                   {data?.compareRelg?.staticText?.hero?.subtitleHighlight}
                 </motion.span>
@@ -289,7 +289,7 @@ export default function CompareR({ heroImage }) {
                     delay: 1.9,
                     duration: 1
                   }}
-                  className="mt-6 text-white/40 tracking-[0.38em] uppercase text-[11px] font-medium"
+                  className="mt-6 text-white/40 tracking-[0.38em] uppercase text-[11px] font-medium font-en"
                 >
                   {data?.compareRelg?.staticText?.hero?.scrollIndicator}
                 </motion.p>
@@ -344,19 +344,19 @@ export default function CompareR({ heroImage }) {
             {/* SECTION INTRO */}
             <div className="text-center mb-20">
               <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-cyan-400/20 bg-cyan-500/10 backdrop-blur-xl mb-8">
-                <span className="text-cyan-200 tracking-[0.3em] uppercase text-xs">
+                <span className="text-cyan-200 tracking-[0.3em] uppercase text-xs font-en">
                   {data?.compareRelg?.staticText?.storySection?.badge}
                 </span>
               </div>
 
-              <h2 className="text-5xl md:text-7xl leading-[1] font-semibold tracking-[-0.04em] text-white">
+              <h2 className="text-5xl md:text-7xl leading-[1] font-semibold tracking-[-0.04em] text-white font-en">
                 {data?.compareRelg?.staticText?.storySection?.titleLine1}
                 <br />
 
                 {data?.compareRelg?.staticText?.storySection?.titleLine2}
               </h2>
 
-              <p className="mt-8 max-w-3xl mx-auto text-xl text-white/60 leading-[2]">
+              <p className="mt-8 max-w-3xl mx-auto text-xl text-white/60 leading-[2] font-en">
                 {data?.compareRelg?.staticText?.storySection?.intro}
               </p>
             </div>
@@ -364,6 +364,7 @@ export default function CompareR({ heroImage }) {
               src={heroImage}
               alt={data?.compareRelg?.imageAlt?.hero}
               className="
+              font-en
             rounded-md
             my-6
       w-full h-full
@@ -400,7 +401,7 @@ export default function CompareR({ heroImage }) {
 
                   {/* ENDING */}
                   <div className="mt-20 pt-12 border-t border-white/10">
-                    <p className="text-3xl md:text-5xl leading-[1.5] font-semibold text-center text-white tracking-[-0.03em]">
+                    <p className="font-en text-3xl md:text-5xl leading-[1.5] font-semibold text-center text-white tracking-[-0.03em]">
                       {"“ " +
                         data?.compareRelg?.staticText?.storySection?.ending}
                       <br />
@@ -438,7 +439,7 @@ export default function CompareR({ heroImage }) {
                 📜
               </div>
 
-              <div className="text-xl md:text-3xl font-semibold leading-relaxed text-slate-100">
+              <div className="text-xl md:text-3xl font-semibold leading-relaxed text-slate-100 font-en">
                 {data?.compareRelg?.note}
               </div>
 
@@ -455,11 +456,11 @@ export default function CompareR({ heroImage }) {
               </div>
 
               <div>
-                <p className="text-sm uppercase tracking-[0.3em] text-white/40 mb-2">
+                <p className="text-sm uppercase tracking-[0.3em] text-white/40 mb-2 font-en">
                   {data?.compareRelg?.staticText?.coreQuestions?.sectionLabel}
                 </p>
 
-                <h2 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em]">
+                <h2 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] font-en">
                   {data?.compareRelg?.staticText?.coreQuestions?.title}
                 </h2>
               </div>
@@ -472,7 +473,7 @@ export default function CompareR({ heroImage }) {
                 return (
                   <div
                     key={question.id}
-                    className="group relative overflow-hidden rounded-[36px] border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-all duration-500 hover:border-cyan-400/20 hover:bg-white/[0.05]"
+                    className="font-en group relative overflow-hidden rounded-[36px] border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-all duration-500 hover:border-cyan-400/20 hover:bg-white/[0.05]"
                   >
                     {/* CARD GLOW */}
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-700 bg-gradient-to-r from-cyan-500/[0.04] via-transparent to-purple-500/[0.04]" />
@@ -489,7 +490,7 @@ export default function CompareR({ heroImage }) {
                           {question.id}
                         </p> */}
 
-                        <h3 className="text-3xl md:text-5xl leading-[1.15] font-semibold tracking-[-0.03em] text-white">
+                        <h3 className=" font-en text-3xl md:text-5xl leading-[1.15] font-semibold tracking-[-0.03em] text-white">
                           {question.title}
                         </h3>
                       </div>
@@ -514,7 +515,7 @@ export default function CompareR({ heroImage }) {
                       <div className="px-8 md:px-10 pb-10">
                         {/* INTRO */}
                         <div className="mb-14 border-l-2 border-cyan-400/30 pl-6">
-                          <p className="text-[19px] md:text-[24px] leading-[2.1] text-white/78 whitespace-pre-line">
+                          <p className="font-en text-[19px] md:text-[24px] leading-[2.1] text-white/78 whitespace-pre-line">
                             {question.intro}
                           </p>
                         </div>
@@ -533,7 +534,7 @@ export default function CompareR({ heroImage }) {
                                 <div className="relative z-10">
                                   {/* TITLE */}
                                   <div className="mb-7">
-                                    <h4 className="text-3xl font-semibold tracking-[-0.02em] mb-4">
+                                    <h4 className="font-en text-3xl font-semibold tracking-[-0.02em] mb-4">
                                       {religion.title}
                                     </h4>
 
@@ -542,7 +543,7 @@ export default function CompareR({ heroImage }) {
                                         {religion.examples.map((example) => (
                                           <span
                                             key={example}
-                                            className="px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-200 text-sm tracking-wide"
+                                            className="font-en px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-200 text-sm tracking-wide"
                                           >
                                             {example}
                                           </span>
@@ -553,21 +554,21 @@ export default function CompareR({ heroImage }) {
 
                                   {/* ANSWER */}
                                   <div className="mb-10">
-                                    <h5 className="text-xl font-semibold text-cyan-300 mb-5 tracking-wide">
+                                    <h5 className="font-en text-xl font-semibold text-cyan-300 mb-5 tracking-wide">
                                       {
                                         data?.compareRelg?.staticText
                                           ?.coreQuestions?.answerNatureTitle
                                       }
                                     </h5>
 
-                                    <p className="text-white/78 text-[18px] leading-[2.05] whitespace-pre-line">
+                                    <p className="font-en text-white/78 text-[18px] leading-[2.05] whitespace-pre-line">
                                       {religion.answerNature}
                                     </p>
                                   </div>
 
                                   {/* CRITIQUE */}
                                   <div className="mb-10">
-                                    <h5 className="text-xl font-semibold text-amber-300 mb-5 tracking-wide">
+                                    <h5 className="font-en text-xl font-semibold text-amber-300 mb-5 tracking-wide font-en">
                                       {
                                         data?.compareRelg?.staticText
                                           ?.coreQuestions
@@ -575,14 +576,14 @@ export default function CompareR({ heroImage }) {
                                       }
                                     </h5>
 
-                                    <p className="text-white/78 text-[18px] leading-[2.05] whitespace-pre-line">
+                                    <p className="font-en text-white/78 text-[18px] leading-[2.05] whitespace-pre-line">
                                       {religion.objectiveCritique}
                                     </p>
                                   </div>
 
                                   {/* REFS */}
                                   <div>
-                                    <h5 className="text-xl font-semibold text-emerald-300 mb-5 tracking-wide">
+                                    <h5 className="text-xl font-semibold text-emerald-300 mb-5 tracking-wide font-en">
                                       {
                                         data?.compareRelg?.staticText
                                           ?.coreQuestions?.referencesTitle
@@ -596,7 +597,7 @@ export default function CompareR({ heroImage }) {
                                           href={ref}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="block text-[15px] text-cyan-300/90 hover:text-cyan-200 break-all transition duration-300 hover:translate-x-1"
+                                          className="font-en block text-[15px] text-cyan-300/90 hover:text-cyan-200 break-all transition duration-300 hover:translate-x-1"
                                         >
                                           {ref}
                                         </a>
@@ -624,11 +625,11 @@ export default function CompareR({ heroImage }) {
               </div>
 
               <div>
-                <p className="text-sm uppercase tracking-[0.3em] text-white/40 mb-2">
+                <p className="text-sm uppercase tracking-[0.3em] text-white/40 mb-2 font-en">
                   {data?.compareRelg?.staticText?.futureResearch?.sectionLabel}
                 </p>
 
-                <h2 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-white">
+                <h2 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-white font-en">
                   {data?.compareRelg?.staticText?.futureResearch?.title}
                 </h2>
               </div>

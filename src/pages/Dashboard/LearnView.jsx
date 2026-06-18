@@ -13,6 +13,13 @@ export default function LearnView() {
   const [msg, setMsg] = useState({ title: "", type: "", detail: "" });
   const [showToast, setShowToast] = useState(false);
   const { user } = useUser() || "";
+  const [term, setTerm] = useState("");
+  const filteredData = cards?.filter(
+    (item) =>
+      item?.title?.toLowerCase()?.includes(term?.toLowerCase()) ||
+      item?.content?.toLowerCase()?.includes(term?.toLowerCase()) ||
+      !term
+  );
   const token = user?.token;
   useEffect(() => {
     const fetchCards = async () => {
@@ -117,57 +124,83 @@ export default function LearnView() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {cards.map((card) => (
-            <div
-              key={card.id}
-              className="border rounded-md overflow-hidden flex flex-col bg-white"
-            >
-              {/* Image */}
-              <img
-                src={IMAGE_PLACEHOLDER}
-                alt={card.title}
-                className="w-full h-36 object-cover"
-                loading="lazy"
-              />
+        <>
+          <input
+            placeholder={"Search title or subtitle"}
+            className="
+            my-8
+    w-full
+  
+    h-14
+    px-5
+    rounded-2xl
+    border border-slate-300
+    bg-white
+    text-slate-800
+    placeholder:text-slate-400
+    text-base
+    outline-none
+    transition-colors
+    duration-200
+    focus:border-slate-900
+    focus:ring-2
+    focus:ring-slate-200
+  "
+            onChange={(e) => setTerm(e.target.value)}
+            value={term}
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {filteredData.map((card) => (
+              <div
+                key={card.id}
+                className="border rounded-md overflow-hidden flex flex-col bg-white"
+              >
+                {/* Image */}
+                <img
+                  src={card?.img_url || IMAGE_PLACEHOLDER}
+                  alt={card.title}
+                  className="w-full h-36 object-cover"
+                  loading="lazy"
+                />
 
-              {/* Content */}
-              <div className="p-3 flex flex-col flex-1">
-                <div className="flex justify-between items-start gap-2">
-                  <h3 className="font-medium text-base line-clamp-1">
-                    {card.title}
-                  </h3>
+                {/* Content */}
+                <div className="p-3 flex flex-col flex-1">
+                  <div className="flex justify-between items-start gap-2">
+                    <h3 className="font-medium text-base line-clamp-1">
+                      {card.title}
+                    </h3>
 
-                  <span className="text-[10px] px-2 py-0.5 bg-gray-100 rounded">
-                    {card.type}
-                  </span>
+                    <span className="text-[10px] px-2 py-0.5 bg-gray-100 rounded">
+                      {card.type}
+                    </span>
+                  </div>
+
+                  <p className="text-gray-600 text-sm mt-2 flex-1 line-clamp-3">
+                    {card.content}
+                  </p>
+
+                  <a
+                    href={card.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-500 text-sm mt-3 hover:underline"
+                  >
+                    Open →
+                  </a>
+
+                  {/* Remove Icon */}
+                  <button
+                    onClick={() => handleRemove(card.id)}
+                    className="self-end mt-2 text-gray-500 hover:text-red-500 transition"
+                    aria-label="Remove card"
+                  >
+                    <Trash2 size={16} />
+                  </button>
                 </div>
-
-                <p className="text-gray-600 text-sm mt-2 flex-1 line-clamp-3">
-                  {card.content}
-                </p>
-
-                <a
-                  href={card.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-500 text-sm mt-3 hover:underline"
-                >
-                  Open →
-                </a>
-
-                {/* Remove Icon */}
-                <button
-                  onClick={() => handleRemove(card.id)}
-                  className="self-end mt-2 text-gray-500 hover:text-red-500 transition"
-                  aria-label="Remove card"
-                >
-                  <Trash2 size={16} />
-                </button>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

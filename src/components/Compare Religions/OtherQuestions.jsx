@@ -1,11 +1,19 @@
 import { useEffect, useState } from "react";
 import QuestionCard from "./QuestionCard";
 import Loader from "../common/Loader";
+import useStaticText from "../../hooks/useStaticText";
 
 function OtherQuestions() {
   const [cards, setCards] = useState([]);
   const [loading, setLoading] = useState([]);
-
+  const { translatedText } = useStaticText();
+  const [term, setTerm] = useState("");
+  const filteredData = cards?.filter(
+    (item) =>
+      item?.title?.toLowerCase()?.includes(term?.toLowerCase()) ||
+      item?.brief?.toLowerCase()?.includes(term?.toLowerCase()) ||
+      !term
+  );
   useEffect(() => {
     const fetchCards = async () => {
       try {
@@ -26,21 +34,40 @@ function OtherQuestions() {
 
   if (loading) return <Loader />;
 
-  if (!cards?.length) {
-    return (
-      <div className="flex items-center justify-center w-full py-12">
-        <div className="text-center text-gray-500">
-          <p className="text-lg font-medium">No questions added yet</p>
-          <p className="text-sm mt-1">Start by creating your first question</p>
-        </div>
-      </div>
-    );
-  }
   return (
-    <div className=" w-full px-2 md:px-4 lg:px-6 max-w-9xl grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {cards?.map((question) => (
-        <QuestionCard key={question?.id} question={question} />
-      ))}
+    <div className=" w-full px-2 md:px-4 lg:px-6 max-w-9xl grid grid-cols-1 sm:grid-cols-2 gap-4 place-items-center">
+      <>
+        <input
+          placeholder={`${translatedText?.contentNormal?.searchSection?.button}...`}
+          className="
+          font-en
+    w-[80%]
+    mb-8
+  col-span-2
+  
+    h-14
+    px-5
+    rounded-2xl
+    border border-white/20
+    bg-gray-50/10
+    text-white
+    placeholder:text-white
+  
+    text-base
+    outline-none
+    transition-colors
+    duration-200
+    focus:border-white/20
+    
+    
+  "
+          onChange={(e) => setTerm(e.target.value)}
+          value={term}
+        />
+        {filteredData?.map((question) => (
+          <QuestionCard key={question?.id} question={question} />
+        ))}
+      </>
     </div>
   );
 }
