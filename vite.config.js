@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    host: true
-    // https: true
-  }
+    host: true,
+    // https: true,
+  },
 });

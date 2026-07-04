@@ -23,7 +23,7 @@ const THEMES = {
     neutralBtn: "bg-white/5 border-slate-700 text-slate-200",
     fillPrimary: "bg-black/10",
     fillSecondary: "bg-orange-500/20",
-    fillNeutral: "bg-white/10",
+    fillNeutral: "bg-white/10"
   },
 
   knowledgeDeepBlue: {
@@ -40,7 +40,7 @@ const THEMES = {
     neutralBtn: "bg-white/5 border-slate-700 text-slate-200",
     fillPrimary: "bg-white/10",
     fillSecondary: "bg-blue-500/20",
-    fillNeutral: "bg-white/10",
+    fillNeutral: "bg-white/10"
   },
 
   cleanDaylight: {
@@ -56,7 +56,7 @@ const THEMES = {
     neutralBtn: "bg-white border-slate-200 text-slate-700",
     fillPrimary: "bg-white/10",
     fillSecondary: "bg-orange-500/20",
-    fillNeutral: "bg-slate-200/50",
+    fillNeutral: "bg-slate-200/50"
   },
 
   gardenSerenity: {
@@ -73,7 +73,7 @@ const THEMES = {
     neutralBtn: "bg-white/5 border-slate-700 text-slate-200",
     fillPrimary: "bg-black/10",
     fillSecondary: "bg-emerald-500/20",
-    fillNeutral: "bg-white/10",
+    fillNeutral: "bg-white/10"
   },
 
   scholarlyTwilight: {
@@ -90,8 +90,8 @@ const THEMES = {
     neutralBtn: "bg-white/5 border-slate-700 text-slate-200",
     fillPrimary: "bg-white/10",
     fillSecondary: "bg-purple-500/20",
-    fillNeutral: "bg-white/10",
-  },
+    fillNeutral: "bg-white/10"
+  }
 };
 
 export default function HeroSection({ theme = "nightGuidance" }) {
@@ -102,20 +102,20 @@ export default function HeroSection({ theme = "nightGuidance" }) {
       label: translatedText.hero.actions.introductionToIslam,
       href: "/article/article-islamic-history-001",
       variant: "secondary",
-      hoverY: -4,
+      hoverY: -4
     },
     {
       label: translatedText.hero.actions.islamQA,
       href: "/global-islam-ai",
       variant: "primary",
-      hoverY: -5,
+      hoverY: -5
     },
     {
       label: translatedText.hero.actions.continueWebsite,
       href: "/home",
       variant: "neutral",
-      hoverY: -4,
-    },
+      hoverY: -4
+    }
   ];
 
   const t = THEMES[theme] || THEMES.default;
@@ -152,22 +152,8 @@ export default function HeroSection({ theme = "nightGuidance" }) {
   return (
     <>
       <div
-        className={`relative min-h-screen flex items-center justify-center overflow-hidden ${t?.bg}`}
+        className={`relative h-screen flex items-center justify-center overflow-hidden ${t?.bg}`}
       >
-        {/* Floating calm circles */}
-        <div className="absolute w-[700px] h-[700px] rounded-full bg-white/5 blur-3xl animate-floatPeace1" />
-        <div className="absolute w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl animate-floatPeace2" />
-        <div className="absolute w-[400px] h-[400px] rounded-full bg-white/5 blur-3xl animate-floatPeace3" />
-
-        {/* Glow blobs */}
-        <div
-          className={`absolute w-[600px] h-[600px] ${t.blobA} blur-[150px] rounded-full top-[-180px] left-[-200px] animate-floatSlow`}
-        />
-
-        <div
-          className={`absolute w-[600px] h-[600px] ${t.blobB} blur-[160px] rounded-full bottom-[-220px] right-[-220px] animate-floatSlow2`}
-        />
-
         {/* Content */}
         <div className="relative z-10 w-full max-w-3xl mx-auto px-8 text-center">
           <motion.h1
@@ -178,11 +164,9 @@ export default function HeroSection({ theme = "nightGuidance" }) {
           >
             {translatedText.hero.title.explore}
             <span className={`${t.titleAccent} font-semibold`}>
-              {" "}
               {translatedText.hero.title.clarity}
             </span>
             <span className={t.subtitle}>
-              {" "}
               {translatedText.hero.title.peace}
             </span>
           </motion.h1>
