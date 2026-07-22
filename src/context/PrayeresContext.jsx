@@ -7,11 +7,10 @@ import useStaticText from "../hooks/useStaticText";
 export const prayeresContext = createContext(null);
 
 const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-console.log(timezone);
 
 function convertToUnixTime(
   timeString = "08:44",
-  baseDate = DateTime.now().setZone(timezone)
+  baseDate = DateTime.now().setZone(timezone),
 ) {
   const [hours, minutes] = timeString.split(":").map(Number);
 
@@ -20,7 +19,7 @@ function convertToUnixTime(
       hour: hours,
       minute: minutes,
       second: 0,
-      millisecond: 0
+      millisecond: 0,
     })
     .toMillis();
 }
@@ -41,7 +40,7 @@ export function PrayeresContext({ children }) {
 
   const sortedTimings = useMemo(() => {
     return [...(prayeresData?.essentialTimings || [])].sort(
-      (a, b) => a.unixTime - b.unixTime
+      (a, b) => a.unixTime - b.unixTime,
     );
   }, [prayeresData?.essentialTimings]);
 
@@ -83,7 +82,7 @@ export function PrayeresContext({ children }) {
         setLoading(true);
 
         const result = await getprayerEssentialData(
-          `${currentDay}-${currentMonth}-${currentYear}`
+          `${currentDay}-${currentMonth}-${currentYear}`,
         );
 
         if (!result) return;
@@ -97,12 +96,12 @@ export function PrayeresContext({ children }) {
         const alteredTimings = result.essentialTimings.map((item) => ({
           ...item,
           label: labelToCapital(item.name),
-          unixTime: convertToUnixTime(item.value, time.startOf("day"))
+          unixTime: convertToUnixTime(item.value, time.startOf("day")),
         }));
 
         setPrayeresData({
           ...result,
-          essentialTimings: alteredTimings
+          essentialTimings: alteredTimings,
         });
       } catch (err) {
         console.error(err);
@@ -125,7 +124,7 @@ export function PrayeresContext({ children }) {
         setLoading(true);
 
         const tomorrow = time.plus({
-          days: 1
+          days: 1,
         });
 
         const day = tomorrow.day;
@@ -145,12 +144,12 @@ export function PrayeresContext({ children }) {
         const alteredTimings = result.essentialTimings.map((item) => ({
           ...item,
           label: labelToCapital(item.name),
-          unixTime: convertToUnixTime(item.value, tomorrow.startOf("day"))
+          unixTime: convertToUnixTime(item.value, tomorrow.startOf("day")),
         }));
 
         setPrayeresData({
           ...result,
-          essentialTimings: alteredTimings
+          essentialTimings: alteredTimings,
         });
       } catch (err) {
         console.error(err);
@@ -170,7 +169,7 @@ export function PrayeresContext({ children }) {
         leftSecondsUntilNext,
         staticSeconds,
         loading,
-        essentialMeta: prayeresData?.essentialMeta
+        essentialMeta: prayeresData?.essentialMeta,
       }}
     >
       {children}
@@ -180,5 +179,5 @@ export function PrayeresContext({ children }) {
 
 export default {
   prayeresContext,
-  PrayeresContext
+  PrayeresContext,
 };

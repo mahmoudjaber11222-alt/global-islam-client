@@ -8,7 +8,7 @@ function BaseFooter() {
   const [form, setForm] = useState({
     name: "",
     email: "",
-    message: ""
+    message: "",
   });
 
   const handleChange = (e) => {
@@ -19,11 +19,11 @@ function BaseFooter() {
     e.preventDefault();
 
     const subject = encodeURIComponent(
-      `Contact Form Message from ${form.name}`
+      `Contact Form Message from ${form.name}`,
     );
 
     const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
+      `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`,
     );
 
     window.location.href = `mailto:theislam@theislam.us?subject=${subject}&body=${body}`;
@@ -37,23 +37,23 @@ function BaseFooter() {
     { name: translatedText?.navbar?.routes?.dashboard, href: "/signin" },
     {
       name: translatedText?.navbar?.routes?.aiAssistant,
-      href: "/global-islam-ai"
-    }
+      href: "/global-islam-ai",
+    },
   ];
 
   const socialLinks = [
     {
       name: "Instagram",
-      href: "https://instagram.com/yourpage"
+      href: "https://instagram.com/yourpage",
     },
     {
       name: "YouTube",
-      href: "https://youtube.com/@yourchannel"
+      href: "https://youtube.com/@yourchannel",
     },
     {
       name: "Twitter / X",
-      href: "https://x.com/yourpage"
-    }
+      href: "https://x.com/yourpage",
+    },
   ];
 
   // Mock WhatsApp number
@@ -120,19 +120,17 @@ function BaseFooter() {
             {translatedText?.baseFooter?.followUs}
           </h3>
           <ul className="space-y-2">
-            {socialLinks.map((social) => (
-              <li key={social.name}>
-                <Link
-                  key={social?.name}
-                  // href={social.href}
-                  to={"/"}
-                  // target="_blank"
-                  // rel="noreferrer"
-                  className="text-gray-400 hover:text-white transition"
-                >
-                  {social.name}
-                </Link>
-              </li>
+            {socialLinks.map((social, index) => (
+              <Link
+                key={index}
+                // href={social.href}
+                to={"/"}
+                // target="_blank"
+                // rel="noreferrer"
+                className="text-gray-400 hover:text-white transition"
+              >
+                {social.name}
+              </Link>
             ))}
           </ul>
         </div>

@@ -1,3 +1,4 @@
+import useStaticText from "../../hooks/useStaticText";
 import Countdown from "./Countdown";
 
 function NextPrayer({
@@ -6,6 +7,11 @@ function NextPrayer({
   leftSeconds = 10,
   translatedNextPrayerLabel = "Next Prayer At",
 }) {
+  const { translatedText } = useStaticText();
+  const normlizedName = nextPrayer?.name
+    ? nextPrayer.name[0].toUpperCase() + nextPrayer.name.substring(1)
+    : "Fajr";
+  const translatedPrayerName = translatedText?.prayers?.times[normlizedName];
   return (
     <div className="w-full rounded-2xl bg-white/5 backdrop-blur-md shadow-lg  h-full py-4">
       {/* Right: Countdown */}
@@ -16,7 +22,7 @@ function NextPrayer({
             staticSeconds={staticSeconds}
             leftSeconds={leftSeconds}
             theme="green"
-            label={`${nextPrayer.name}`}
+            label={translatedPrayerName}
           />
         </div>
 

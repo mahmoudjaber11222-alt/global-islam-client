@@ -34,10 +34,27 @@ function VerseOfTheDay() {
 
   const isArabicText = (text) => /[\u0600-\u06FF]/.test(text);
 
-  const fetchVerse = async () => {
+  // Generate a cache key based on language and current date (new verse each day)
+  const getCacheKey = (lang) =>
+    `verse_of_the_day_${lang}_${new Date().toISOString().split("T")[0]}`;
+
+  const fetchVerse = async (forceRefresh = false) => {
     try {
       setLoading(true);
       setError("");
+
+      const cacheKey = getCacheKey(selectedLanguage);
+
+      // Check cache first (unless force refresh)
+      if (!forceRefresh) {
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          setVerse(parsed);
+          setLoading(false);
+          return;
+        }
+      }
 
       // RANDOM VERSE
       const response = await fetch(
@@ -84,11 +101,15 @@ function VerseOfTheDay() {
         translation = translationData?.data?.["translation-content"] || "";
       }
 
-      setVerse({
+      const versePayload = {
         ...verseData,
         chapter: chapterData.chapter,
         translation,
-      });
+      };
+
+      // Save to cache
+      localStorage.setItem(cacheKey, JSON.stringify(versePayload));
+      setVerse(versePayload);
     } catch (err) {
       console.error(err);
       setError("Unable to load Verse of the Day");
@@ -100,6 +121,27 @@ function VerseOfTheDay() {
   useEffect(() => {
     fetchVerse();
   }, [selectedLanguage]);
+
+  // Cleanup old cache entries (keep only last 7 days)
+  useEffect(() => {
+    const cleanupOldCache = () => {
+      const prefix = "verse_of_the_day_";
+      const today = new Date().toISOString().split("T")[0];
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(prefix)) {
+          const keyDate = key.split("_").pop();
+          const diffDays =
+            (new Date(today) - new Date(keyDate)) / (1000 * 60 * 60 * 24);
+          if (diffDays > 7) {
+            localStorage.removeItem(key);
+          }
+        }
+      }
+    };
+    cleanupOldCache();
+  }, []);
 
   if (loading) {
     return (
@@ -157,7 +199,7 @@ function VerseOfTheDay() {
         <div className="flex items-center gap-2">
           {/* Refresh Button */}
           <button
-            onClick={fetchVerse}
+            onClick={() => fetchVerse(true)}
             disabled={loading}
             className="group inline-flex items-center justify-center rounded-xl border border-neutral-200 bg-white p-2 text-neutral-700 transition-all duration-200 hover:border-emerald-300 hover:text-emerald-700 active:scale-95 disabled:opacity-50"
           >

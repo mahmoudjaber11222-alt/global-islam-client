@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import Marquee from "react-fast-marquee";
+import { useEffect, useRef, useState } from "react";
 import { translateText } from "../service/translation";
 import useLanguage from "../hooks/useLanguage";
 
@@ -10,23 +9,28 @@ function NewsRSS() {
   const { selectedLanguage } = useLanguage();
   const [titleLabel, setTitleLabel] = useState("Muslims News");
   const [translationsReady, setTranslationsReady] = useState(true);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const opacityRef = useRef(1);
+  const translateYRef = useRef(0);
+  const [animState, setAnimState] = useState({ opacity: 1, translateY: 0 });
 
   // FETCH ONLY
   useEffect(() => {
     const ISLAMIC_EVENTS = [
       {
         title: "Muslims worldwide preparing for Hajj season in Makkah",
-        link: "#"
+        link: "#",
       },
       { title: "Ramadan community initiatives across countries", link: "#" },
       { title: "Eid celebrations and global Muslim gatherings", link: "#" },
-      { title: "Islamic New Year community events worldwide", link: "#" }
+      { title: "Islamic New Year community events worldwide", link: "#" },
     ];
     const RSS_FEEDS = [
       "https://www.aljazeera.com/xml/rss/all.xml",
       "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
       "https://feeds.skynews.com/feeds/rss/world.xml",
-      "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+      "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
     ];
     const fetchRSS = async () => {
       try {
@@ -38,8 +42,8 @@ function NewsRSS() {
           try {
             const response = await fetch(
               `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(
-                rssUrl
-              )}`
+                rssUrl,
+              )}`,
             );
 
             const data = await response.json();
@@ -57,7 +61,7 @@ function NewsRSS() {
 
         const uniqueArticles = allArticles.filter(
           (article, index, self) =>
-            index === self.findIndex((a) => a.title === article.title)
+            index === self.findIndex((a) => a.title === article.title),
         );
 
         setArticles(uniqueArticles);
@@ -92,18 +96,18 @@ function NewsRSS() {
           try {
             const translated = await translateText(article.title, {
               from: "en",
-              to: selectedLanguage
+              to: selectedLanguage,
             });
 
             translations[article.link] = translated;
           } catch {
             translations[article.link] = article.title;
           }
-        })
+        }),
       );
       const label = await translateText("Muslims News", {
         from: "en",
-        to: selectedLanguage
+        to: selectedLanguage,
       });
 
       setTitleLabel(label);
@@ -116,73 +120,119 @@ function NewsRSS() {
     }
   }, [selectedLanguage, articles]);
 
+  // Auto-rotate news item every 5s with fade/slide animation
+  useEffect(() => {
+    if (articles.length <= 1) return;
+
+    const animate = (from, to, duration, callback) => {
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+
+        const val = from + (to - from) * eased;
+        callback(val);
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const interval = setInterval(() => {
+      // Fade out + slide up
+      animate(1, 0, 250, (v) => {
+        opacityRef.current = v;
+        setAnimState((s) => ({ ...s, opacity: v }));
+      });
+      animate(0, -8, 250, (v) => {
+        translateYRef.current = v;
+        setAnimState((s) => ({ ...s, translateY: v }));
+      });
+
+      setTimeout(() => {
+        setCurrentIndex((prev) => (prev + 1) % articles.length);
+
+        // Reset position below
+        translateYRef.current = 8;
+        setAnimState((s) => ({ ...s, translateY: 8 }));
+
+        // Fade in + slide to center
+        animate(0, 1, 250, (v) => {
+          opacityRef.current = v;
+          setAnimState((s) => ({ ...s, opacity: v }));
+        });
+        animate(8, 0, 250, (v) => {
+          translateYRef.current = v;
+          setAnimState((s) => ({ ...s, translateY: v }));
+        });
+      }, 260);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [articles]);
+
+  const loadingText =
+    selectedLanguage === "ar"
+      ? "جاري تحميل الأخبار الإسلامية..."
+      : "Loading Muslim world news...";
+
   if (loading) {
     return (
-      <div className="bg-black text-white py-3 px-4 text-sm">
-        {selectedLanguage === "ar"
-          ? "جاري تحميل الأخبار الإسلامية..."
-          : "Loading Muslim world news..."}
+      <div className="border-b border-neutral-200 bg-white py-3 px-5">
+        <div className="flex flex-col items-center justify-center gap-2">
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-neutral-300 border-t-emerald-500" />
+          <p className="text-xs text-center tracking-wide text-neutral-400">
+            {loadingText}
+          </p>
+        </div>
       </div>
     );
   }
 
+  const currentArticle = articles[currentIndex];
+  const displayTitle =
+    selectedLanguage === "en"
+      ? currentArticle?.title
+      : translatedTitles[currentArticle?.link] || currentArticle?.title;
+
+  const isRTL = selectedLanguage === "ar";
+
   return (
     <div
-      // dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-      className="bg-black text-white border-y border-yellow-500"
-      style={{ height: "100px" }}
+      className="border-b border-neutral-200 bg-white overflow-hidden"
+      dir={isRTL ? "rtl" : "ltr"}
     >
-      <div className="flex flex-col sm:flex-row items-stretch h-full w-full sm:w-fit gap-0 sm:gap-0">
+      <div className="flex items-center h-12">
         {/* Title Badge */}
-        <div className="bg-yellow-500 text-black font-bold px-5 flex items-center justify-center shrink-0 whitespace-nowrap text-base sm:text-lg tracking-wide">
-          {titleLabel}
+        <div className="px-4 h-full flex items-center justify-center shrink-0 bg-emerald-500">
+          <span className="text-[11px] font-bold tracking-[1.5px] uppercase text-white leading-tight text-center">
+            {isRTL ? "أخبار\nالمسلمين" : titleLabel}
+          </span>
         </div>
 
-        {/* Marquee Container */}
-        <div className="flex-1 overflow-hidden flex items-center min-w-0 py-3 sm:py-0">
-          <Marquee
-            pauseOnHover
-            gradient={false}
-            speed={45}
-            className="will-change-transform"
-            play={translationsReady}
-            direction={selectedLanguage === "ar" ? "right" : "left"}
+        {/* Single news item with fade/slide */}
+        <div className="flex-1 overflow-hidden px-2">
+          <a
+            href={currentArticle?.link || "#"}
+            target="_blank"
+            rel="noreferrer"
+            className="block py-3 px-2"
           >
-            {articles.map((article, index) => {
-              const title =
-                selectedLanguage === "en"
-                  ? article.title
-                  : translatedTitles[article.link] || article.title;
-
-              return (
-                <a
-                  dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-                  key={`${article.link}-${selectedLanguage}`}
-                  href={article.link || "#"}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="
-         mx-6 sm:mx-10 
-         text-sm sm:text-base md:text-lg 
-         leading-relaxed
-         hover:text-yellow-400 
-         focus-visible:outline-2 focus-visible:outline-yellow-500 focus-visible:outline-offset-2
-         transition-colors duration-200
-         py-2
-         flex items-center justify-center gap-4
-       "
-                >
-                  <span
-                    className="bg-yellow-500 mr-2 select-none w-4 h-4 rounded-full"
-                    aria-hidden="true"
-                  ></span>
-                  <span className="truncate max-w-[300px] sm:max-w-[400px] text-lg">
-                    {title}
-                  </span>
-                </a>
-              );
-            })}
-          </Marquee>
+            <span
+              className="text-[18px] tracking-wide text-neutral-600 block truncate"
+              style={{
+                opacity: animState.opacity,
+                transform: `translateY(${animState.translateY}px)`,
+                transition: "none",
+              }}
+            >
+              {displayTitle
+                ?.substring(0, 200)
+                .concat(displayTitle?.length > 200 ? "..." : "")}
+            </span>
+          </a>
         </div>
       </div>
     </div>

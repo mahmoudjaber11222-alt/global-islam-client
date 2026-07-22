@@ -35,71 +35,61 @@ function Home() {
     () => [
       {
         name: translatedText?.navbar?.routes?.home,
-        value: "/home"
+        value: "/home",
       },
       {
         name: translatedText?.navbar?.routes?.prayers,
-        value: "/prayers"
+        value: "/prayers",
       },
       {
         name: translatedText?.navbar?.routes?.quran,
-        value: "/quran"
+        value: "/quran",
       },
       {
         name: translatedText?.navbar?.routes?.athkar,
-        value: "/mentions"
+        value: "/mentions",
       },
       {
-        name: translatedText?.navbar?.routes?.articles,
-        value: "/articles",
-        nestedList: [
-          {
-            name: translatedText?.navbar?.routes?.articlesNested
-              ?.islamicHistory,
-            value: "/article/article-islamic-history-001"
-          },
-          {
-            name: translatedText?.navbar?.routes?.articlesNested?.prayerInIslam,
-            value: "/article/article-salat-how-to-pray-001"
-          },
-          {
-            name: translatedText?.navbar?.routes?.articlesNested?.womenInIslam,
-            value: "/article/article-woman-islam-001"
-          },
-          {
-            name: translatedText?.navbar?.routes?.articlesNested?.purification,
-            value: "/article/article-tahara-wudu-002"
-          }
-        ]
+        name: translatedText?.navbar?.routes?.articlesNested?.islamicHistory,
+        value: "/article/article-islamic-history-001",
       },
       {
-        name: translatedText?.navbar?.routes?.learn,
-        value: "/learn",
-        nestedList: [
-          {
-            name: translatedText?.navbar?.routes?.learnNested?.quranTajweed,
-            value: "/learn/quran"
-          },
-          {
-            name: translatedText?.navbar?.routes?.learnNested?.arabic,
-            value: "/learn/arabic"
-          }
-        ]
+        name: translatedText?.navbar?.routes?.articlesNested?.prayerInIslam,
+        value: "/article/article-salat-how-to-pray-001",
       },
+      {
+        name: translatedText?.navbar?.routes?.articlesNested?.womenInIslam,
+        value: "/article/article-woman-islam-001",
+      },
+      {
+        name: translatedText?.navbar?.routes?.articlesNested?.purification,
+        value: "/article/article-tahara-wudu-002",
+      },
+
+      ,
+      {
+        name: translatedText?.navbar?.routes?.learnNested?.quranTajweed,
+        value: "/learn/quran",
+      },
+      {
+        name: translatedText?.navbar?.routes?.learnNested?.arabic,
+        value: "/learn/arabic",
+      },
+
       {
         name: translatedText?.navbar?.routes?.dashboard,
-        value: "/signin"
+        value: "/signin",
       },
       {
         name: translatedText?.compareRelg?.staticText?.navbar,
-        value: "/religion-comparison"
+        value: "/religion-comparison",
       },
       {
         name: translatedText?.navbar?.routes?.aiAssistant,
-        value: "/global-islam-ai"
-      }
+        value: "/global-islam-ai",
+      },
     ],
-    [translatedText]
+    [translatedText],
   );
 
   const searchableItems = useMemo(() => {
@@ -109,7 +99,7 @@ function Home() {
       if (item?.name) {
         results.push({
           name: item.name,
-          path: item.value
+          path: item.value,
         });
       }
 
@@ -118,7 +108,7 @@ function Home() {
           if (nested?.name) {
             results.push({
               name: nested.name,
-              path: nested.value
+              path: nested.value,
             });
           }
         });
@@ -134,7 +124,7 @@ function Home() {
     if (!query) return [];
 
     return searchableItems.filter((item) =>
-      item.name?.toLowerCase().includes(query)
+      item.name?.toLowerCase().includes(query),
     );
   }, [search, searchableItems]);
 
@@ -158,7 +148,7 @@ function Home() {
             <SelectInput
               data={languages.map((item) => ({
                 key: item.code,
-                label: item.name
+                label: item.name,
               }))}
               value={value}
               theme="subtle"

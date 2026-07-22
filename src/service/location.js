@@ -30,8 +30,6 @@ export async function getLocationInfo() {
 
     const result = await response.json();
 
-    console.log("Location Info:", result);
-
     return result;
   } catch (err) {
     console.error(err);

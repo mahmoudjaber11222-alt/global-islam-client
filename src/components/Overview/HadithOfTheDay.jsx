@@ -15,6 +15,7 @@ import { MdOutlineTopic } from "react-icons/md";
 import useLanguage from "../../hooks/useLanguage";
 import useStaticText from "../../hooks/useStaticText";
 import { RefreshCw } from "lucide-react";
+
 const categoriesMap = new Map([
   ["1", "The Noble Qur'an and Qur'anic Sciences"],
   ["2", "The Hadith and Hadith Sciences"],
@@ -288,8 +289,9 @@ const categoriesMap = new Map([
   ["414", "Countries and Figures"],
   ["415", "Periodical Occasions"],
   ["431", "Rulings of Water"],
-  ["432", "Remo"], // Note: Entry 431 was cut off in your prompt data, captured what was present.
+  ["432", "Remo"],
 ]);
+
 /*
 |--------------------------------------------------------------------------
 | Supported Languages
@@ -342,21 +344,13 @@ const HADITH_IDS = [
 function normalizeHadith(data) {
   return {
     id: data?.id,
-
     title: data?.title || "",
-
     text: data?.hadeeth || data?.hadeeth_text || "",
-
     narrator: data?.attribution || data?.rawy || "Unknown",
-
     grade: data?.grade || data?.hukm || "Unknown",
-
     explanation: data?.explanation || "",
-
     benefits: Array.isArray(data?.hints) ? data.hints : [],
-
     categories: Array.isArray(data?.categories) ? data.categories : [],
-
     reference:
       data?.reference || data?.source || data?.book || data?.takhrij || "",
   };
@@ -420,20 +414,55 @@ function HadithOfTheDay() {
 
   /*
   |--------------------------------------------------------------------------
+  | Cache Helpers
+  |--------------------------------------------------------------------------
+  */
+
+  const getCacheKey = (lang) => `hadith_of_the_day_${lang}_${todaySeed}`;
+
+  const cleanupOldCache = () => {
+    const prefix = "hadith_of_the_day_";
+    const today = new Date().toISOString().split("T")[0];
+
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith(prefix)) {
+        const keyDate = key.split("_").pop();
+        const diffDays =
+          (new Date(today) - new Date(keyDate)) / (1000 * 60 * 60 * 24);
+        if (diffDays > 7) {
+          localStorage.removeItem(key);
+        }
+      }
+    }
+  };
+
+  /*
+  |--------------------------------------------------------------------------
   | Fetch Hadith
   |--------------------------------------------------------------------------
   */
 
-  const fetchHadith = async () => {
+  const fetchHadith = async (forceRefresh = false) => {
     try {
       setLoading(true);
-
       setError("");
 
       const language = LANGUAGE_MAP[selectedLanguage] || "en";
+      const cacheKey = getCacheKey(language);
+
+      // Check cache first (unless force refresh)
+      if (!forceRefresh) {
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          setHadith(parsed);
+          setLoading(false);
+          return;
+        }
+      }
 
       const seed = generateSeed();
-
       const hadithId = HADITH_IDS[seed % HADITH_IDS.length];
 
       const response = await fetch(
@@ -450,10 +479,13 @@ function HadithOfTheDay() {
         throw new Error("Invalid hadith response");
       }
 
-      setHadith(normalizeHadith(data));
+      const normalized = normalizeHadith(data);
+
+      // Save to cache
+      localStorage.setItem(cacheKey, JSON.stringify(normalized));
+      setHadith(normalized);
     } catch (err) {
       console.error(err);
-
       setError("Unable to load Hadith of the Day");
     } finally {
       setLoading(false);
@@ -463,6 +495,11 @@ function HadithOfTheDay() {
   useEffect(() => {
     fetchHadith();
   }, [selectedLanguage]);
+
+  // Cleanup old cache entries on mount
+  useEffect(() => {
+    cleanupOldCache();
+  }, []);
 
   /*
   |--------------------------------------------------------------------------
@@ -510,6 +547,7 @@ function HadithOfTheDay() {
   const dir = isRTL ? "rtl" : "ltr";
   const textAlign = isRTL ? "text-right" : "text-left";
   const flexAlign = isRTL ? "items-end" : "items-start";
+
   return (
     <section
       dir={isRTL ? "rtl" : "ltr"}
@@ -536,9 +574,26 @@ function HadithOfTheDay() {
           </div>
         </div>
 
-        <div className="shrink-0 inline-flex items-center gap-1 rounded-xl border border-neutral-200 bg-white px-2 py-1 text-[11px] text-neutral-700">
-          <Globe size={11} />
-          {selectedLanguage.toUpperCase()}
+        <div className="flex items-center gap-2">
+          {/* Refresh Button */}
+          <button
+            onClick={() => fetchHadith(true)}
+            disabled={loading}
+            className="group inline-flex items-center justify-center rounded-xl border border-neutral-200 bg-white p-2 text-neutral-700 transition-all duration-200 hover:border-emerald-300 hover:text-emerald-700 active:scale-95 disabled:opacity-50"
+          >
+            <RefreshCw
+              size={16}
+              className={`transition-transform duration-500 ${
+                loading ? "animate-spin" : "group-hover:rotate-180"
+              }`}
+            />
+          </button>
+
+          {/* Language */}
+          <div className="shrink-0 inline-flex items-center gap-1 rounded-xl border border-neutral-200 bg-white px-2 py-1 text-[11px] text-neutral-700">
+            <Globe size={11} />
+            {selectedLanguage.toUpperCase()}
+          </div>
         </div>
       </div>
 

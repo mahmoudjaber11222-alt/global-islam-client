@@ -7,30 +7,30 @@ const circumference = 2 * Math.PI * radius;
 const sizeMap = {
   sm: "h-32 w-32 ",
   md: "h-44 w-44",
-  lg: "h-60 w-60"
+  lg: "h-60 w-60",
 };
 const themes = {
   blue: {
     primary: "stroke-blue-500",
     background: "stroke-gray-200",
-    accent: "stroke-blue-200/20"
+    accent: "stroke-blue-200/20",
   },
   green: {
     primary: "stroke-emerald-500",
     background: "stroke-gray-200",
-    accent: "stroke-emerald-200/20"
+    accent: "stroke-emerald-200/20",
   },
   amber: {
     primary: "stroke-amber-500",
     background: "stroke-gray-200",
-    accent: "stroke-amber-200/20"
+    accent: "stroke-amber-200/20",
   },
   dark: {
     primary: "stroke-emerald-400", // main progress (fresh neon green)
     background: "stroke-white/10", // subtle ring on dark UI
     accent: "stroke-emerald-400/10", // soft glow layer
     text: "text-white",
-    subtext: "text-white/60"
+    subtext: "text-white/60",
   },
 
   white: {
@@ -38,15 +38,15 @@ const themes = {
     background: "stroke-gray-200", // neutral base ring
     accent: "stroke-blue-500/10", // soft depth glow
     text: "text-gray-900",
-    subtext: "text-gray-500"
-  }
+    subtext: "text-gray-500",
+  },
 };
 function Countdown({
   staticSeconds,
   leftSeconds,
-  label = "Next: Asr",
+  label = "",
   theme = "white",
-  size = "md" // sm | md | lg
+  size = "md", // sm | md | lg
 }) {
   // const [totalSeconds, setTotalSeconds] = useState(totalSeconds);
   // const { remaining } = useCountdown(seconds);

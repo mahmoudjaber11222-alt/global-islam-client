@@ -24,14 +24,13 @@ function HomeOverview() {
     loading,
     nextPrayer,
     currentPrayer,
-    staticSeconds
+    staticSeconds,
   } = usePrayeres();
 
   const cardStyles =
     "rounded-3xl border border-white/20 bg-white/40 backdrop-blur-xl shadow-md";
 
   const navigate = useNavigate();
-
   return (
     <div className="relative min-h-screen px-4 py-8 sm:px-6">
       {/* <div className="absolute inset-0 -z-10">
@@ -85,13 +84,13 @@ function HomeOverview() {
 
                   <div className="mt-6">
                     <NextPrayer
+                      translatedNextPrayerLabel={
+                        translatedText.prayers.nextLabel
+                      }
                       staticSeconds={staticSeconds}
                       currentPrayer={currentPrayer}
                       leftSeconds={leftSecondsUntilNext}
                       nextPrayer={nextPrayer}
-                      translatedNextPrayerLabel={
-                        translatedText?.home?.prayer.nextPrayerLabel
-                      }
                     />
                   </div>
                 </div>
