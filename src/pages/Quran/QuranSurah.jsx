@@ -34,7 +34,9 @@ function QuranSurah() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const surahInArabic = allSurahList.find((item) => item.number == id);
-
+  useEffect(() => {
+    window.scroll(0, 0);
+  }, [id]);
   // ─── Fetch Surah Data ───
   useEffect(() => {
     let cancelled = false;
@@ -97,10 +99,6 @@ function QuranSurah() {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    window.scroll(0, 0);
-  }, []);
 
   // ─── Loading State ───
   if (surahLoading) {
