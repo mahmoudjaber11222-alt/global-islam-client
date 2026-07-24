@@ -10,15 +10,15 @@ import Button from "../../../components/common/Button";
 import usePrayeres from "../../../hooks/usePrayeres";
 import SectionTitle from "../../../components/common/SectionTitle";
 import { useNavigate } from "react-router";
-
 import useStaticText from "../../../hooks/useStaticText";
 import HadithOfTheDay from "../../../components/Overview/HadithOfTheDay";
 import VerseOfTheDay from "../../../components/Overview/VerseOfTheDay";
 import Qibla from "../../../components/Qibla";
+import { useTheme } from "../../../context/ThemeProvider";
 
 function HomeOverview() {
+  const { colors, isDark } = useTheme();
   const { translatedText } = useStaticText();
-
   const {
     leftSecondsUntilNext,
     loading,
@@ -27,38 +27,33 @@ function HomeOverview() {
     staticSeconds,
   } = usePrayeres();
 
-  const cardStyles =
-    "rounded-3xl border border-white/20 bg-white/40 backdrop-blur-xl shadow-md";
-
   const navigate = useNavigate();
-  return (
-    <div className="relative min-h-screen px-4 py-8 sm:px-6">
-      {/* <div className="absolute inset-0 -z-10">
-        <StyledBackground theme="cleanDaylight" />
-      </div> */}
 
+  // Theme-aware card styles using CSS variables
+  const cardStyles = isDark
+    ? "rounded-3xl border border-theme-border/30 bg-theme-surface/60 backdrop-blur-xl shadow-lg shadow-black/20"
+    : "rounded-3xl border border-theme-border/50 bg-theme-surface/80 backdrop-blur-xl shadow-lg shadow-theme-quaternary/10";
+
+  return (
+    <div
+      className="relative min-h-screen px-4 py-8 sm:px-6 transition-colors duration-300"
+      style={{ backgroundColor: colors.background }}
+    >
       <div className="max-w-7xl mx-auto">
         <div className="grid gap-6 grid-cols-1 xl:grid-cols-12 auto-rows-[minmax(120px,auto)]">
-          {/* NEWS */}
-          {/* NEWS */}
+          {/* NEWS / Verse + Hadith */}
           <div
             className={`xl:col-span-8 xl:row-span-3 overflow-hidden ${cardStyles}`}
           >
-            {/* <div className="pt-6 px-6 mb-6"></div> */}
-
             <div className="px-3 sm:px-4 lg:px-6 pb-6">
-              {/* Equal Height + Stable Responsive Layout */}
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 lg:gap-6 items-stretch">
-                {/* Verse */}
                 <div className="min-w-0 flex">
-                  <div className="flex-1 h-full rounded-2xl overflow-hidden">
+                  <div className="flex-1 h-full rounded-2xl overflow-hidden border border-theme-border/20">
                     <VerseOfTheDay />
                   </div>
                 </div>
-
-                {/* Hadith */}
                 <div className="min-w-0 flex">
-                  <div className="flex-1 h-full rounded-2xl overflow-hidden">
+                  <div className="flex-1 h-full rounded-2xl overflow-hidden border border-theme-border/20">
                     <HadithOfTheDay />
                   </div>
                 </div>
@@ -81,7 +76,6 @@ function HomeOverview() {
                     title={translatedText?.home?.prayer.title}
                     align="center"
                   />
-
                   <div className="mt-6">
                     <NextPrayer
                       translatedNextPrayerLabel={
@@ -94,13 +88,12 @@ function HomeOverview() {
                     />
                   </div>
                 </div>
-
                 <div className="mt-8">
                   <Button
                     onClick={() => navigate("/prayers")}
                     size="lg"
                     fullWidth
-                    theme="primary"
+                    theme="accent"
                   >
                     {translatedText?.home?.prayer.button}
                   </Button>
@@ -120,15 +113,13 @@ function HomeOverview() {
                 title={translatedText?.home?.athkar.title}
                 align="center"
               />
-
               <div className="mt-5">
                 <AthkarContainer />
-
                 <Button
                   onClick={() => navigate("/mentions")}
                   size="lg"
                   fullWidth
-                  theme="primary"
+                  theme="accent"
                 >
                   {translatedText?.home?.athkar.button}
                 </Button>

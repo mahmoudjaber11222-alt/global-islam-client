@@ -1,15 +1,17 @@
-import { useEffect, useState } from "react";
+import { useTheme } from "../../context/ThemeProvider";
 import useCountdown from "../../hooks/useCountdown";
 import { formatTime } from "../../utils/formater";
 
 const radius = 90;
 const circumference = 2 * Math.PI * radius;
+
 const sizeMap = {
   sm: "h-32 w-32 ",
   md: "h-44 w-44",
   lg: "h-60 w-60",
 };
-const themes = {
+
+const ringThemes = {
   blue: {
     primary: "stroke-blue-500",
     background: "stroke-gray-200",
@@ -26,31 +28,26 @@ const themes = {
     accent: "stroke-amber-200/20",
   },
   dark: {
-    primary: "stroke-emerald-400", // main progress (fresh neon green)
-    background: "stroke-white/10", // subtle ring on dark UI
-    accent: "stroke-emerald-400/10", // soft glow layer
-    text: "text-white",
-    subtext: "text-white/60",
+    primary: "stroke-emerald-400",
+    background: "stroke-white/10",
+    accent: "stroke-emerald-400/10",
   },
-
   white: {
-    primary: "stroke-blue-500", // clean modern blue
-    background: "stroke-gray-200", // neutral base ring
-    accent: "stroke-blue-500/10", // soft depth glow
-    text: "text-gray-900",
-    subtext: "text-gray-500",
+    primary: "stroke-blue-500",
+    background: "stroke-gray-200",
+    accent: "stroke-blue-500/10",
   },
 };
+
 function Countdown({
   staticSeconds,
   leftSeconds,
   label = "",
   theme = "white",
-  size = "md", // sm | md | lg
+  size = "md",
 }) {
-  // const [totalSeconds, setTotalSeconds] = useState(totalSeconds);
-  // const { remaining } = useCountdown(seconds);
-  // const [seconds, setSeconds] = useState(leftSeconds);
+  const { colors, isDark } = useTheme();
+
   const seconds = staticSeconds;
   const remaining = leftSeconds;
   const countUp = seconds - remaining;
@@ -58,7 +55,13 @@ function Countdown({
   const progress = seconds ? Math.max(0, countUp / seconds) : 0;
 
   const offset = circumference * (1 - progress);
-  const t = themes[theme] || themes.blue;
+  const t = ringThemes[theme] || ringThemes.blue;
+
+  // Theme-aware text colors (ring strokes stay untouched!)
+  const labelColor = isDark ? colors.tertiary : colors.quaternary;
+  const arrowColor = isDark ? colors.quaternary : colors.quinary;
+  const timeColor = colors.primary;
+  const dotColor = colors.success;
 
   return (
     <div
@@ -102,22 +105,13 @@ function Countdown({
         <div className="flex flex-col items-center text-center">
           <div className="flex items-center gap-1.5 mb-1">
             <span
-              className="
-        w-1.5 h-1.5
-        rounded-full
-        bg-emerald-500
-        animate-pulse
-      "
+              className="w-1.5 h-1.5 rounded-full animate-pulse"
+              style={{ backgroundColor: dotColor }}
             />
 
             <p
-              className="
-        text-[10px] sm:text-xs
-        uppercase
-        tracking-[0.28em]
-        text-gray-500
-        font-semibold
-      "
+              className="text-[10px] sm:text-xs uppercase tracking-[0.28em] font-semibold"
+              style={{ color: labelColor }}
             >
               {label}
             </p>
@@ -128,11 +122,8 @@ function Countdown({
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              className="
-        w-3.5 h-3.5
-        text-gray-400
-        translate-y-[0.5px]
-      "
+              className="w-3.5 h-3.5 translate-y-[0.5px]"
+              style={{ color: arrowColor }}
             >
               <path
                 strokeLinecap="round"
@@ -143,12 +134,8 @@ function Countdown({
           </div>
 
           <h3
-            className="
-      text-xl sm:text-2xl md:text-3xl
-      font-bold
-      tracking-tight
-      text-gray-900
-    "
+            className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight"
+            style={{ color: timeColor }}
           >
             {formattedTime}
           </h3>

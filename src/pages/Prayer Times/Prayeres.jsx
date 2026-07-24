@@ -1,3 +1,4 @@
+import { useEffect, useMemo } from "react";
 import NextPrayer from "../../components/prayeres/NextPrayer";
 import Loader from "../../components/common/Loader";
 import Toast from "../../components/common/Toast";
@@ -9,16 +10,13 @@ import SelectInput from "../../components/common/Input/SelectInput";
 import useLanguage from "../../hooks/useLanguage";
 import useInput from "../../hooks/useInput";
 import { IoWarning } from "react-icons/io5";
-import Compass from "../../components/prayeres/Compass";
 import logo from "../../assets/logo.svg";
 import useStaticText from "../../hooks/useStaticText";
-import Button from "../../components/common/Button";
-import { useEffect } from "react";
 import Qibla from "../../components/Qibla";
-const cardStyles =
-  "rounded-3xl border border-white/20 bg-white/40 backdrop-blur-xl shadow-md";
+import { useTheme } from "../../context/ThemeProvider";
 
 function Prayeres() {
+  const { colors, isDark } = useTheme();
   const {
     leftSecondsUntilNext,
     loading,
@@ -30,16 +28,36 @@ function Prayeres() {
   const { translatedText } = useStaticText();
   const { languages, handleLanguage, selectedLanguage } = useLanguage();
   const [value, handleChange] = useInput("");
-  const dir = selectedLanguage === "ar" ? "rtl" : "ltr";
 
-  function handleLanguageChange(e) {
+  const dir = useMemo(
+    () => (selectedLanguage === "ar" ? "rtl" : "ltr"),
+    [selectedLanguage]
+  );
+  const isRTL = dir === "rtl";
+
+  const handleLanguageChange = (e) => {
     handleChange(e);
-
     handleLanguage(e.target.value);
-  }
+  };
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // Theme-aware card styles (replaces hardcoded string)
+  const cardStyles = useMemo(
+    () => ({
+      borderRadius: "1.5rem",
+      border: isDark ? `${colors.border}40` : `${colors.border}50`,
+      backgroundColor: isDark ? `${colors.surface}50` : `${colors.surface}70`,
+      backdropFilter: "blur(24px)",
+      boxShadow: isDark
+        ? `0 4px 20px ${colors.surface}30`
+        : `0 4px 20px ${colors.quaternary}10`
+    }),
+    [colors, isDark]
+  );
+
   if (loading) return <Loader />;
 
   return (
@@ -49,6 +67,7 @@ function Prayeres() {
           <img
             className="h-14 md:h-16 lg:h-15 w-auto object-contain transition-all duration-300 hover:scale-105"
             src={logo}
+            alt="Logo"
           />
         }
         languageSelector={
@@ -67,7 +86,8 @@ function Prayeres() {
 
       <main
         dir={dir}
-        className="relative min-h-screen px-4 sm:px-6 lg:px-10 py-6 font-sans"
+        className="relative min-h-screen px-4 sm:px-6 lg:px-10 py-6 font-sans transition-colors duration-300"
+        style={{ backgroundColor: colors.background }}
       >
         {/* Header */}
         <div className="w-full h-fit mb-8">
@@ -79,30 +99,42 @@ function Prayeres() {
         </div>
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-[420px_1fr] gap-6 items-start">
-          {/* LEFT */}
-          <div className="top-6 self-start">
-            <NextPrayer
-              translatedNextPrayerLabel={translatedText?.prayers?.nextLabel}
-              staticSeconds={staticSeconds}
-              nextPrayer={nextPrayer}
-              leftSeconds={leftSecondsUntilNext}
-            />
+          {/* LEFT COLUMN */}
+          <div className="top-6 self-start space-y-6">
+            <div style={cardStyles} className="p-5 md:p-6">
+              <NextPrayer
+                translatedNextPrayerLabel={translatedText?.prayers?.nextLabel}
+                staticSeconds={staticSeconds}
+                nextPrayer={nextPrayer}
+                leftSeconds={leftSecondsUntilNext}
+              />
+            </div>
 
             <Qibla cardStyles={cardStyles} />
           </div>
 
-          {/* RIGHT */}
-          <div>
-            <PrayerList
-              dir={dir}
-              methodName={essentialMeta?.methodName}
-              activePrayerKey={nextPrayer?.name}
-              timezone={essentialMeta?.timezone}
-              nextPrayerKey={nextPrayer?.name}
-              prayers={prayeresTimings}
-            />
+          {/* RIGHT COLUMN */}
+          <div className="space-y-6">
+            <div style={cardStyles} className="p-5 md:p-6">
+              <PrayerList
+                dir={dir}
+                methodName={essentialMeta?.methodName}
+                activePrayerKey={nextPrayer?.name}
+                timezone={essentialMeta?.timezone}
+                nextPrayerKey={nextPrayer?.name}
+                prayers={prayeresTimings}
+              />
+            </div>
 
-            <div className="flex flex-col gap-4 max-h-80 overflow-auto">
+            <div
+              className="flex flex-col gap-4 max-h-80 overflow-auto rounded-2xl p-4"
+              style={{
+                backgroundColor: isDark
+                  ? `${colors.surface3}40`
+                  : `${colors.surface3}60`,
+                border: `1px solid ${colors.border3}`
+              }}
+            >
               <Toast
                 icon={IoWarning}
                 theme="warning"

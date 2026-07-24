@@ -1,47 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-const THEMES = {
-  default: {
-    base: "bg-white text-gray-800 border border-gray-300",
-    dropdown: "bg-white border border-gray-200",
-    option: "hover:bg-gray-100"
-  },
+import { useEffect, useRef, useState, useMemo, useCallback } from "react";
+import { useTheme } from "../../../context/ThemeProvider";
 
-  subtle: {
-    base: "bg-gray-50 text-gray-800 border border-gray-200",
-    dropdown: "bg-white border border-gray-200",
-    option: "hover:bg-gray-100"
-  },
-
-  soft: {
-    base: "bg-white text-gray-700 border border-gray-200",
-    dropdown: "bg-white border border-gray-200",
-    option: "hover:bg-gray-50"
-  },
-
-  outline: {
-    base: "bg-transparent text-gray-800 border border-gray-300",
-    dropdown: "bg-white border border-gray-200",
-    option: "hover:bg-gray-100"
-  },
-
-  light: {
-    base: "bg-gray-100 text-gray-800 border border-gray-200",
-    dropdown: "bg-white border border-gray-200",
-    option: "hover:bg-gray-200"
-  },
-
-  dark: {
-    base: "bg-gray-900 text-gray-100 border border-gray-700",
-    dropdown: "bg-gray-900 border border-gray-700",
-    option: "hover:bg-gray-800"
-  },
-
-  minimal: {
-    base: "bg-transparent text-gray-700 border border-gray-200",
-    dropdown: "bg-white border border-gray-200",
-    option: "hover:bg-gray-50"
-  }
-};
 function SelectInput({
   data = [{ key: "", label: "" }],
   value = "",
@@ -49,16 +8,87 @@ function SelectInput({
   placeholder = "Select an option",
   theme = "default"
 }) {
+  const { colors, isDark } = useTheme();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
-  const t = THEMES[theme] || THEMES.white;
+  // Theme-aware styles generated dynamically
+  const t = useMemo(() => {
+    const base = {
+      base: {
+        backgroundColor: colors.surface,
+        color: colors.primary,
+        border: `1px solid ${colors.border}`
+      },
+      dropdown: {
+        backgroundColor: `${colors.surface}e6`,
+        border: `1px solid ${colors.border}`,
+        backdropFilter: "blur(12px)"
+      },
+      option: {
+        hover: {
+          backgroundColor: colors.surface2
+        }
+      },
+      selected: {
+        backgroundColor: isDark ? `${colors.primary}10` : `${colors.primary}08`
+      },
+      placeholder: {
+        color: colors.tertiary
+      },
+      chevron: {
+        color: colors.quaternary
+      }
+    };
 
-  const selectedLabel =
-    data.find((item) => item.key === value)?.label || placeholder;
+    // Allow theme overrides while keeping base structure
+    switch (theme) {
+      case "subtle":
+        return {
+          ...base,
+          base: { ...base.base, backgroundColor: colors.surface2 }
+        };
+      case "outline":
+        return {
+          ...base,
+          base: { ...base.base, backgroundColor: "transparent" }
+        };
+      case "light":
+        return {
+          ...base,
+          base: { ...base.base, backgroundColor: colors.surface2 },
+          option: { hover: { backgroundColor: colors.surface3 } }
+        };
+      case "minimal":
+        return {
+          ...base,
+          base: { ...base.base, backgroundColor: "transparent" }
+        };
+      case "default":
+      case "soft":
+      default:
+        return base;
+    }
+  }, [colors, isDark, theme]);
 
-  // close on outside click
+  const selectedLabel = useMemo(
+    () => data.find((item) => item.key === value)?.label || placeholder,
+    [data, value, placeholder]
+  );
+
+  const handleToggle = useCallback(() => setOpen((prev) => !prev), []);
+
+  const handleSelect = useCallback(
+    (key) => {
+      onChange?.({ target: { value: key } });
+      setOpen(false);
+    },
+    [onChange]
+  );
+
+  // Close on outside click
   useEffect(() => {
+    if (!open) return;
     const handleClick = (e) => {
       if (ref.current && !ref.current.contains(e.target)) {
         setOpen(false);
@@ -66,61 +96,82 @@ function SelectInput({
     };
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
+  }, [open]);
+
+  // Close on Escape key
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [open]);
 
   return (
-    <div ref={ref} className="w-full">
+    <div ref={ref} className="w-fullrelative">
       {/* Trigger */}
-      <div
-        onClick={() => setOpen((prev) => !prev)}
-        className={`
-          
-          w-full px-3 py-2 text-sm rounded-lg border
-          cursor-pointer select-none
-          flex justify-between items-center
-          transition-all duration-200
-          ${t.base}
-        `}
+      <button
+        type="button"
+        onClick={handleToggle}
+        className="w-full px-3 py-2 text-sm rounded-lg cursor-pointer select-none flex justify-between items-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1"
+        style={{
+          ...t.base,
+          focusRing: colors.accent
+        }}
+        onFocus={(e) => {
+          e.currentTarget.style.boxShadow = `0 0 0 2px ${colors.accent}40`;
+        }}
+        onBlur={(e) => {
+          e.currentTarget.style.boxShadow = "none";
+        }}
+        aria-expanded={open}
+        aria-haspopup="listbox"
       >
-        <span className={!value ? "text-gray-400" : ""}>{selectedLabel}</span>
-
-        <span className="text-xs opacity-70">▾</span>
-      </div>
+        <span style={!value ? t.placeholder : undefined}>{selectedLabel}</span>
+        <span
+          className="text-xs transition-transform duration-200"
+          style={{
+            ...t.chevron,
+            transform: open ? "rotate(180deg)" : "rotate(0deg)"
+          }}
+        >
+          ▾
+        </span>
+      </button>
 
       {/* Dropdown */}
       {open && (
         <div
-          className="
-      sm:w-50 w-80
-        
-      
-          max-h-80 overflow-auto
-            absolute z-100 mt-2
-            rounded-lg border
-            
-            animate-in fade-in slide-in-from-top-2
-            bg-white/90 dark:bg-gray-900/90
-            backdrop-blur-xl
-          "
+          className="absolute z-50 mt-2 w-full max-h-80 overflow-auto rounded-lg animate-in fade-in slide-in-from-top-2"
+          style={t.dropdown}
+          role="listbox"
         >
           {data.map((item) => (
             <div
               key={item.key}
-              onClick={() => {
-                onChange?.({ target: { value: item.key } });
-                setOpen(false);
+              role="option"
+              aria-selected={value === item.key}
+              onClick={() => handleSelect(item.key)}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor =
+                  t.option.hover.backgroundColor;
               }}
-              className={`
-              
-                px-3 py-2 text-sm cursor-pointer
-                transition-all duration-150
-                ${t.option}
-                ${
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor =
                   value === item.key
-                    ? "font-semibold bg-black/5 dark:bg-white/10"
-                    : ""
-                }
-              `}
+                    ? t.selected.backgroundColor
+                    : "transparent";
+              }}
+              className="px-3 py-2 text-sm cursor-pointer transition-colors duration-150"
+              style={{
+                fontWeight: value === item.key ? "600" : "400",
+                backgroundColor:
+                  value === item.key
+                    ? t.selected.backgroundColor
+                    : "transparent",
+                color: colors.primary
+              }}
             >
               {item.label}
             </div>

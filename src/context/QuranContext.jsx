@@ -1,61 +1,71 @@
-import { createContext } from "react";
-import { useEffect } from "react";
-import { useState } from "react";
-import { useNavigate } from "react-router";
-import useQuranSupportedLanguages from "../hooks/useQuranSupportedLanguages";
-import useLanguage from "../hooks/useLanguage";
+import { createContext, useState, useCallback, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
+
 const quranContext = createContext(null);
+
 export function QuranContext({ children }) {
   const navigate = useNavigate();
-  // const { selectedLanguage } = useLanguage();
+
   const [allSurahList, setAllSurahList] = useState([]);
-  const [supportedLanguages, setSupportedLanguegs] = useState([]);
+  const [supportedLanguages, setSupportedLanguages] = useState([]);
   const [availableEditions, setAvailableEditions] = useState([]);
 
-  // const [getSupportedLanguages] = useQuranSupportedLanguages(selectedLanguage);
-
-  function handleSetAllSurahs(allSurahs) {
+  const handleSetAllSurahs = useCallback((allSurahs) => {
     setAllSurahList(allSurahs);
-  }
-  function handleSurahClick(clickedSurah) {
-    navigate(`surah/${clickedSurah.number}`);
-  }
-  function handleSupportedLangueges(languages) {
-    setSupportedLanguegs(languages);
-  }
-  function handleSupportedEditions(editions) {
+  }, []);
+
+  const handleSurahClick = useCallback(
+    (clickedSurah) => {
+      if (!clickedSurah?.number) return;
+      navigate(`surah/${clickedSurah.number}`);
+    },
+    [navigate]
+  );
+
+  const handleSupportedLanguages = useCallback((languages) => {
+    setSupportedLanguages(languages);
+  }, []);
+
+  const handleSupportedEditions = useCallback((editions) => {
     setAvailableEditions(editions);
-  }
-  function getSurahByNumber(number) {
-    const surah = allSurahList.find((item) => item.number === number);
+  }, []);
 
-    return surah;
-  }
-  // useEffect(() => {
-  //   async function f() {
-  //     const supportedLang = await getSupportedLanguages();
-  //     const supportedEdi = await getSupportedLanguages(selectedLanguage);
+  const getSurahByNumber = useCallback(
+    (number) => {
+      if (typeof number !== "number") return null;
+      return allSurahList.find((item) => item.number === number) || null;
+    },
+    [allSurahList]
+  );
 
-  //     handleSupportedEditions(supportedEdi);
-  //     handleSupportedLangueges(supportedLang);
-  //   }
-  //   f();
-  // }, [selectedLanguage]);
+  const contextValue = useMemo(
+    () => ({
+      allSurahList,
+      supportedLanguages,
+      availableEditions,
+      handleSetAllSurahs,
+      handleSurahClick,
+      handleSupportedLanguages,
+      handleSupportedEditions,
+      getSurahByNumber
+    }),
+    [
+      allSurahList,
+      supportedLanguages,
+      availableEditions,
+      handleSetAllSurahs,
+      handleSurahClick,
+      handleSupportedLanguages,
+      handleSupportedEditions,
+      getSurahByNumber
+    ]
+  );
+
   return (
-    <quranContext.Provider
-      value={{
-        handleSetAllSurahs,
-        handleSurahClick,
-        getSurahByNumber,
-        handleSupportedLangueges,
-        handleSupportedEditions,
-        allSurahList,
-        supportedLanguages,
-        availableEditions
-      }}
-    >
+    <quranContext.Provider value={contextValue}>
       {children}
     </quranContext.Provider>
   );
 }
+
 export default { quranContext, QuranContext };

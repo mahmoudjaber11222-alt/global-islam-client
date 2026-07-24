@@ -1,3 +1,161 @@
+import { useMemo } from "react";
+import { useTheme } from "../../context/ThemeProvider";
+const generateThemes = (colors, isDark) => ({
+  emerald: {
+    item: {
+      backgroundColor: isDark ? `${colors.surface}80` : `${colors.surface}90`,
+      borderColor: isDark ? `${colors.success}30` : `${colors.success}20`,
+      color: colors.primary
+    },
+    itemHover: {
+      backgroundColor: isDark ? `${colors.success}15` : `${colors.success}10`,
+      borderColor: isDark ? `${colors.success}50` : `${colors.success}40`
+    },
+    active: {
+      background: `linear-gradient(135deg, ${colors.success}, ${colors.successText})`,
+      color: isDark ? colors.background : colors.surface,
+      borderColor: colors.success
+    },
+    dot: colors.success
+  },
+  slate: {
+    item: {
+      backgroundColor: isDark ? `${colors.surface}80` : `${colors.surface}90`,
+      borderColor: colors.border,
+      color: colors.primary
+    },
+    itemHover: {
+      backgroundColor: colors.surface2,
+      borderColor: colors.border2
+    },
+    active: {
+      background: `linear-gradient(135deg, ${colors.surface2}, ${colors.surface})`,
+      color: colors.primary,
+      borderColor: colors.border2
+    },
+    dot: colors.quaternary
+  },
+  ocean: {
+    item: {
+      backgroundColor: isDark ? `${colors.surface}80` : `${colors.surface}90`,
+      borderColor: isDark ? `${colors.accent}30` : `${colors.accent}20`,
+      color: colors.primary
+    },
+    itemHover: {
+      backgroundColor: isDark ? `${colors.accent}15` : `${colors.accent}10`,
+      borderColor: isDark ? `${colors.accent}50` : `${colors.accent}40`
+    },
+    active: {
+      background: `linear-gradient(135deg, ${colors.accent}, ${colors.accentMuted})`,
+      color: isDark ? colors.background : colors.surface,
+      borderColor: colors.accent
+    },
+    dot: colors.accent
+  },
+  sunset: {
+    item: {
+      backgroundColor: isDark ? `${colors.surface}80` : `${colors.surface}90`,
+      borderColor: isDark ? `${colors.error}30` : `${colors.error}20`,
+      color: colors.primary
+    },
+    itemHover: {
+      backgroundColor: isDark ? `${colors.error}15` : `${colors.error}10`,
+      borderColor: isDark ? `${colors.error}50` : `${colors.error}40`
+    },
+    active: {
+      background: `linear-gradient(135deg, ${colors.error}, ${colors.errorMuted})`,
+      color: isDark ? colors.background : colors.surface,
+      borderColor: colors.error
+    },
+    dot: colors.error
+  },
+  indigo: {
+    item: {
+      backgroundColor: isDark ? `${colors.surface}80` : `${colors.surface}90`,
+      borderColor: isDark ? "#6366f130" : "#6366f120",
+      color: colors.primary
+    },
+    itemHover: {
+      backgroundColor: isDark ? "#6366f115" : "#6366f110",
+      borderColor: isDark ? "#6366f150" : "#6366f140"
+    },
+    active: {
+      background: "linear-gradient(135deg, #6366f1, #818cf8)",
+      color: "#ffffff",
+      borderColor: "#6366f1"
+    },
+    dot: "#6366f1"
+  },
+  violet: {
+    item: {
+      backgroundColor: isDark ? `${colors.surface}80` : `${colors.surface}90`,
+      borderColor: isDark ? "#8b5cf630" : "#8b5cf620",
+      color: colors.primary
+    },
+    itemHover: {
+      backgroundColor: isDark ? "#8b5cf615" : "#8b5cf610",
+      borderColor: isDark ? "#8b5cf650" : "#8b5cf640"
+    },
+    active: {
+      background: "linear-gradient(135deg, #8b5cf6, #a78bfa)",
+      color: "#ffffff",
+      borderColor: "#8b5cf6"
+    },
+    dot: "#8b5cf6"
+  },
+  teal: {
+    item: {
+      backgroundColor: isDark ? `${colors.surface}80` : `${colors.surface}90`,
+      borderColor: isDark ? "#14b8a630" : "#14b8a620",
+      color: colors.primary
+    },
+    itemHover: {
+      backgroundColor: isDark ? "#14b8a615" : "#14b8a610",
+      borderColor: isDark ? "#14b8a650" : "#14b8a640"
+    },
+    active: {
+      background: "linear-gradient(135deg, #14b8a6, #2dd4bf)",
+      color: "#ffffff",
+      borderColor: "#14b8a6"
+    },
+    dot: "#14b8a6"
+  },
+  amber: {
+    item: {
+      backgroundColor: isDark ? `${colors.surface}80` : `${colors.surface}90`,
+      borderColor: isDark ? `${colors.accent}30` : `${colors.accent}20`,
+      color: colors.primary
+    },
+    itemHover: {
+      backgroundColor: isDark ? `${colors.accent}15` : `${colors.accent}10`,
+      borderColor: isDark ? `${colors.accent}50` : `${colors.accent}40`
+    },
+    active: {
+      background: `linear-gradient(135deg, ${colors.accent}, ${colors.accentMuted})`,
+      color: isDark ? colors.background : colors.surface,
+      borderColor: colors.accent
+    },
+    dot: colors.accent
+  },
+  midnight: {
+    item: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      color: colors.primary
+    },
+    itemHover: {
+      backgroundColor: colors.surface2,
+      borderColor: colors.border2
+    },
+    active: {
+      background: `linear-gradient(135deg, ${colors.surface2}, ${colors.surface})`,
+      color: colors.primary,
+      borderColor: colors.border2
+    },
+    dot: colors.quaternary
+  }
+});
+
 const THEMES = {
   emerald: {
     base: `
@@ -183,36 +341,65 @@ export default function CategoryItem({
   _key,
   isActive,
   handleSelect,
-  theme: t,
+  theme: themeKey,
   label,
   Icon
 }) {
-  const th = THEMES[t] || THEMES.emerald;
-
+  const { colors, isDark } = useTheme();
+  const themes = useMemo(
+    () => generateThemes(colors, isDark),
+    [colors, isDark]
+  );
+  const th = themes[themeKey] || themes.emerald;
   const active = isActive || isAllActive;
 
   return (
     <button
       key={_key}
       onClick={() => handleSelect(_key)}
-      className={`cursor-pointer
-        flex items-center gap-2 px-3 py-2 rounded-full border
-        transition-all duration-200 shrink-0
-        text-sm font-medium focus:outline-none focus:ring-2
-        ${active ? th.active : th.item}
-      `}
+      className="cursor-pointer flex items-center gap-2 px-3 py-2 rounded-full border transition-all duration-200 shrink-0 text-sm font-medium focus:outline-none focus:ring-2"
+      style={{
+        ...(active ? th.active : th.item),
+        focusRing: th.dot
+      }}
+      onMouseEnter={(e) => {
+        if (!active) {
+          Object.assign(e.currentTarget.style, th.itemHover);
+        }
+      }}
+      onMouseLeave={(e) => {
+        if (!active) {
+          Object.assign(e.currentTarget.style, th.item);
+        }
+      }}
     >
-      {Icon && <Icon className="w-4 h-4" />}
+      {Icon && (
+        <Icon
+          className="w-4 h-4"
+          style={{ color: active ? undefined : th.dot }}
+        />
+      )}
       {label}
 
       <div className="ml-1 flex items-center justify-center">
         <div
-          className={`
-            w-3.5 h-3.5 rounded-full border flex items-center justify-center
-            ${active ? th.radio : "border-gray-300"}
-          `}
+          className="w-3.5 h-3.5 rounded-full border flex items-center justify-center"
+          style={{
+            borderColor: active
+              ? isDark
+                ? colors.primary
+                : colors.surface
+              : colors.border
+          }}
         >
-          {active && <div className={`w-2 h-2 rounded-full ${th.dot}`} />}
+          {active && (
+            <div
+              className="w-2 h-2 rounded-full"
+              style={{
+                backgroundColor: isDark ? colors.primary : colors.surface
+              }}
+            />
+          )}
         </div>
       </div>
     </button>

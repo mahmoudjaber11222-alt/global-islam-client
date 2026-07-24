@@ -1,77 +1,5 @@
-function SectionTitle({
-  title = "",
-  subtitle = "",
-  align = "left", // "left" | "center" | "right"
-  theme = "white", // "white" | "dark" | "muted" | "custom"
-  custom = { title: "", subtitle: "" }
-}) {
-  const THEMES = {
-    white: {
-      title: "text-gray-900",
-      subtitle: "text-gray-500"
-    },
-    dark: {
-      title: "text-gray-100",
-      subtitle: "text-gray-400"
-    },
-    muted: {
-      title: "text-gray-800",
-      subtitle: "text-gray-600"
-    },
-    custom: {
-      title: custom.title,
-      subtitle: custom.subtitle
-    }
-  };
+import { useTheme } from "../../context/ThemeProvider";
 
-  const ALIGN = {
-    left: "items-start text-left",
-    center: "items-center text-center",
-    right: "items-end text-right"
-  };
-
-  const t = THEMES[theme];
-
-  return (
-    <div
-      className={`
-        w-full flex flex-col gap-2
-        ${ALIGN[align]}
-    `}
-    >
-      {/* 🔥 BIG TITLE */}
-      {title && (
-        <h2
-          className={`
-            
-            font-semibold tracking-tight
-            leading-tight
-          ${!custom?.title ? "text-2xl sm:text-3xl  md:text-4xl lg:text-5xl" : custom.title}  
-            ${t.title}
-          `}
-        >
-          {title}
-        </h2>
-      )}
-
-      {/* Subtitle */}
-      {subtitle && (
-        <p
-          className={`
-            leading-relaxed
-          ${!custom?.subtitle ? "text-sm sm:text-base md:text-lg" : ""}
-            max-w-2xl
-            ${t.subtitle}
-          `}
-        >
-          {subtitle}
-        </p>
-      )}
-    </div>
-  );
-}
-
-export default SectionTitle;
 /**
  * SectionTitle Component
  * ----------------------
@@ -83,7 +11,7 @@ export default SectionTitle;
  * - Large responsive typography for strong visual hierarchy
  * - Optional subtitle for contextual description
  * - Alignment control (left, center, right)
- * - Built-in theme system (white, dark, muted, custom)
+ * - Built-in theme system (auto, dark, light, muted, custom)
  * - Fully customizable colors via `custom` prop
  * - Eye-friendly spacing and typography scaling
  *
@@ -103,14 +31,15 @@ export default SectionTitle;
  *
  * Default: "left"
  *
- * @param {"white"|"dark"|"muted"|"custom"} theme
+ * @param {"auto"|"dark"|"light"|"muted"|"custom"} theme
  * Visual theme of the component.
- * - white → clean light UI
- * - dark → dark mode UI
+ * - auto → follows system theme (uses your Colors object)
+ * - dark → forces dark colors
+ * - light → forces light colors
  * - muted → soft neutral tones
  * - custom → fully user-defined styling via `custom`
  *
- * Default: "white"
+ * Default: "auto"
  *
  * @param {Object} custom
  * Custom theme overrides (used only when theme="custom").
@@ -137,6 +66,95 @@ export default SectionTitle;
  *   title="Hadith Collection"
  *   subtitle="Browse authentic narrations with structured metadata"
  *   align="left"
- *   theme="dark"
  * />
  */
+
+function SectionTitle({
+  title = "",
+  subtitle = "",
+  align = "left",
+  theme = "auto",
+  custom = { title: "", subtitle: "" },
+}) {
+  const { colors, isDark } = useTheme();
+
+  const ALIGN = {
+    left: "items-start text-left",
+    center: "items-center text-center",
+    right: "items-end text-right",
+  };
+
+  // Resolve colors based on theme prop
+  const getColors = () => {
+    switch (theme) {
+      case "dark":
+        return {
+          title: colors.primary,
+          subtitle: colors.tertiary,
+        };
+      case "light":
+        return {
+          title: isDark ? colors.primary : "#0c0c12",
+          subtitle: isDark ? colors.tertiary : "#6a6a78",
+        };
+      case "muted":
+        return {
+          title: colors.secondary,
+          subtitle: colors.quaternary,
+        };
+      case "custom":
+        return null; // handled below
+      case "auto":
+      default:
+        return {
+          title: colors.primary,
+          subtitle: colors.tertiary,
+        };
+    }
+  };
+
+  const resolvedColors = getColors();
+  const isCustom = theme === "custom";
+
+  return (
+    <div className={`w-full flex flex-col gap-2 ${ALIGN[align]}`}>
+      {/* Title */}
+      {title && (
+        <h2
+          className={`
+            font-semibold tracking-tight leading-tight
+            ${!custom?.title ? "text-2xl sm:text-3xl md:text-4xl lg:text-5xl" : custom.title}
+            ${isCustom ? custom.title : ""}
+          `}
+          style={
+            !isCustom && resolvedColors
+              ? { color: resolvedColors.title }
+              : undefined
+          }
+        >
+          {title}
+        </h2>
+      )}
+
+      {/* Subtitle */}
+      {subtitle && (
+        <p
+          className={`
+            leading-relaxed max-w-2xl
+            ${!custom?.subtitle ? "text-sm sm:text-base md:text-lg" : ""}
+            ${isCustom ? custom.subtitle : ""}
+          `}
+          style={
+            !isCustom && resolvedColors
+              ? { color: resolvedColors.subtitle }
+              : undefined
+          }
+        >
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default SectionTitle;

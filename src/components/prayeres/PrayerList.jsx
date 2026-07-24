@@ -1,24 +1,92 @@
+import { useTheme } from "../../context/ThemeProvider";
+import { useMemo } from "react";
+
 function PrayerList({
   prayers = [],
-
   className = "",
-
   nextPrayerKey = "fajr",
   timezone,
-  methodName,
+  methodName
 }) {
+  const { colors, isDark } = useTheme();
+
+  // Theme-aware styles
+  const containerStyle = useMemo(
+    () => ({
+      backgroundColor: isDark ? `${colors.surface}60` : `${colors.surface}80`,
+      border: isDark ? `${colors.border}30` : `${colors.border}50`,
+      backdropFilter: "blur(24px)",
+      boxShadow: isDark
+        ? `0 2px 10px ${colors.surface}20`
+        : `0 2px 10px ${colors.quaternary}08`
+    }),
+    [colors, isDark]
+  );
+
+  const getItemStyle = (isNext) => ({
+    backgroundColor: isNext
+      ? isDark
+        ? `${colors.success}15`
+        : `${colors.success}10`
+      : isDark
+        ? `${colors.surface}40`
+        : `${colors.surface}60`,
+    border: `1px solid ${
+      isNext
+        ? isDark
+          ? `${colors.success}40`
+          : `${colors.success}30`
+        : isDark
+          ? `${colors.border}30`
+          : `${colors.border}50`
+    }`
+  });
+
+  const getItemHoverStyle = (isNext) => ({
+    backgroundColor: isNext
+      ? isDark
+        ? `${colors.success}20`
+        : `${colors.success}15`
+      : isDark
+        ? `${colors.surface2}60`
+        : `${colors.surface2}80`,
+    boxShadow: `0 2px 8px ${colors.surface}20`,
+    transform: "translateY(-2px)"
+  });
+
+  const getTimeBadgeStyle = (isNext) => ({
+    backgroundColor: isNext
+      ? colors.success
+      : isDark
+        ? colors.surface2
+        : colors.surface2,
+    color: isNext
+      ? isDark
+        ? colors.background
+        : colors.surface
+      : colors.secondary
+  });
+
+  const metaContainerStyle = {
+    backgroundColor: isDark ? `${colors.surface}40` : `${colors.surface}60`,
+    border: isDark ? `${colors.border}30` : `${colors.border}50`,
+    backdropFilter: "blur(24px)"
+  };
+
+  const methodBadgeStyle = {
+    backgroundColor: isDark ? `${colors.surface2}60` : `${colors.surface2}80`,
+    color: colors.secondary
+  };
+
+  const timezoneBadgeStyle = {
+    backgroundColor: isDark ? `${colors.accent}15` : `${colors.accent}10`,
+    color: colors.accent
+  };
+
   return (
     <section
-      className={`
-        w-full rounded-3xl
-        border border-green-100/40
-        bg-gradient-to-b from-green-50/50 to-white
-        dark:from-neutral-900 dark:to-neutral-950
-        backdrop-blur-2xl
-        shadow-sm shadow-green-100/10
-        p-4 sm:p-6
-        ${className}
-      `}
+      className={`w-full rounded-3xl p-4 sm:p-6 ${className}`}
+      style={containerStyle}
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-4 mb-6">
@@ -38,38 +106,30 @@ function PrayerList({
           return (
             <div
               key={index}
-              className={`
-                group relative
-                flex items-center justify-between
-                rounded-2xl border
-                px-4 py-3
-                transition-all duration-300
-                hover:shadow-sm hover:-translate-y-0.5
-
-                ${
-                  isNext
-                    ? "border-green-800 bg-green-50/60 dark:bg-neutral-800/40"
-                    : "border-slate-200/50 bg-white/70 dark:bg-neutral-900/40"
-                }
-              `}
+              className="group relative flex items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300"
+              style={getItemStyle(isNext)}
+              onMouseEnter={(e) => {
+                Object.assign(e.currentTarget.style, getItemHoverStyle(isNext));
+              }}
+              onMouseLeave={(e) => {
+                Object.assign(e.currentTarget.style, getItemStyle(isNext));
+              }}
             >
               {/* Left */}
               <div className="flex items-center gap-3 min-w-0">
                 <div className="min-w-0">
                   <h3
-                    className={`
-                       tracking-wide truncate
-                      ${
-                        isNext
-                          ? "text-green-700 dark:text-green-200"
-                          : "text-slate-700 dark:text-white"
-                      }
-                    `}
+                    className="tracking-wide truncate font-medium"
+                    style={{
+                      color: isNext ? colors.successText : colors.primary
+                    }}
                   >
                     {prayer.label}
                   </h3>
-
-                  <p className="text-xs font-light text-slate-400 mt-0.5 truncate">
+                  <p
+                    className="text-xs font-light mt-0.5 truncate"
+                    style={{ color: colors.tertiary }}
+                  >
                     {prayer?.value}
                   </p>
                 </div>
@@ -77,47 +137,26 @@ function PrayerList({
 
               {/* Time */}
               <div
-                className={`
-                  rounded-xl px-3 py-2
-                  text-sm font-light
-                  whitespace-nowrap
-                  ${
-                    isNext
-                      ? "bg-green-400 text-white"
-                      : "bg-slate-100 text-slate-600 dark:bg-neutral-800 dark:text-slate-300"
-                  }
-                `}
+                className="rounded-xl px-3 py-2 text-sm font-light whitespace-nowrap transition-all duration-200"
+                style={getTimeBadgeStyle(isNext)}
               >
                 {prayer.time}
               </div>
             </div>
           );
         })}
+
+        {/* Meta Info */}
         <div className="w-full flex flex-col items-center justify-center gap-3 mt-6">
           {(methodName || timezone) && (
             <div
-              className="
-        flex flex-wrap items-center justify-center
-        gap-2 sm:gap-3
-        px-4 py-2
-        rounded-2xl
-        bg-white/40 dark:bg-neutral-900/40
-        backdrop-blur-xl
-        border border-slate-200/40 dark:border-neutral-800/40
-        shadow-sm
-      "
+              className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-2xl shadow-sm"
+              style={metaContainerStyle}
             >
               {methodName && (
                 <span
-                  className="
-            flex items-center gap-2
-            text-xs sm:text-sm
-            font-light
-            px-3 py-1.5
-            rounded-full
-            bg-slate-100/70 dark:bg-neutral-800/60
-            text-slate-700 dark:text-slate-200
-          "
+                  className="flex items-center gap-2 text-xs sm:text-sm font-light px-3 py-1.5 rounded-full"
+                  style={methodBadgeStyle}
                 >
                   📖 {methodName}
                 </span>
@@ -125,15 +164,8 @@ function PrayerList({
 
               {timezone && (
                 <span
-                  className="
-            flex items-center gap-2
-            text-xs sm:text-sm
-            font-light
-            px-3 py-1.5
-            rounded-full
-            bg-amber-100/40 dark:bg-neutral-800/60
-            text-amber-700 dark:text-amber-200
-          "
+                  className="flex items-center gap-2 text-xs sm:text-sm font-light px-3 py-1.5 rounded-full"
+                  style={timezoneBadgeStyle}
                 >
                   🌍 {timezone}
                 </span>

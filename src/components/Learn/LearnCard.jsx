@@ -2,7 +2,7 @@ import { Badge } from "lucide-react";
 import { Link } from "react-router";
 import { translateText } from "../../service/translation";
 import { useEffect, useState } from "react";
-
+import { useTheme } from "../../context/ThemeProvider";
 export default function LearnCard({
   placeholder,
   card,
@@ -13,6 +13,8 @@ export default function LearnCard({
     title: "",
     content: ""
   });
+  const { colors, isDark } = useTheme();
+
   useEffect(() => {
     async function seTr() {
       const title = await translateText(card.title, {
@@ -31,6 +33,7 @@ export default function LearnCard({
       setTranslatedData({ title: card?.title, content: card?.content });
     }
   }, [selectedLanguage, card.content, card.title, needTr]);
+
   return (
     <Link
       to={
@@ -39,10 +42,23 @@ export default function LearnCard({
           : card.link
       }
       key={card.id}
-      className="group flex flex-col overflow-hidden rounded-lg border bg-white shadow-sm transition hover:shadow-md hover:-translate-y-1 md:w-80 w-full"
+      className="group flex flex-col overflow-hidden rounded-lg border shadow-sm transition hover:shadow-md hover:-translate-y-1 md:w-80 w-full"
+      style={{
+        backgroundColor: colors.surface,
+        borderColor: colors.border
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = colors.border2;
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = colors.border;
+      }}
     >
       {/* Image */}
-      <div className="h-40 w-full overflow-hidden bg-gray-100">
+      <div
+        className="h-40 w-full overflow-hidden"
+        style={{ backgroundColor: colors.surface2 }}
+      >
         <img
           src={card?.thumbnail || card?.img_url || placeholder}
           alt={card?.title}
@@ -52,17 +68,13 @@ export default function LearnCard({
 
       {/* Content */}
       <div className="flex flex-col p-4 flex-1">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 className="text-lg font-semibold" style={{ color: colors.primary }}>
           {needTr ? translatedData?.title : card?.title}
         </h3>
 
-        <p className="text-sm text-gray-600 mt-1 flex-1">
+        <p className="text-sm mt-1 flex-1" style={{ color: colors.tertiary }}>
           {needTr ? translatedData?.content : card?.content}
         </p>
-
-        {/* <div className="mt-4">
-          <Badge value={card?.type || card?.level} label="Level" />
-        </div> */}
       </div>
     </Link>
   );

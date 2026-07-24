@@ -9,22 +9,74 @@ import useLanguage from "../../hooks/useLanguage";
 import useInput from "../../hooks/useInput";
 import logo from "../../assets/logo.svg";
 import { useEffect } from "react";
-import StyledBackground from "../../components/StyledBackground";
+import { useTheme } from "../../context/ThemeProvider";
+
+// Creative color palettes independent of theme.js
+const creativeColors = {
+  dark: {
+    // Deep midnight with electric accents
+    pageBg: "#0a0e1a",
+    cardBg: "#121829",
+    cardBorder: "#1e2a4a",
+    cardGlow: "0 0 40px rgba(99,102,241,0.15)",
+    title: "#e2e8ff",
+    subtitle: "#7b8cb3",
+    inputBorder: "#1e2a4a",
+    inputBorderFocus: "#6366f1",
+    inputRing: "rgba(99,102,241,0.25)",
+    icon: "#4f5d87",
+    inputText: "#c7d2fe",
+    placeholder: "#4f5d87",
+    buttonBg: "#6366f1",
+    buttonHover: "#818cf8",
+    buttonText: "#ffffff",
+    errorBg: "rgba(239,68,68,0.08)",
+    errorBorder: "rgba(239,68,68,0.25)"
+  },
+  light: {
+    // Warm cream with coral accents
+    pageBg: "#faf6f1",
+    cardBg: "#ffffff",
+    cardBorder: "#e8ddd0",
+    cardGlow: "0 4px 24px rgba(251,146,60,0.08)",
+    title: "#2d1f14",
+    subtitle: "#8c7b6b",
+    inputBorder: "#e8ddd0",
+    inputBorderFocus: "#fb923c",
+    inputRing: "rgba(251,146,60,0.2)",
+    icon: "#b8a99a",
+    inputText: "#4a3f35",
+    placeholder: "#b8a99a",
+    buttonBg: "#ea580c",
+    buttonHover: "#f97316",
+    buttonText: "#ffffff",
+    errorBg: "rgba(239,68,68,0.06)",
+    errorBorder: "rgba(239,68,68,0.2)"
+  }
+};
 
 function SignIn() {
   const { values, handleres, loaderes, error } = useSignIn();
   const { languages, handleLanguage, selectedLanguage } = useLanguage();
   const [value, handleChange] = useInput("");
+  const { isDark } = useTheme();
+
+  const c = creativeColors[isDark ? "dark" : "light"];
 
   function handleLanguageChange(e) {
     handleChange(e);
     handleLanguage(e.target.value);
   }
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
   return (
-    <div className="min-h-screen bg-black/10">
+    <div
+      className="min-h-screen transition-colors duration-500"
+      style={{ backgroundColor: c.pageBg }}
+    >
       {/* Navbar */}
       <div className="w-full">
         <Navbar
@@ -39,7 +91,7 @@ function SignIn() {
             <SelectInput
               data={languages.map((item) => ({
                 key: item.code,
-                label: item.name,
+                label: item.name
               }))}
               value={value}
               theme="subtle"
@@ -52,60 +104,123 @@ function SignIn() {
 
       {/* Content */}
       <div className="flex min-h-[calc(100vh-80px)] items-center justify-center px-4">
-        <div className="w-full max-w-md bg-white/80 rounded-xl shadow-md p-6">
+        <div
+          className="w-full max-w-md rounded-2xl p-8 transition-all duration-500"
+          style={{
+            backgroundColor: c.cardBg,
+            border: `1px solid ${c.cardBorder}`,
+            boxShadow: c.cardGlow
+          }}
+        >
           {/* Header */}
-          <div className="mb-6 text-center">
-            <h1 className="text-2xl font-bold text-gray-800">Sign In</h1>
-            <p className="text-gray-500 text-sm mt-1">
-              Enter your credentials to access your account
+          <div className="mb-8 text-center">
+            <h1
+              className="text-3xl font-bold tracking-tight"
+              style={{ color: c.title }}
+            >
+              Welcome Back
+            </h1>
+            <p className="text-sm mt-2" style={{ color: c.subtitle }}>
+              Sign in to access dashboard
             </p>
           </div>
 
           {/* Inputs */}
-          <div className="space-y-4 mb-6">
+          <div className="space-y-4 mb-8">
             {error.error && (
-              <Toast
-                allowClose={false}
-                theme="error"
-                title="Wrong Credentials"
-                msg={error.error}
-              />
+              <div
+                className="rounded-xl p-4 border"
+                style={{
+                  backgroundColor: c.errorBg,
+                  borderColor: c.errorBorder
+                }}
+              >
+                <Toast
+                  allowClose={false}
+                  theme="error"
+                  title="Wrong Credentials"
+                  msg={error.error}
+                />
+              </div>
             )}
 
             {/* Username */}
-            <div className="flex items-center border rounded-lg px-3 py-2 focus-within:ring-1 focus-within:ring-blue-400">
-              <MdOutlineEmail className="text-gray-400 mr-2 text-lg" />
+            <div
+              className="flex items-center rounded-xl px-4 py-3 transition-all duration-200"
+              style={{ border: `1.5px solid ${c.inputBorder}` }}
+            >
+              <MdOutlineEmail
+                className="mr-3 text-lg"
+                style={{ color: c.icon }}
+              />
               <input
-                className="w-full outline-none text-sm"
+                className="w-full outline-none text-sm bg-transparent"
+                style={{ color: c.inputText }}
                 onChange={handleres.handleEmailValueChange}
                 placeholder="Username"
                 value={values.emialValue}
+                onFocus={(e) => {
+                  e.currentTarget.parentElement.style.borderColor =
+                    c.inputBorderFocus;
+                  e.currentTarget.parentElement.style.boxShadow = `0 0 0 4px ${c.inputRing}`;
+                }}
+                onBlur={(e) => {
+                  e.currentTarget.parentElement.style.borderColor =
+                    c.inputBorder;
+                  e.currentTarget.parentElement.style.boxShadow = "none";
+                }}
               />
             </div>
 
             {/* Password */}
-            <div className="flex items-center border rounded-lg px-3 py-2 focus-within:ring-1 focus-within:ring-blue-400">
-              <FiLock className="text-gray-400 mr-2 text-lg" />
+            <div
+              className="flex items-center rounded-xl px-4 py-3 transition-all duration-200"
+              style={{ border: `1.5px solid ${c.inputBorder}` }}
+            >
+              <FiLock className="mr-3 text-lg" style={{ color: c.icon }} />
               <input
                 type="password"
-                className="w-full outline-none text-sm"
+                className="w-full outline-none text-sm bg-transparent"
+                style={{ color: c.inputText }}
                 onChange={handleres.handlePasswordValueChange}
                 placeholder="Password"
                 value={values.passwordValue}
+                onFocus={(e) => {
+                  e.currentTarget.parentElement.style.borderColor =
+                    c.inputBorderFocus;
+                  e.currentTarget.parentElement.style.boxShadow = `0 0 0 4px ${c.inputRing}`;
+                }}
+                onBlur={(e) => {
+                  e.currentTarget.parentElement.style.borderColor =
+                    c.inputBorder;
+                  e.currentTarget.parentElement.style.boxShadow = "none";
+                }}
               />
             </div>
           </div>
 
           {/* Button */}
-          <Button
+          <button
             disabled={loaderes.loading}
             onClick={handleres.handleSignIn}
-            fullWidth
-            size="md"
-            theme="primary"
+            className="w-full py-3.5 rounded-xl font-semibold text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{
+              backgroundColor: c.buttonBg,
+              color: c.buttonText
+            }}
+            onMouseEnter={(e) => {
+              if (!loaderes.loading)
+                e.currentTarget.style.backgroundColor = c.buttonHover;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = c.buttonBg;
+            }}
           >
-            Sign In
-          </Button>
+            {loaderes.loading ? "Signing in..." : "Sign In"}
+          </button>
+
+          {/* Footer link */}
+          <div className="mt-6 text-center"></div>
         </div>
       </div>
     </div>

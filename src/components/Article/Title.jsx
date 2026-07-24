@@ -1,4 +1,7 @@
+import { useTheme } from "../../context/ThemeProvider";
 function Title({ dir = "rtl", title, subtitle }) {
+  const { colors, isDark } = useTheme();
+
   return (
     <div dir={dir} className="max-w-3xl mx-auto px-4 py-8 text-center">
       {/* Title */}
@@ -9,21 +12,26 @@ function Title({ dir = "rtl", title, subtitle }) {
           font-extrabold
           leading-tight
           tracking-tight
-          bg-gradient-to-r from-gray-900 via-gray-800 to-gray-600
           bg-clip-text text-transparent
           relative inline-block
         `}
+        style={{
+          backgroundImage: isDark
+            ? `linear-gradient(to right, ${colors.primary}, ${colors.secondary}, ${colors.tertiary})`
+            : `linear-gradient(to right, ${colors.primary}, ${colors.secondary}, ${colors.quaternary})`
+        }}
       >
         {title}
 
         {/* Accent underline */}
         <span
           className={`
-            absolute -bottom-2 h-1 w-16
-            bg-gradient-to-r from-indigo-500 to-purple-500
-            rounded-full
+            absolute -bottom-2 h-1 w-16 rounded-full
             ${dir === "rtl" ? "right-1/2 translate-x-1/2" : "left-1/2 -translate-x-1/2"}
           `}
+          style={{
+            background: `linear-gradient(to right, ${colors.accent}, ${colors.accentMuted})`
+          }}
         />
       </h1>
 
@@ -32,12 +40,12 @@ function Title({ dir = "rtl", title, subtitle }) {
         <p
           className={`
             mt-6
-            text-gray-600
             text-sm sm:text-base md:text-lg
             leading-relaxed
             max-w-2xl mx-auto
             ${dir === "rtl" ? "font-sub" : "font-en"}
           `}
+          style={{ color: colors.tertiary }}
         >
           {subtitle}
         </p>

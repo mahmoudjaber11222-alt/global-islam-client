@@ -12,22 +12,30 @@ import useArticle from "../../hooks/useArticle";
 import Loader from "../../components/common/Loader";
 import useLanguage from "../../hooks/useLanguage";
 import { useEffect } from "react";
-
+import { useTheme } from "../../context/ThemeProvider";
 function Article() {
   const { selectedLanguage } = useLanguage();
   const { id } = useParams();
   const [_, loading, img, article, resources] = useArticle(
     selectedLanguage,
     id,
-    "articles_translations",
+    "articles_translations"
   );
   const dir = selectedLanguage === "ar" ? "rtl" : "ltr";
+  const { colors } = useTheme();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
   if (loading) return <Loader />;
+
   return (
-    <div dir={dir} className="py-6 mx-auto max-w-5xl w-full h-full relative">
+    <div
+      dir={dir}
+      className="py-6 mx-auto max-w-5xl w-full h-full relative"
+      style={{ backgroundColor: colors.background }}
+    >
       <BgImage src={img} />
       <div className="mt-6">
         <Title title={article?.title} />
@@ -50,7 +58,7 @@ function Article() {
         })}
       </ContentContainer>
 
-      <ResourcesBox>
+      <ResourcesBox title="">
         {resources?.map((res) => {
           return <ResourcesItem url={res} key={res} dir={dir} />;
         })}

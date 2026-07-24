@@ -1,4 +1,7 @@
+import { useTheme } from "../../context/ThemeProvider";
 function ResourcesBox({ title = "المصادر", children, dir = "rtl" }) {
+  const { colors, isDark } = useTheme();
+
   return (
     <section
       dir={dir}
@@ -6,15 +9,28 @@ function ResourcesBox({ title = "المصادر", children, dir = "rtl" }) {
     >
       <div
         className="
-          bg-gray-50/70
           backdrop-blur-sm
-          border border-gray-100
           rounded-2xl
           p-5 sm:p-6 md:p-8
           shadow-sm
+          transition-all duration-300
         "
+        style={{
+          backgroundColor: isDark
+            ? `${colors.surface}70`
+            : `${colors.surface2}90`,
+          border: `1px solid ${colors.border}`
+        }}
       >
         {/* Header */}
+        {title && (
+          <h3
+            className="text-lg font-semibold mb-4"
+            style={{ color: colors.primary }}
+          >
+            {title}
+          </h3>
+        )}
 
         {/* Content: clean vertical list */}
         <div className="gap-3 overflow-auto">{children}</div>

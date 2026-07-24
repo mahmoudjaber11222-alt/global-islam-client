@@ -15,19 +15,17 @@ import useInput from "../hooks/useInput";
 import { motion } from "framer-motion";
 import BaseFooter from "./Footer";
 import OtherQuestions from "../components/Compare Religions/OtherQuestions";
-
+import { useTheme } from "../context/ThemeProvider";
 const fadeUp = {
   hidden: {
     opacity: 0,
     y: 24,
     filter: "blur(8px)"
   },
-
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-
     transition: {
       duration: 0.7,
       delay,
@@ -38,19 +36,33 @@ const fadeUp = {
 
 export default function CompareR({ heroImage }) {
   const [openedQuestion, setOpenedQuestion] = useState("q1");
-
   const { translatedText: data } = useStaticText();
   const coreQuestions = Object.values(data?.compareRelg?.core || {});
-
   const { languages, handleLanguage, selectedLanguage } = useLanguage();
   const [value, handleChange] = useInput("");
+  const { colors, isDark } = useTheme();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
   function handleLanguageChange(e) {
     handleChange(e);
     handleLanguage(e.target.value);
   }
+
+  // Cinematic dark theme colors (this page is always dark-themed visually)
+  // But we adapt accent colors from the theme
+  const accentCyan = isDark ? "#5a9fd4" : "#3a8fc4";
+  const accentPurple = isDark ? "#8b7fd4" : "#7a6ec4";
+  const accentAmber = isDark ? "#d4a853" : "#b8860b";
+  const accentEmerald = isDark ? "#5a9a5a" : "#2e7d32";
+  const glowCyan = isDark ? "rgba(90,159,212,0.10)" : "rgba(58,143,196,0.08)";
+  const glowPurple = isDark
+    ? "rgba(139,127,212,0.10)"
+    : "rgba(122,110,196,0.08)";
+  const glowBlue = isDark ? "rgba(90,159,212,0.10)" : "rgba(58,143,196,0.08)";
+
   return (
     <>
       <div className="w-full h-fit font-en">
@@ -76,60 +88,90 @@ export default function CompareR({ heroImage }) {
       </div>
       <div
         dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-        className="min-h-screen bg-[#071019] text-white overflow-hidden"
+        className="min-h-screen overflow-hidden"
         style={{
-          fontFamily: "Charter, serif"
+          fontFamily: "Charter, serif",
+          backgroundColor: colors.background,
+          color: colors.primary
         }}
       >
         {/* GLOBAL BACKGROUND */}
         <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 w-[700px] h-[700px] bg-blue-500/10 blur-[160px]" />
-
-          <div className="absolute top-[40%] right-0 w-[600px] h-[600px] bg-cyan-400/10 blur-[160px]" />
-
-          <div className="absolute bottom-0 left-1/3 w-[800px] h-[800px] bg-purple-500/10 blur-[180px]" />
+          <div
+            className="absolute top-0 left-0 w-[700px] h-[700px] blur-[160px]"
+            style={{ backgroundColor: glowBlue }}
+          />
+          <div
+            className="absolute top-[40%] right-0 w-[600px] h-[600px] blur-[160px]"
+            style={{ backgroundColor: glowCyan }}
+          />
+          <div
+            className="absolute bottom-0 left-1/3 w-[800px] h-[800px] blur-[180px]"
+            style={{ backgroundColor: glowPurple }}
+          />
         </div>
 
         {/* HERO */}
-
         <section
           dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-          className="relative overflow-hidden border-b border-white/10 min-h-[100vh] bg-[#071019]"
+          className="relative overflow-hidden border-b min-h-[100vh]"
+          style={{
+            borderColor: `${colors.primary}15`,
+            backgroundColor: colors.background
+          }}
         >
           {/* CINEMATIC OVERLAY */}
-          <div className="absolute inset-0 bg-[#02060d]/70" />
+          <div
+            className="absolute inset-0"
+            style={{ backgroundColor: `${colors.background}e6` }}
+          />
 
           {/* DEPTH GRADIENT */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#071019]/10 via-[#071019]/75 to-[#071019]" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `linear-gradient(to bottom, ${colors.background}1a, ${colors.background}bf, ${colors.background})`
+            }}
+          />
 
           {/* RADIAL VIGNETTE */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(7,16,25,0.2)_35%,rgba(7,16,25,0.75)_100%)]" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `radial-gradient(circle at center, transparent 0%, ${colors.background}33 35%, ${colors.background}bf 100%)`
+            }}
+          />
 
           {/* TOP LIGHT */}
-          <div className="absolute top-[-250px] left-1/2 -translate-x-1/2 w-[1200px] h-[1200px] bg-cyan-400/10 blur-[220px]" />
+          <div
+            className="absolute top-[-250px] left-1/2 -translate-x-1/2 w-[1200px] h-[1200px] blur-[220px]"
+            style={{ backgroundColor: glowCyan }}
+          />
 
           {/* SIDE LIGHT */}
-          <div className="absolute top-1/3 -left-32 w-[500px] h-[500px] bg-blue-500/10 blur-[160px]" />
+          <div
+            className="absolute top-1/3 -left-32 w-[500px] h-[500px] blur-[160px]"
+            style={{ backgroundColor: glowBlue }}
+          />
 
           {/* GLOW LINE */}
           <motion.div
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
-            transition={{
-              duration: 1.8,
-              ease: [0.16, 1, 0.3, 1]
+            transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute top-0 left-1/2 origin-center -translate-x-1/2 w-[70%] h-px"
+            style={{
+              background: `linear-gradient(to right, transparent, ${accentCyan}99, transparent)`
             }}
-            className="absolute top-0 left-1/2 origin-center -translate-x-1/2 w-[70%] h-px bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent"
           />
 
           {/* NOISE */}
           <div
-            className="
-      absolute inset-0 opacity-[0.03]
-      mix-blend-soft-light
-      pointer-events-none
-      bg-[url('https://grainy-gradients.vercel.app/noise.svg')]
-    "
+            className="absolute inset-0 opacity-[0.03] mix-blend-soft-light pointer-events-none"
+            style={{
+              backgroundImage:
+                "url('https://grainy-gradients.vercel.app/noise.svg')"
+            }}
           />
 
           {/* CONTENT */}
@@ -141,32 +183,28 @@ export default function CompareR({ heroImage }) {
                 initial="hidden"
                 animate="visible"
                 variants={fadeUp}
-                className="
-          inline-flex items-center gap-3
-          px-7 py-3.5
-          rounded-full
-          border border-white/15
-          bg-white/[0.06]
-          backdrop-blur-2xl
-          shadow-[0_0_40px_rgba(255,255,255,0.05)]
-          mb-12
-        "
+                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full border backdrop-blur-2xl mb-12"
+                style={{
+                  backgroundColor: `${colors.surface}10`,
+                  borderColor: `${colors.primary}15`,
+                  boxShadow: `0 0 40px ${colors.primary}0d`
+                }}
               >
                 <motion.div
-                  animate={{
-                    rotate: [0, 8, -8, 0],
-                    scale: [1, 1.08, 1]
-                  }}
+                  animate={{ rotate: [0, 8, -8, 0], scale: [1, 1.08, 1] }}
                   transition={{
                     duration: 4,
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
                 >
-                  <Sparkles className="w-5 h-5 text-cyan-300" />
+                  <Sparkles className="w-5 h-5" style={{ color: accentCyan }} />
                 </motion.div>
 
-                <span className="text-sm tracking-[0.32em] uppercase text-white/85 font-medium font-en">
+                <span
+                  className="text-sm tracking-[0.32em] uppercase font-medium font-en"
+                  style={{ color: `${colors.primary}d9` }}
+                >
                   {data?.compareRelg?.headerTitle}
                 </span>
               </motion.div>
@@ -177,17 +215,8 @@ export default function CompareR({ heroImage }) {
                 initial="hidden"
                 animate="visible"
                 variants={fadeUp}
-                className="
-          text-5xl
-          sm:text-6xl
-          md:text-8xl
-          xl:text-[8rem]
-          leading-[0.88]
-          font-semibold
-          tracking-[-0.06em]
-          text-white
-          drop-shadow-[0_10px_40px_rgba(0,0,0,0.6)]
-        "
+                className="text-5xl sm:text-6xl md:text-8xl xl:text-[8rem] leading-[0.88] font-semibold tracking-[-0.06em] drop-shadow-[0_10px_40px_rgba(0,0,0,0.6)]"
+                style={{ color: colors.primary }}
               >
                 <motion.span
                   initial={{ opacity: 0, letterSpacing: "0.4em" }}
@@ -197,7 +226,10 @@ export default function CompareR({ heroImage }) {
                     delay: 0.45,
                     ease: [0.16, 1, 0.3, 1]
                   }}
-                  className="font-en block bg-gradient-to-b from-white via-white to-white/70 bg-clip-text text-transparent"
+                  className="font-en block bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage: `linear-gradient(to bottom, ${colors.primary}, ${colors.primary}, ${colors.secondary})`
+                  }}
                 >
                   {data?.compareRelg?.mainTitle}
                 </motion.span>
@@ -209,17 +241,8 @@ export default function CompareR({ heroImage }) {
                 initial="hidden"
                 animate="visible"
                 variants={fadeUp}
-                className="
-          mt-12
-          max-w-4xl
-          mx-auto
-          text-lg
-          sm:text-xl
-          md:text-2xl
-          text-white/72
-          leading-[2]
-          font-light
-        "
+                className="mt-12 max-w-4xl mx-auto text-lg sm:text-xl md:text-2xl leading-[2] font-light"
+                style={{ color: `${colors.primary}b8` }}
               >
                 <span className="font-en">
                   {data?.compareRelg?.staticText?.hero?.subtitle.split("—")[0]}
@@ -229,25 +252,18 @@ export default function CompareR({ heroImage }) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 1.3, duration: 1 }}
-                  className="text-cyan-200/80 mx-2"
+                  className="mx-2"
+                  style={{ color: `${accentCyan}cc` }}
                 >
                   —
                 </motion.span>
 
                 <motion.span
-                  initial={{
-                    opacity: 0,
-                    filter: "blur(8px)"
-                  }}
-                  animate={{
-                    opacity: 1,
-                    filter: "blur(0px)"
-                  }}
-                  transition={{
-                    delay: 1.45,
-                    duration: 1.4
-                  }}
-                  className="text-white font-normal font-en"
+                  initial={{ opacity: 0, filter: "blur(8px)" }}
+                  animate={{ opacity: 1, filter: "blur(0px)" }}
+                  transition={{ delay: 1.45, duration: 1.4 }}
+                  className="font-normal font-en"
+                  style={{ color: colors.primary }}
                 >
                   {data?.compareRelg?.staticText?.hero?.subtitleHighlight}
                 </motion.span>
@@ -271,56 +287,47 @@ export default function CompareR({ heroImage }) {
                   }}
                   className="relative h-[1px] overflow-hidden"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
-
-                  <div className="absolute inset-0 blur-sm bg-gradient-to-r from-transparent via-cyan-200/80 to-transparent" />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background: `linear-gradient(to right, transparent, ${accentCyan}, transparent)`
+                    }}
+                  />
+                  <div
+                    className="absolute inset-0 blur-sm"
+                    style={{
+                      background: `linear-gradient(to right, transparent, ${accentCyan}cc, transparent)`
+                    }}
+                  />
                 </motion.div>
 
                 <motion.p
-                  initial={{
-                    opacity: 0,
-                    y: 20
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0
-                  }}
-                  transition={{
-                    delay: 1.9,
-                    duration: 1
-                  }}
-                  className="mt-6 text-white/40 tracking-[0.38em] uppercase text-[11px] font-medium font-en"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.9, duration: 1 }}
+                  className="mt-6 tracking-[0.38em] uppercase text-[11px] font-medium font-en"
+                  style={{ color: `${colors.primary}66` }}
                 >
                   {data?.compareRelg?.staticText?.hero?.scrollIndicator}
                 </motion.p>
 
                 {/* SCROLL DOT */}
                 <motion.div
-                  initial={{
-                    opacity: 0,
-                    y: 30
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0
-                  }}
-                  transition={{
-                    delay: 2.2,
-                    duration: 1
-                  }}
-                  className="mt-6 w-6 h-10 rounded-full border border-white/20 flex justify-center pt-2"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 2.2, duration: 1 }}
+                  className="mt-6 w-6 h-10 rounded-full border flex justify-center pt-2"
+                  style={{ borderColor: `${colors.primary}33` }}
                 >
                   <motion.div
-                    animate={{
-                      y: [0, 12, 0],
-                      opacity: [1, 0.5, 1]
-                    }}
+                    animate={{ y: [0, 12, 0], opacity: [1, 0.5, 1] }}
                     transition={{
                       duration: 1.8,
                       repeat: Infinity,
                       ease: "easeInOut"
                     }}
-                    className="w-1.5 h-1.5 rounded-full bg-cyan-200"
+                    className="w-1.5 h-1.5 rounded-full"
+                    style={{ backgroundColor: accentCyan }}
                   />
                 </motion.div>
               </motion.div>
@@ -331,59 +338,93 @@ export default function CompareR({ heroImage }) {
         {/* STORY SECTION */}
         <section
           dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-          className="relative border-b border-white/10 overflow-hidden"
+          className="relative border-b overflow-hidden"
+          style={{ borderColor: `${colors.primary}15` }}
         >
           {/* BACKGROUND */}
           <div className="absolute inset-0">
-            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 blur-[140px]" />
-
-            <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-500/10 blur-[140px]" />
+            <div
+              className="absolute top-0 left-0 w-[500px] h-[500px] blur-[140px]"
+              style={{ backgroundColor: glowBlue }}
+            />
+            <div
+              className="absolute bottom-0 right-0 w-[500px] h-[500px] blur-[140px]"
+              style={{ backgroundColor: glowPurple }}
+            />
           </div>
 
           <div className="relative z-10 max-w-6xl mx-auto px-6 py-32">
             {/* SECTION INTRO */}
             <div className="text-center mb-20">
-              <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-cyan-400/20 bg-cyan-500/10 backdrop-blur-xl mb-8">
-                <span className="text-cyan-200 tracking-[0.3em] uppercase text-xs font-en">
+              <div
+                className="inline-flex items-center gap-3 px-6 py-3 rounded-full border backdrop-blur-xl mb-8"
+                style={{
+                  backgroundColor: `${accentCyan}1a`,
+                  borderColor: `${accentCyan}33`
+                }}
+              >
+                <span
+                  className="tracking-[0.3em] uppercase text-xs font-en"
+                  style={{ color: `${accentCyan}cc` }}
+                >
                   {data?.compareRelg?.staticText?.storySection?.badge}
                 </span>
               </div>
 
-              <h2 className="text-5xl md:text-7xl leading-[1] font-semibold tracking-[-0.04em] text-white font-en">
+              <h2
+                className="text-5xl md:text-7xl leading-[1] font-semibold tracking-[-0.04em] font-en"
+                style={{ color: colors.primary }}
+              >
                 {data?.compareRelg?.staticText?.storySection?.titleLine1}
                 <br />
-
                 {data?.compareRelg?.staticText?.storySection?.titleLine2}
               </h2>
 
-              <p className="mt-8 max-w-3xl mx-auto text-xl text-white/60 leading-[2] font-en">
+              <p
+                className="mt-8 max-w-3xl mx-auto text-xl leading-[2] font-en"
+                style={{ color: `${colors.primary}99` }}
+              >
                 {data?.compareRelg?.staticText?.storySection?.intro}
               </p>
             </div>
+
             <img
               src={heroImage}
               alt={data?.compareRelg?.imageAlt?.hero}
-              className="
-              font-en
-            rounded-md
-            my-6
-      w-full h-full
-      object-cover object-center
-      
-      
-    "
+              className="font-en rounded-md my-6 w-full h-full object-cover object-center"
             />
+
             {/* STORY CARD */}
-            <div className="relative rounded-[42px] overflow-hidden border border-white/10 bg-white/[0.04] backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.5)]">
+            <div
+              className="relative rounded-[42px] overflow-hidden border backdrop-blur-2xl"
+              style={{
+                borderColor: `${colors.primary}15`,
+                backgroundColor: `${colors.surface}0a`,
+                boxShadow: `0 0 80px ${colors.background}80`
+              }}
+            >
               {/* GLOW */}
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/[0.05] via-transparent to-purple-500/[0.05]" />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: `linear-gradient(to bottom right, ${glowBlue}, transparent, ${glowPurple})`
+                }}
+              />
 
               {/* LEFT BORDER */}
-              <div className="absolute left-0 top-0 bottom-0 w-[5px] bg-gradient-to-b from-cyan-300 via-blue-400 to-purple-400" />
+              <div
+                className="absolute left-0 top-0 bottom-0 w-[5px]"
+                style={{
+                  background: `linear-gradient(to bottom, ${accentCyan}, ${accentCyan}99, ${accentPurple})`
+                }}
+              />
 
               <div className="relative px-8 md:px-16 py-16 md:py-20">
                 {/* QUOTE ICON */}
-                <div className="absolute top-8 left-6 text-[160px] leading-none text-white/[0.03] font-bold select-none">
+                <div
+                  className="absolute top-8 left-6 text-[160px] leading-none font-bold select-none"
+                  style={{ color: `${colors.primary}08` }}
+                >
                   "
                 </div>
 
@@ -394,22 +435,34 @@ export default function CompareR({ heroImage }) {
                 >
                   <div
                     dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-                    className="space-y-9 text-[20px] md:text-[26px] leading-[2.15] text-white/82 whitespace-pre-line font-light tracking-[0.01em]"
+                    className="space-y-9 text-[20px] md:text-[26px] leading-[2.15] whitespace-pre-line font-light tracking-[0.01em]"
+                    style={{ color: `${colors.primary}d1` }}
                   >
                     {data.compareRelg?.story}
                   </div>
 
                   {/* ENDING */}
-                  <div className="mt-20 pt-12 border-t border-white/10">
-                    <p className="font-en text-3xl md:text-5xl leading-[1.5] font-semibold text-center text-white tracking-[-0.03em]">
-                      {"“ " +
+                  <div
+                    className="mt-20 pt-12"
+                    style={{ borderTop: `1px solid ${colors.primary}15` }}
+                  >
+                    <p
+                      className="font-en text-3xl md:text-5xl leading-[1.5] font-semibold text-center tracking-[-0.03em]"
+                      style={{ color: colors.primary }}
+                    >
+                      {"\u201C " +
                         data?.compareRelg?.staticText?.storySection?.ending}
                       <br />
                       {data?.compareRelg?.staticText?.storySection?.ending2}
                     </p>
 
                     <div className="flex justify-center mt-10">
-                      <div className="w-40 h-[2px] bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
+                      <div
+                        className="w-40 h-[2px]"
+                        style={{
+                          background: `linear-gradient(to right, transparent, ${accentCyan}, transparent)`
+                        }}
+                      />
                     </div>
                   </div>
                 </div>
@@ -423,44 +476,80 @@ export default function CompareR({ heroImage }) {
           dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
           className="relative z-10 max-w-400 mx-auto px-5 py-24"
         >
+          {/* NOTE CARD */}
           <div
             dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-            className="relative my-8 overflow-hidden rounded-[2rem] border border-cyan-500/20 bg-gradient-to-br from-[#0E1A33] via-[#071019] to-[#102347] px-8 py-10 md:px-12 md:py-14"
+            className="relative my-8 overflow-hidden rounded-[2rem] border px-8 py-10 md:px-12 md:py-14"
+            style={{
+              borderColor: `${accentCyan}33`,
+              background: `linear-gradient(to bottom right, ${colors.surface4}, ${colors.background}, ${colors.surface})`
+            }}
           >
-            <div className="absolute -top-10 -right-10 text-8xl opacity-10">
+            <div
+              className="absolute -top-10 -right-10 text-8xl opacity-10"
+              style={{ color: colors.primary }}
+            >
               ✦
             </div>
-            <div className="absolute -bottom-10 -left-10 text-8xl opacity-10">
+            <div
+              className="absolute -bottom-10 -left-10 text-8xl opacity-10"
+              style={{ color: colors.primary }}
+            >
               ✦
             </div>
 
             <div className="flex items-start gap-5">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-cyan-400/15 text-4xl">
+              <div
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-4xl"
+                style={{ backgroundColor: `${accentCyan}26` }}
+              >
                 📜
               </div>
 
-              <div className="text-xl md:text-3xl font-semibold leading-relaxed text-slate-100 font-en">
+              <div
+                className="text-xl md:text-3xl font-semibold leading-relaxed font-en"
+                style={{ color: colors.secondary }}
+              >
                 {data?.compareRelg?.note}
               </div>
 
-              <div className="hidden md:flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-amber-400/15 text-4xl">
+              <div
+                className="hidden md:flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-4xl"
+                style={{ backgroundColor: `${accentAmber}26` }}
+              >
                 ✨
               </div>
             </div>
           </div>
+
           {/* CORE QUESTIONS */}
           <div className="mb-24">
             <div className="flex items-center gap-4 mb-12">
-              <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-400/20 flex items-center justify-center backdrop-blur-xl">
-                <BookOpen className="w-7 h-7 text-cyan-300" />
+              <div
+                className="w-14 h-14 rounded-2xl border flex items-center justify-center backdrop-blur-xl"
+                style={{
+                  backgroundColor: `${accentCyan}1a`,
+                  borderColor: `${accentCyan}33`
+                }}
+              >
+                <BookOpen
+                  className="w-7 h-7"
+                  style={{ color: `${accentCyan}cc` }}
+                />
               </div>
 
               <div>
-                <p className="text-sm uppercase tracking-[0.3em] text-white/40 mb-2 font-en">
+                <p
+                  className="text-sm uppercase tracking-[0.3em] mb-2 font-en"
+                  style={{ color: `${colors.primary}66` }}
+                >
                   {data?.compareRelg?.staticText?.coreQuestions?.sectionLabel}
                 </p>
 
-                <h2 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] font-en">
+                <h2
+                  className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] font-en"
+                  style={{ color: colors.primary }}
+                >
                   {data?.compareRelg?.staticText?.coreQuestions?.title}
                 </h2>
               </div>
@@ -473,10 +562,27 @@ export default function CompareR({ heroImage }) {
                 return (
                   <div
                     key={question.id}
-                    className="font-en group relative overflow-hidden rounded-[36px] border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-all duration-500 hover:border-cyan-400/20 hover:bg-white/[0.05]"
+                    className="font-en group relative overflow-hidden rounded-[36px] border backdrop-blur-xl transition-all duration-500"
+                    style={{
+                      borderColor: `${colors.primary}15`,
+                      backgroundColor: `${colors.surface}0c`
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = `${accentCyan}33`;
+                      e.currentTarget.style.backgroundColor = `${colors.surface}0d`;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = `${colors.primary}15`;
+                      e.currentTarget.style.backgroundColor = `${colors.surface}0c`;
+                    }}
                   >
                     {/* CARD GLOW */}
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-700 bg-gradient-to-r from-cyan-500/[0.04] via-transparent to-purple-500/[0.04]" />
+                    <div
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-700"
+                      style={{
+                        background: `linear-gradient(to right, ${glowCyan}, transparent, ${glowPurple})`
+                      }}
+                    />
 
                     {/* HEADER */}
                     <button
@@ -486,36 +592,38 @@ export default function CompareR({ heroImage }) {
                       className="relative z-10 w-full flex items-center justify-between p-8 md:p-10 text-left"
                     >
                       <div className="max-w-4xl">
-                        {/* <p className="text-xs uppercase tracking-[0.35em] text-cyan-300 mb-4">
-                          {question.id}
-                        </p> */}
-
-                        <h3 className=" font-en text-3xl md:text-5xl leading-[1.15] font-semibold tracking-[-0.03em] text-white">
+                        <h3
+                          className="font-en text-3xl md:text-5xl leading-[1.15] font-semibold tracking-[-0.03em]"
+                          style={{ color: colors.primary }}
+                        >
                           {question.title}
                         </h3>
                       </div>
 
                       <div
-                        className={`ml-6 transition duration-500 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`ml-6 transition duration-500 ${isOpen ? "rotate-180" : ""}`}
                       >
-                        <ChevronDown className="w-8 h-8 text-white/60" />
+                        <ChevronDown
+                          className="w-8 h-8"
+                          style={{ color: `${colors.primary}99` }}
+                        />
                       </div>
                     </button>
 
                     {/* BODY */}
                     <div
-                      className={`transition-all duration-700 overflow-hidden ${
-                        isOpen
-                          ? "max-h-[15000px] opacity-100"
-                          : "max-h-0 opacity-0"
-                      }`}
+                      className={`transition-all duration-700 overflow-hidden ${isOpen ? "max-h-[15000px] opacity-100" : "max-h-0 opacity-0"}`}
                     >
                       <div className="px-8 md:px-10 pb-10">
                         {/* INTRO */}
-                        <div className="mb-14 border-l-2 border-cyan-400/30 pl-6">
-                          <p className="font-en text-[19px] md:text-[24px] leading-[2.1] text-white/78 whitespace-pre-line">
+                        <div
+                          className="mb-14 pl-6"
+                          style={{ borderLeft: `2px solid ${accentCyan}4d` }}
+                        >
+                          <p
+                            className="font-en text-[19px] md:text-[24px] leading-[2.1] whitespace-pre-line"
+                            style={{ color: `${colors.primary}c4` }}
+                          >
                             {question.intro}
                           </p>
                         </div>
@@ -526,15 +634,27 @@ export default function CompareR({ heroImage }) {
                             ([key, religion]) => (
                               <div
                                 key={key}
-                                className="relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-8 backdrop-blur-xl"
+                                className="relative overflow-hidden rounded-[32px] border p-8 backdrop-blur-xl"
+                                style={{
+                                  borderColor: `${colors.primary}15`,
+                                  background: `linear-gradient(to bottom, ${colors.surface}0d, ${colors.surface}05)`
+                                }}
                               >
                                 {/* INNER GLOW */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/[0.03] via-transparent to-purple-500/[0.03]" />
+                                <div
+                                  className="absolute inset-0"
+                                  style={{
+                                    background: `linear-gradient(to bottom right, ${glowBlue}, transparent, ${glowPurple})`
+                                  }}
+                                />
 
                                 <div className="relative z-10">
                                   {/* TITLE */}
                                   <div className="mb-7">
-                                    <h4 className="font-en text-3xl font-semibold tracking-[-0.02em] mb-4">
+                                    <h4
+                                      className="font-en text-3xl font-semibold tracking-[-0.02em] mb-4"
+                                      style={{ color: colors.primary }}
+                                    >
                                       {religion.title}
                                     </h4>
 
@@ -543,7 +663,12 @@ export default function CompareR({ heroImage }) {
                                         {religion.examples.map((example) => (
                                           <span
                                             key={example}
-                                            className="font-en px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-200 text-sm tracking-wide"
+                                            className="font-en px-4 py-2 rounded-full text-sm tracking-wide"
+                                            style={{
+                                              backgroundColor: `${accentCyan}1a`,
+                                              border: `1px solid ${accentCyan}33`,
+                                              color: `${accentCyan}cc`
+                                            }}
                                           >
                                             {example}
                                           </span>
@@ -554,21 +679,30 @@ export default function CompareR({ heroImage }) {
 
                                   {/* ANSWER */}
                                   <div className="mb-10">
-                                    <h5 className="font-en text-xl font-semibold text-cyan-300 mb-5 tracking-wide">
+                                    <h5
+                                      className="font-en text-xl font-semibold mb-5 tracking-wide"
+                                      style={{ color: `${accentCyan}cc` }}
+                                    >
                                       {
                                         data?.compareRelg?.staticText
                                           ?.coreQuestions?.answerNatureTitle
                                       }
                                     </h5>
 
-                                    <p className="font-en text-white/78 text-[18px] leading-[2.05] whitespace-pre-line">
+                                    <p
+                                      className="font-en text-[18px] leading-[2.05] whitespace-pre-line"
+                                      style={{ color: `${colors.primary}c4` }}
+                                    >
                                       {religion.answerNature}
                                     </p>
                                   </div>
 
                                   {/* CRITIQUE */}
                                   <div className="mb-10">
-                                    <h5 className="font-en text-xl font-semibold text-amber-300 mb-5 tracking-wide font-en">
+                                    <h5
+                                      className="font-en text-xl font-semibold mb-5 tracking-wide"
+                                      style={{ color: `${accentAmber}cc` }}
+                                    >
                                       {
                                         data?.compareRelg?.staticText
                                           ?.coreQuestions
@@ -576,14 +710,20 @@ export default function CompareR({ heroImage }) {
                                       }
                                     </h5>
 
-                                    <p className="font-en text-white/78 text-[18px] leading-[2.05] whitespace-pre-line">
+                                    <p
+                                      className="font-en text-[18px] leading-[2.05] whitespace-pre-line"
+                                      style={{ color: `${colors.primary}c4` }}
+                                    >
                                       {religion.objectiveCritique}
                                     </p>
                                   </div>
 
                                   {/* REFS */}
                                   <div>
-                                    <h5 className="text-xl font-semibold text-emerald-300 mb-5 tracking-wide font-en">
+                                    <h5
+                                      className="text-xl font-semibold mb-5 tracking-wide font-en"
+                                      style={{ color: `${accentEmerald}cc` }}
+                                    >
                                       {
                                         data?.compareRelg?.staticText
                                           ?.coreQuestions?.referencesTitle
@@ -597,7 +737,15 @@ export default function CompareR({ heroImage }) {
                                           href={ref}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="font-en block text-[15px] text-cyan-300/90 hover:text-cyan-200 break-all transition duration-300 hover:translate-x-1"
+                                          className="font-en block text-[15px] break-all transition duration-300 hover:translate-x-1"
+                                          style={{ color: `${accentCyan}e6` }}
+                                          onMouseEnter={(e) => {
+                                            e.currentTarget.style.color =
+                                              accentCyan;
+                                          }}
+                                          onMouseLeave={(e) => {
+                                            e.currentTarget.style.color = `${accentCyan}e6`;
+                                          }}
                                         >
                                           {ref}
                                         </a>
@@ -616,27 +764,42 @@ export default function CompareR({ heroImage }) {
               })}
             </div>
           </div>
+
           {/* OTHER QUESTIONS */}
           <div className="mt-32 relative">
             {/* SECTION HEADER */}
             <div className="flex items-center gap-4 mb-14">
-              <div className="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-400/20 flex items-center justify-center backdrop-blur-xl">
-                <Globe className="w-7 h-7 text-purple-300" />
+              <div
+                className="w-14 h-14 rounded-2xl border flex items-center justify-center backdrop-blur-xl"
+                style={{
+                  backgroundColor: `${accentPurple}1a`,
+                  borderColor: `${accentPurple}33`
+                }}
+              >
+                <Globe
+                  className="w-7 h-7"
+                  style={{ color: `${accentPurple}cc` }}
+                />
               </div>
 
               <div>
-                <p className="text-sm uppercase tracking-[0.3em] text-white/40 mb-2 font-en">
+                <p
+                  className="text-sm uppercase tracking-[0.3em] mb-2 font-en"
+                  style={{ color: `${colors.primary}66` }}
+                >
                   {data?.compareRelg?.staticText?.futureResearch?.sectionLabel}
                 </p>
 
-                <h2 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-white font-en">
+                <h2
+                  className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] font-en"
+                  style={{ color: colors.primary }}
+                >
                   {data?.compareRelg?.staticText?.futureResearch?.title}
                 </h2>
               </div>
             </div>
 
             {/* MAIN CARD */}
-
             <OtherQuestions />
           </div>
         </div>

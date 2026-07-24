@@ -3,6 +3,8 @@ import Button from "../common/Button";
 import SearchInput from "../common/Input/SearchInput";
 import useStaticText from "../../hooks/useStaticText";
 import useLanguage from "../../hooks/useLanguage";
+import { useTheme } from "../../context/ThemeProvider";
+
 function SearchBar({
   disabled = false,
   value,
@@ -11,39 +13,76 @@ function SearchBar({
 }) {
   const { selectedLanguage } = useLanguage();
   const { translatedText } = useStaticText();
-  return (
-    <div className="relative overflow-hidden rounded-[2rem] border border-zinc-200/70 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-950/70 backdrop-blur-2xl shadow-[0_10px_60px_-15px_rgba(0,0,0,0.15)] p-4 md:p-5">
-      {/* background glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/[0.04] via-transparent to-cyan-500/[0.04] pointer-events-none" />
+  const { colors, isDark } = useTheme();
+  const isRTL = selectedLanguage === "ar";
 
-      {/* top glow line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
+  return (
+    <div
+      className="relative overflow-hidden rounded-[2rem] p-4 md:p-5"
+      style={{
+        backgroundColor: isDark ? `${colors.surface}70` : `${colors.surface}80`,
+        border: isDark ? `${colors.border}40` : `${colors.border}60`,
+        backdropFilter: "blur(24px)",
+        boxShadow: isDark
+          ? `0 10px 60px -15px ${colors.surface}40`
+          : `0 10px 60px -15px ${colors.quaternary}15`
+      }}
+    >
+      {/* Background glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `linear-gradient(135deg, ${colors.success}08, transparent, ${colors.accent}08)`
+        }}
+      />
+
+      {/* Top glow line */}
+      <div
+        className="absolute top-0 left-0 right-0 h-px"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${colors.accent}60, transparent)`
+        }}
+      />
 
       <div className="relative z-10">
-        {/* heading */}
+        {/* Heading */}
         <div
-          dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
+          dir={isRTL ? "rtl" : "ltr"}
           className="mb-5 flex items-start gap-4"
         >
-          <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 items-center justify-center shadow-lg shadow-emerald-500/20">
-            <Sparkles className="w-5 h-5 text-white" />
+          <div
+            className="hidden sm:flex w-12 h-12 rounded-2xl items-center justify-center shadow-lg"
+            style={{
+              background: `linear-gradient(135deg, ${colors.success}, ${colors.accent})`,
+              boxShadow: `0 8px 25px ${colors.success}30`
+            }}
+          >
+            <Sparkles className="w-5 h-5" style={{ color: colors.surface }} />
           </div>
 
           <div>
-            <h2 className="text-lg md:text-xl font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+            <h2
+              className="text-lg md:text-xl font-semibold tracking-tight"
+              style={{ color: colors.primary }}
+            >
               {translatedText?.explore?.searchBar?.title}
             </h2>
-
-            <p className="mt-1 text-sm leading-7 text-zinc-500 dark:text-zinc-400">
+            <p
+              className="mt-1 text-sm leading-7"
+              style={{ color: colors.tertiary }}
+            >
               {translatedText?.explore?.searchBar?.subtitle}
             </p>
           </div>
         </div>
 
-        {/* search row */}
+        {/* Search row */}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-zinc-400">
+            <div
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10"
+              style={{ color: colors.quaternary }}
+            >
               <Search className="w-5 h-5" />
             </div>
 
@@ -52,11 +91,11 @@ function SearchBar({
               disabled={disabled}
               value={value}
               onChange={handleChange}
-              theme="glass"
+              theme={isDark ? "dark" : "light"}
             />
           </div>
 
-          <Button onClick={handleHadithSearch} theme="success" size="lg">
+          <Button onClick={handleHadithSearch} theme="accent" size="lg">
             <div className="flex items-center gap-2">
               <Search className="w-4 h-4" />
               {translatedText?.explore?.searchBar?.button}

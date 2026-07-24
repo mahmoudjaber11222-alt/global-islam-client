@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-
 import {
   BookOpen,
   CalendarDays,
@@ -15,6 +14,7 @@ import { MdOutlineTopic } from "react-icons/md";
 import useLanguage from "../../hooks/useLanguage";
 import useStaticText from "../../hooks/useStaticText";
 import { RefreshCw } from "lucide-react";
+import { useTheme } from "../../context/ThemeProvider";
 
 const categoriesMap = new Map([
   ["1", "The Noble Qur'an and Qur'anic Sciences"],
@@ -22,7 +22,7 @@ const categoriesMap = new Map([
   ["3", "The Creed"],
   ["4", "Jurisprudence and Juristic Principles"],
   ["5", "Virtues and Manners"],
-  ["6", "Da‘wah and Hisbah"],
+  ["6", "Da'wah and Hisbah"],
   ["7", "Seerah and History"],
   ["8", "Revelation and Collection of the Qur'an"],
   ["9", "Modes of Qur'anic Recitation and Tajweed"],
@@ -107,7 +107,7 @@ const categoriesMap = new Map([
   ["135", "Funerals"],
   ["136", "Zakah"],
   ["137", "Fasting"],
-  ["138", "Hajj and ‘Umrah"],
+  ["138", "Hajj and 'Umrah"],
   ["139", "Jihad"],
   ["140", "Sales"],
   ["141", "Conditions of Sale"],
@@ -244,7 +244,7 @@ const categoriesMap = new Map([
   ["322", "Purification of Souls"],
   ["323", "Terrors of the Graves"],
   ["324", "Descriptions of Paradise and Hell"],
-  ["325", "Calling to Allah (Da‘wah)"],
+  ["325", "Calling to Allah (Da'wah)"],
   ["326", "Enjoining Good and Forbidding Evil"],
   ["327", "Shariah-approved Politics"],
   ["328", "Islamic Culture"],
@@ -292,12 +292,6 @@ const categoriesMap = new Map([
   ["432", "Remo"],
 ]);
 
-/*
-|--------------------------------------------------------------------------
-| Supported Languages
-|--------------------------------------------------------------------------
-*/
-
 const LANGUAGE_MAP = {
   ar: "ar",
   en: "en",
@@ -322,24 +316,12 @@ const LANGUAGE_MAP = {
   vi: "vi",
 };
 
-/*
-|--------------------------------------------------------------------------
-| Valid Hadith IDs
-|--------------------------------------------------------------------------
-*/
-
 const HADITH_IDS = [
   5907, 5913, 6208, 6274, 6275, 8402, 65099, 3410, 6258, 6276, 10112, 10113,
   10114, 10842, 10847, 10853, 10854, 64642, 65026, 65035, 65261, 65285, 65298,
   65300, 65303, 65312, 65331, 65787, 3377, 4217, 10558, 10574, 10575, 10836,
   10852, 10856, 58145, 5383, 6265, 65448, 66034,
 ];
-
-/*
-|--------------------------------------------------------------------------
-| Normalize API Response
-|--------------------------------------------------------------------------
-*/
 
 function normalizeHadith(data) {
   return {
@@ -355,12 +337,6 @@ function normalizeHadith(data) {
       data?.reference || data?.source || data?.book || data?.takhrij || "",
   };
 }
-
-/*
-|--------------------------------------------------------------------------
-| Format Date Properly
-|--------------------------------------------------------------------------
-*/
 
 function formatDate(language = "en") {
   try {
@@ -379,84 +355,54 @@ function formatDate(language = "en") {
 }
 
 function HadithOfTheDay() {
+  const { colors, isDark } = useTheme();
   const { translatedText } = useStaticText();
   const [showMore, setShowMore] = useState(false);
-
   const { selectedLanguage } = useLanguage();
-
   const [hadith, setHadith] = useState(null);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
-
-  /*
-  |--------------------------------------------------------------------------
-  | Stable Daily Seed
-  |--------------------------------------------------------------------------
-  */
 
   const todaySeed = useMemo(() => {
     const today = new Date();
-
     return `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
   }, []);
 
   const generateSeed = () => {
     let hash = 0;
-
     for (let i = 0; i < todaySeed.length; i++) {
       hash = todaySeed.charCodeAt(i) + ((hash << 5) - hash);
     }
-
     return Math.abs(hash);
   };
-
-  /*
-  |--------------------------------------------------------------------------
-  | Cache Helpers
-  |--------------------------------------------------------------------------
-  */
 
   const getCacheKey = (lang) => `hadith_of_the_day_${lang}_${todaySeed}`;
 
   const cleanupOldCache = () => {
     const prefix = "hadith_of_the_day_";
     const today = new Date().toISOString().split("T")[0];
-
     for (let i = localStorage.length - 1; i >= 0; i--) {
       const key = localStorage.key(i);
       if (key && key.startsWith(prefix)) {
         const keyDate = key.split("_").pop();
         const diffDays =
           (new Date(today) - new Date(keyDate)) / (1000 * 60 * 60 * 24);
-        if (diffDays > 7) {
-          localStorage.removeItem(key);
-        }
+        if (diffDays > 7) localStorage.removeItem(key);
       }
     }
   };
-
-  /*
-  |--------------------------------------------------------------------------
-  | Fetch Hadith
-  |--------------------------------------------------------------------------
-  */
 
   const fetchHadith = async (forceRefresh = false) => {
     try {
       setLoading(true);
       setError("");
-
       const language = LANGUAGE_MAP[selectedLanguage] || "en";
       const cacheKey = getCacheKey(language);
 
-      // Check cache first (unless force refresh)
       if (!forceRefresh) {
         const cached = localStorage.getItem(cacheKey);
         if (cached) {
-          const parsed = JSON.parse(cached);
-          setHadith(parsed);
+          setHadith(JSON.parse(cached));
           setLoading(false);
           return;
         }
@@ -464,24 +410,15 @@ function HadithOfTheDay() {
 
       const seed = generateSeed();
       const hadithId = HADITH_IDS[seed % HADITH_IDS.length];
-
       const response = await fetch(
         `https://hadeethenc.com/api/v1/hadeeths/one/?language=${language}&id=${hadithId}`,
       );
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch hadith");
-      }
-
+      if (!response.ok) throw new Error("Failed to fetch hadith");
       const data = await response.json();
-
-      if (!data?.hadeeth) {
-        throw new Error("Invalid hadith response");
-      }
+      if (!data?.hadeeth) throw new Error("Invalid hadith response");
 
       const normalized = normalizeHadith(data);
-
-      // Save to cache
       localStorage.setItem(cacheKey, JSON.stringify(normalized));
       setHadith(normalized);
     } catch (err) {
@@ -495,48 +432,74 @@ function HadithOfTheDay() {
   useEffect(() => {
     fetchHadith();
   }, [selectedLanguage]);
-
-  // Cleanup old cache entries on mount
   useEffect(() => {
     cleanupOldCache();
   }, []);
 
-  /*
-  |--------------------------------------------------------------------------
-  | Loading
-  |--------------------------------------------------------------------------
-  */
+  // Theme-aware styles
+  const cardBg = colors.surface;
+  const cardBorder = colors.border;
+  const glowColor = isDark ? `${colors.success}15` : `${colors.success}10`;
+  const accentBg = isDark ? `${colors.success}20` : `${colors.success}15`;
+  const accentText = colors.successText;
+  const accentBorder = isDark ? `${colors.success}30` : `${colors.success}25`;
+  const mutedText = colors.tertiary;
+  const primaryText = colors.primary;
+  const secondaryText = colors.secondary;
+  const surface2Bg = colors.surface2;
+  const surface3Bg = colors.surface3;
+  const surface5Bg = colors.surface5;
+  const surface6Bg = colors.surface6;
+  const errorBg = colors.errorMuted;
+  const errorBorder = isDark ? `${colors.error}40` : `${colors.error}30`;
+  const errorText = colors.error;
 
   if (loading) {
     return (
-      <div className="w-full rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm">
+      <div
+        className="w-full rounded-3xl p-6 shadow-sm"
+        style={{
+          backgroundColor: cardBg,
+          border: `1px solid ${cardBorder}`,
+        }}
+      >
         <div className="animate-pulse space-y-4">
-          <div className="h-5 w-48 rounded bg-neutral-200" />
-
-          <div className="h-32 rounded-3xl bg-neutral-100" />
-
-          <div className="h-5 w-32 rounded bg-neutral-200" />
-
+          <div
+            className="h-5 w-48 rounded"
+            style={{ backgroundColor: surface2Bg }}
+          />
+          <div
+            className="h-32 rounded-3xl"
+            style={{ backgroundColor: surface2Bg }}
+          />
+          <div
+            className="h-5 w-32 rounded"
+            style={{ backgroundColor: surface2Bg }}
+          />
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="h-24 rounded-2xl bg-neutral-100" />
-            <div className="h-24 rounded-2xl bg-neutral-100" />
-            <div className="h-24 rounded-2xl bg-neutral-100" />
-            <div className="h-24 rounded-2xl bg-neutral-100" />
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="h-24 rounded-2xl"
+                style={{ backgroundColor: surface2Bg }}
+              />
+            ))}
           </div>
         </div>
       </div>
     );
   }
 
-  /*
-  |--------------------------------------------------------------------------
-  | Error
-  |--------------------------------------------------------------------------
-  */
-
   if (error || !hadith) {
     return (
-      <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-700">
+      <div
+        className="rounded-3xl p-6"
+        style={{
+          backgroundColor: errorBg,
+          border: `1px solid ${errorBorder}`,
+          color: errorText,
+        }}
+      >
         {error}
       </div>
     );
@@ -545,84 +508,107 @@ function HadithOfTheDay() {
   const isArabic = selectedLanguage === "ar";
   const isRTL = isArabic;
   const dir = isRTL ? "rtl" : "ltr";
-  const textAlign = isRTL ? "text-right" : "text-left";
-  const flexAlign = isRTL ? "items-end" : "items-start";
 
   return (
     <section
-      dir={isRTL ? "rtl" : "ltr"}
-      className="
-      relative flex h-full min-h-[650px] w-full flex-col
-      overflow-hidden rounded-2xl border border-neutral-200
-      bg-white p-4 shadow-sm transition-all duration-300 hover:shadow-md
-    "
+      dir={dir}
+      className="relative flex h-full min-h-[650px] w-full flex-col overflow-hidden rounded-2xl p-4 transition-all duration-300 hover:shadow-md"
+      style={{
+        backgroundColor: cardBg,
+        border: `1px solid ${cardBorder}`,
+        boxShadow: isDark
+          ? "0 1px 3px rgba(0,0,0,0.3)"
+          : "0 1px 3px rgba(0,0,0,0.05)",
+      }}
     >
       {/* Background Glow */}
-      <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-emerald-100 blur-3xl opacity-70" />
+      <div
+        className="absolute -right-16 -top-16 h-40 w-40 rounded-full blur-3xl opacity-70"
+        style={{ backgroundColor: glowColor }}
+      />
 
-      {/* ================= HEADER ================= */}
+      {/* HEADER */}
       <div className="relative z-10 mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="mb-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-medium text-emerald-700">
+          <div
+            className="mb-1 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium"
+            style={{ backgroundColor: accentBg, color: accentText }}
+          >
             <BookOpen size={12} />
             {translatedText?.hadith?.header?.hadithLabel}
           </div>
-
-          <div className="flex items-center gap-1 text-[11px] text-neutral-500">
+          <div
+            className="flex items-center gap-1 text-[11px]"
+            style={{ color: mutedText }}
+          >
             <CalendarDays size={11} />
             {formatDate(selectedLanguage)}
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Refresh Button */}
           <button
             onClick={() => fetchHadith(true)}
             disabled={loading}
-            className="group inline-flex items-center justify-center rounded-xl border border-neutral-200 bg-white p-2 text-neutral-700 transition-all duration-200 hover:border-emerald-300 hover:text-emerald-700 active:scale-95 disabled:opacity-50"
+            className="group inline-flex items-center justify-center rounded-xl p-2 transition-all duration-200 active:scale-95 disabled:opacity-50"
+            style={{
+              backgroundColor: cardBg,
+              border: `1px solid ${cardBorder}`,
+              color: secondaryText,
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = accentBorder;
+              e.currentTarget.style.color = accentText;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = cardBorder;
+              e.currentTarget.style.color = secondaryText;
+            }}
           >
             <RefreshCw
               size={16}
-              className={`transition-transform duration-500 ${
-                loading ? "animate-spin" : "group-hover:rotate-180"
-              }`}
+              className={`transition-transform duration-500 ${loading ? "animate-spin" : "group-hover:rotate-180"}`}
             />
           </button>
-
-          {/* Language */}
-          <div className="shrink-0 inline-flex items-center gap-1 rounded-xl border border-neutral-200 bg-white px-2 py-1 text-[11px] text-neutral-700">
+          <div
+            className="shrink-0 inline-flex items-center gap-1 rounded-xl px-2 py-1 text-[11px]"
+            style={{
+              backgroundColor: cardBg,
+              border: `1px solid ${cardBorder}`,
+              color: secondaryText,
+            }}
+          >
             <Globe size={11} />
             {selectedLanguage.toUpperCase()}
           </div>
         </div>
       </div>
 
-      {/* ================= TITLE ================= */}
+      {/* TITLE */}
       {hadith.title && (
         <div className="relative z-10 mb-3">
-          <h2 className="font-sub line-clamp-2 text-sm sm:text-base font-semibold leading-6 text-neutral-900">
+          <h2
+            className="font-sub line-clamp-2 text-sm sm:text-base font-semibold leading-6"
+            style={{ color: primaryText }}
+          >
             {hadith.title}
           </h2>
         </div>
       )}
 
-      {/* ================= MAIN CONTENT ================= */}
+      {/* MAIN CONTENT */}
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Hadith Text */}
-        <div className="relative z-10 mb-4 rounded-2xl bg-neutral-50 p-4">
+        <div
+          className="relative z-10 mb-4 rounded-2xl p-4"
+          style={{ backgroundColor: surface2Bg }}
+        >
           <div
-            className={`
-            overflow-y-auto pr-1
-            ${showMore ? "max-h-[260px]" : "max-h-[170px]"}
-          `}
+            className={`overflow-y-auto pr-1 ${showMore ? "max-h-[260px]" : "max-h-[170px]"}`}
           >
             <p
-              className={`
-              leading-7 text-neutral-800
-              ${
-                isArabic ? "font-sub text-right text-base" : "text-left text-sm"
-              }
-            `}
+              className={`leading-7 ${isArabic ? "font-sub text-right text-base" : "text-left text-sm"}`}
+              style={{ color: primaryText }}
             >
               {hadith.text}
             </p>
@@ -632,45 +618,81 @@ function HadithOfTheDay() {
         {/* Metadata */}
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3">
           {/* Narrator */}
-          <div className="rounded-2xl border border-neutral-200 bg-gradient-to-br from-white to-neutral-50 p-3">
-            <div className="mb-2 flex items-center gap-1 text-[11px] font-medium text-neutral-500">
+          <div
+            className="rounded-2xl p-3"
+            style={{
+              backgroundColor: isDark ? `${colors.surface}80` : colors.surface2,
+              border: `1px solid ${cardBorder}`,
+            }}
+          >
+            <div
+              className="mb-2 flex items-center gap-1 text-[11px] font-medium"
+              style={{ color: mutedText }}
+            >
               <User2 size={12} />
             </div>
-
-            <p className="line-clamp-2 text-xs font-semibold leading-5 text-neutral-900">
+            <p
+              className="line-clamp-2 text-xs font-semibold leading-5"
+              style={{ color: primaryText }}
+            >
               {hadith.narrator}
             </p>
           </div>
 
           {/* Grade */}
-          <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-3">
-            <div className="mb-2 flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+          <div
+            className="rounded-2xl p-3"
+            style={{
+              backgroundColor: accentBg,
+              border: `1px solid ${accentBorder}`,
+            }}
+          >
+            <div
+              className="mb-2 flex items-center gap-1 text-[11px] font-medium"
+              style={{ color: accentText }}
+            >
               <BadgeCheck size={12} />
               {translatedText?.hadith?.sections?.authentication}
             </div>
-
-            <div className="inline-flex rounded-full bg-emerald-100 px-2 py-1 text-[11px] font-bold text-emerald-700">
+            <div
+              className="inline-flex rounded-full px-2 py-1 text-[11px] font-bold"
+              style={{
+                backgroundColor: isDark
+                  ? `${colors.success}30`
+                  : `${colors.success}20`,
+                color: accentText,
+              }}
+            >
               {hadith.grade}
             </div>
           </div>
         </div>
 
-        {/* ================= EXPANDABLE AREA ================= */}
+        {/* EXPANDABLE AREA */}
         <div
-          className={`
-          relative z-10 overflow-hidden transition-all duration-500
-          ${showMore ? "mt-4 max-h-[700px] opacity-100" : "max-h-0 opacity-0"}
-        `}
+          className={`relative z-10 overflow-hidden transition-all duration-500 ${
+            showMore ? "mt-4 max-h-[700px] opacity-100" : "max-h-0 opacity-0"
+          }`}
         >
           <div className="space-y-4 overflow-y-auto pr-1 max-h-[500px]">
             {/* Explanation */}
             {hadith.explanation && (
-              <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
-                <div className="mb-2 flex items-center gap-2 text-emerald-700">
+              <div
+                className="rounded-2xl p-4"
+                style={{
+                  backgroundColor: isDark
+                    ? `${colors.success}10`
+                    : `${colors.success}08`,
+                  border: `1px solid ${accentBorder}`,
+                }}
+              >
+                <div
+                  className="mb-2 flex items-center gap-2"
+                  style={{ color: accentText }}
+                >
                   <ScrollText size={14} />
                 </div>
-
-                <p className="text-xs leading-6 text-emerald-900">
+                <p className="text-xs leading-6" style={{ color: primaryText }}>
                   {hadith.explanation}
                 </p>
               </div>
@@ -678,18 +700,27 @@ function HadithOfTheDay() {
 
             {/* Benefits */}
             {hadith.benefits?.length > 0 && (
-              <div className="rounded-2xl border border-amber-100 bg-amber-50 p-4">
-                <div className="mb-3 flex items-center gap-2 text-amber-700">
+              <div
+                className="rounded-2xl p-4"
+                style={{
+                  backgroundColor: surface3Bg,
+                  border: `1px solid ${colors.border3}`,
+                }}
+              >
+                <div
+                  className="mb-3 flex items-center gap-2"
+                  style={{ color: colors.accent }}
+                >
                   <Sparkles size={14} />
                 </div>
-
                 <ul className="space-y-2">
                   {hadith.benefits.map((benefit, index) => (
                     <li
                       key={index}
-                      className="flex gap-2 text-xs leading-6 text-amber-900"
+                      className="flex gap-2 text-xs leading-6"
+                      style={{ color: primaryText }}
                     >
-                      <span>•</span>
+                      <span style={{ color: colors.accent }}>•</span>
                       <span>{benefit}</span>
                     </li>
                   ))}
@@ -698,25 +729,45 @@ function HadithOfTheDay() {
             )}
 
             {/* Reference */}
-            <div className="rounded-2xl border border-neutral-200 bg-gradient-to-br from-white to-neutral-50 p-4">
-              <div className="mb-3 flex items-center gap-2 text-xs font-medium text-neutral-500">
+            <div
+              className="rounded-2xl p-4"
+              style={{
+                backgroundColor: isDark
+                  ? `${colors.surface}80`
+                  : colors.surface2,
+                border: `1px solid ${cardBorder}`,
+              }}
+            >
+              <div
+                className="mb-3 flex items-center gap-2 text-xs font-medium"
+                style={{ color: mutedText }}
+              >
                 <BookOpen size={13} />
                 {translatedText?.explore?.content?.card?.reference}
               </div>
-
               <div className="space-y-3">
                 {/* Hadith ID */}
-                <div className="flex items-start gap-2 rounded-xl bg-neutral-100 p-3">
-                  <div className="rounded-lg bg-white p-1.5 shadow-sm">
-                    <Hash size={11} className="text-neutral-600" />
+                <div
+                  className="flex items-start gap-2 rounded-xl p-3"
+                  style={{ backgroundColor: surface2Bg }}
+                >
+                  <div
+                    className="rounded-lg p-1.5 shadow-sm"
+                    style={{ backgroundColor: cardBg }}
+                  >
+                    <Hash size={11} style={{ color: secondaryText }} />
                   </div>
-
                   <div>
-                    <p className="text-[10px] uppercase tracking-wide text-neutral-500">
+                    <p
+                      className="text-[10px] uppercase tracking-wide"
+                      style={{ color: mutedText }}
+                    >
                       {translatedText?.explore?.content?.card?.reference}
                     </p>
-
-                    <p className="text-xs font-semibold text-neutral-900">
+                    <p
+                      className="text-xs font-semibold"
+                      style={{ color: primaryText }}
+                    >
                       #{hadith.id}
                     </p>
                   </div>
@@ -724,16 +775,28 @@ function HadithOfTheDay() {
 
                 {/* Categories */}
                 {hadith.categories?.length > 0 && (
-                  <div className="rounded-xl border border-neutral-200 bg-white p-3">
-                    <p className="mb-2 text-[10px] uppercase tracking-wide text-neutral-500">
+                  <div
+                    className="rounded-xl p-3"
+                    style={{
+                      backgroundColor: cardBg,
+                      border: `1px solid ${cardBorder}`,
+                    }}
+                  >
+                    <p
+                      className="mb-2 text-[10px] uppercase tracking-wide"
+                      style={{ color: mutedText }}
+                    >
                       <MdOutlineTopic />
                     </p>
-
                     <div className="flex flex-wrap gap-1.5">
                       {hadith.categories.map((category, index) => (
                         <span
                           key={index}
-                          className="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-semibold text-emerald-700"
+                          className="rounded-full px-2 py-1 text-[10px] font-semibold"
+                          style={{
+                            backgroundColor: accentBg,
+                            color: accentText,
+                          }}
                         >
                           {categoriesMap.get(category?.title) ||
                             category?.title ||
@@ -749,12 +812,23 @@ function HadithOfTheDay() {
 
                 {/* Source */}
                 {hadith.reference && (
-                  <div className="rounded-xl border border-neutral-200 bg-white p-3">
-                    <p className="mb-1 text-[10px] uppercase tracking-wide text-neutral-500">
+                  <div
+                    className="rounded-xl p-3"
+                    style={{
+                      backgroundColor: cardBg,
+                      border: `1px solid ${cardBorder}`,
+                    }}
+                  >
+                    <p
+                      className="mb-1 text-[10px] uppercase tracking-wide"
+                      style={{ color: mutedText }}
+                    >
                       <MdSource />
                     </p>
-
-                    <p className="text-xs leading-5 text-neutral-800">
+                    <p
+                      className="text-xs leading-5"
+                      style={{ color: secondaryText }}
+                    >
                       {hadith.reference}
                     </p>
                   </div>
@@ -765,15 +839,24 @@ function HadithOfTheDay() {
         </div>
       </div>
 
-      {/* ================= BUTTON ================= */}
+      {/* BUTTON */}
       <div className="relative z-10 mt-4 pt-2">
         <button
           onClick={() => setShowMore((prev) => !prev)}
-          className="
-          w-full rounded-2xl border border-neutral-200 bg-white
-          px-4 py-2 text-xs font-semibold text-neutral-700
-          transition-all hover:border-emerald-300 hover:text-emerald-700
-        "
+          className="w-full rounded-2xl px-4 py-2 text-xs font-semibold transition-all"
+          style={{
+            backgroundColor: cardBg,
+            border: `1px solid ${cardBorder}`,
+            color: secondaryText,
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = accentBorder;
+            e.currentTarget.style.color = accentText;
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = cardBorder;
+            e.currentTarget.style.color = secondaryText;
+          }}
         >
           {showMore
             ? translatedText?.contentNormal?.hadithCard?.showLess

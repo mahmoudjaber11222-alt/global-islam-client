@@ -1,151 +1,139 @@
-/**
- * @typedef {Object} ButtonProps
- *
- * @property {React.ReactNode} children
- * Content rendered inside the button (text, icons, etc.).
- *
- * @property {() => void} [onClick]
- * Click handler executed when the button is pressed.
- *
- * @property {"primary"|"secondary"|"success"|"danger"|"warning"|"info"|"white"|"dark"|"muted"|"outline"|"ghost"|"soft"|"glass"|"link"|"custom"} [theme="dark"]
- * Visual theme of the button.
- *
- * Available themes:
- * - primary → main brand action (blue)
- * - secondary → secondary brand action (indigo)
- * - success → success state (green)
- * - danger → destructive action (red)
- * - warning → warning state (amber)
- * - info → informational action (sky blue)
- * - white → light UI button (bordered white)
- * - dark → dark filled button
- * - muted → neutral soft button
- * - outline → bordered transparent button
- * - ghost → minimal hover-only button
- * - soft → light background neutral button
- * - glass → blurred glassmorphism button
- * - link → text-only hyperlink style button
- * - custom → fully controlled via `customClass`
- *
- * @property {"sm"|"md"|"lg"} [size="md"]
- * Button size controlling padding and text size:
- * - sm → small compact button
- * - md → default size
- * - lg → large prominent button
- *
- * @property {boolean} [fullWidth=false]
- * If true, button stretches to fill its container width.
- *
- * @property {boolean} [disabled=false]
- * Disables interaction and applies visual disabled state.
- *
- * @property {string} [customClass=""]
- * Extra Tailwind classes appended when using `custom` theme
- * or for overriding default styles.
- */
+import { useTheme } from "../../context/ThemeProvider";
 
 /**
- * Button Component
- *
- * A highly reusable, theme-driven button component designed for:
- * - dashboards
- * - forms
- * - navigation actions
- * - CTA systems
- *
- * Features:
- * - 15+ design system themes
- * - 3 size variants (sm, md, lg)
- * - full-width support
- * - disabled state handling
- * - extensible custom styling
- *
- * @param {ButtonProps} props
- *
- * @example
- * <Button theme="primary" onClick={handleClick}>
- *   Save Changes
- * </Button>
- *
- * @example
- * <Button theme="ghost" size="sm">
- *   Cancel
- * </Button>
- *
- * @example
- * <Button theme="danger" fullWidth>
- *   Delete Account
- * </Button>
- */ function Button({
+ * @typedef {Object} ButtonProps
+ * @property {React.ReactNode} children
+ * @property {() => void} [onClick]
+ * @property {"primary"|"secondary"|"success"|"danger"|"warning"|"info"|"accent"|"white"|"dark"|"muted"|"outline"|"ghost"|"soft"|"glass"|"link"|"custom"} [theme="dark"]
+ * @property {"sm"|"md"|"lg"} [size="md"]
+ * @property {boolean} [fullWidth=false]
+ * @property {boolean} [disabled=false]
+ * @property {string} [customClass=""]
+ */
+
+function Button({
   children,
   onClick,
   theme = "dark",
   size = "md",
   fullWidth = false,
   disabled = false,
-  customClass = ""
+  customClass = "",
 }) {
-  const THEMES = {
-    primary:
-      "bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm hover:shadow-md",
+  const { colors, isDark } = useTheme();
 
-    secondary:
-      "bg-indigo-600 text-white hover:bg-indigo-700 active:bg-indigo-800 shadow-sm hover:shadow-md",
+  const baseStyles =
+    "inline-flex items-center justify-center rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2";
 
-    success:
-      "bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 shadow-sm hover:shadow-md",
-
-    danger:
-      "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 shadow-sm hover:shadow-md",
-
-    warning:
-      "bg-amber-500 text-white hover:bg-amber-600 active:bg-amber-700 shadow-sm hover:shadow-md",
-
-    info: "bg-sky-500 text-white hover:bg-sky-600 active:bg-sky-700 shadow-sm hover:shadow-md",
-
-    white:
-      "bg-white text-gray-800 border border-gray-300 hover:bg-gray-50 active:bg-gray-100",
-
-    dark: "bg-gray-900 text-white hover:bg-gray-800 active:bg-gray-700",
-
-    muted: "bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300",
-
-    outline:
-      "border border-gray-300 text-gray-700 hover:bg-gray-100 active:bg-gray-200",
-
-    ghost: "text-gray-700 hover:bg-gray-100 active:bg-gray-200",
-
-    soft: "bg-gray-50 text-gray-700 hover:bg-gray-100 active:bg-gray-200",
-
-    glass:
-      "bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20",
-
-    link: "text-blue-600 hover:underline active:text-blue-800",
-
-    custom: customClass
-  };
   const SIZES = {
     sm: "px-3 py-1.5 text-xs",
     md: "px-4 py-2 text-sm",
-    lg: "px-5 py-3 text-base"
+    lg: "px-5 py-3 text-base",
   };
+
+  // Generate theme styles dynamically based on current mode
+  const getThemeStyles = () => {
+    switch (theme) {
+      case "primary":
+        return {
+          backgroundColor: isDark ? "#4a7ab8" : "#3a6aa8",
+          color: "#ffffff",
+          boxShadow: isDark
+            ? "0 2px 8px rgba(74,122,184,0.3)"
+            : "0 2px 8px rgba(58,106,168,0.2)",
+        };
+      case "accent":
+        return {
+          backgroundColor: colors.accent,
+          color: isDark ? "#0c0c0e" : "#ffffff",
+          boxShadow: `0 2px 8px ${colors.accent}40`,
+        };
+      case "success":
+        return {
+          backgroundColor: colors.success,
+          color: "#ffffff",
+          boxShadow: `0 2px 8px ${colors.success}40`,
+        };
+      case "danger":
+        return {
+          backgroundColor: colors.error,
+          color: "#ffffff",
+          boxShadow: `0 2px 8px ${colors.error}40`,
+        };
+      case "warning":
+        return {
+          backgroundColor: isDark ? "#c0a060" : "#b89030",
+          color: isDark ? "#0c0c0e" : "#ffffff",
+        };
+      case "white":
+        return {
+          backgroundColor: colors.surface,
+          color: colors.primary,
+          border: `1px solid ${colors.border}`,
+        };
+      case "dark":
+        return {
+          backgroundColor: colors.surface2,
+          color: colors.primary,
+        };
+      case "muted":
+        return {
+          backgroundColor: colors.surface2,
+          color: colors.secondary,
+        };
+      case "outline":
+        return {
+          backgroundColor: "transparent",
+          color: colors.primary,
+          border: `1px solid ${colors.border}`,
+        };
+      case "ghost":
+        return {
+          backgroundColor: "transparent",
+          color: colors.secondary,
+        };
+      case "soft":
+        return {
+          backgroundColor: colors.surface3,
+          color: colors.primary,
+        };
+      case "glass":
+        return {
+          backgroundColor: `${colors.surface}10`,
+          color: colors.primary,
+          border: `1px solid ${colors.border}20`,
+          backdropFilter: "blur(12px)",
+        };
+      case "link":
+        return {
+          backgroundColor: "transparent",
+          color: colors.accent,
+          textDecoration: "none",
+        };
+      case "custom":
+        return {};
+      default:
+        return {
+          backgroundColor: colors.surface2,
+          color: colors.primary,
+        };
+    }
+  };
+
+  const themeStyles = getThemeStyles();
 
   return (
     <button
       onClick={onClick}
       disabled={disabled}
       className={`
-        inline-flex items-center justify-center
-        rounded-xl font-medium
-        transition-all duration-200
-        focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500/90 
-
+        ${baseStyles}
         ${SIZES[size]}
-        ${THEMES[theme]}
         ${fullWidth ? "w-full" : "sm:w-fit w-full"}
-
-        ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
+        ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:brightness-110 active:brightness-90"}
+        ${customClass}
       `}
+      style={themeStyles}
     >
       {children}
     </button>

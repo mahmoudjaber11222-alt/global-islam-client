@@ -1,27 +1,25 @@
 import { useEffect, useRef, useState } from "react";
-import { HiOutlineUserCircle } from "react-icons/hi2";
+import { motion, AnimatePresence } from "framer-motion";
+import { User, ChevronUp, Check } from "lucide-react";
 
+import { useTheme } from "../../context/ThemeProvider";
 export default function AudioWrapper({
   children,
   reciters = [],
   value,
-  onChange,
+  onChange
 }) {
   const [open, setOpen] = useState(false);
   const [internalSelected, setInternalSelected] = useState(reciters[0]);
-
   const ref = useRef(null);
+  const { colors, isDark } = useTheme();
 
   const selected = value ?? internalSelected;
 
-  // close on outside click
   useEffect(() => {
     const handler = (e) => {
-      if (ref.current && !ref.current.contains(e.target)) {
-        setOpen(false);
-      }
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
     };
-
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, []);
@@ -29,83 +27,92 @@ export default function AudioWrapper({
   const handleSelect = (reciter) => {
     if (onChange) onChange(reciter);
     else setInternalSelected(reciter);
-
     setOpen(false);
   };
 
   return (
-    <div
-      className="
-        fixed bottom-0 left-0 z-50
-        w-full
-        border-t border-gray-800/80
-        bg-black/95 backdrop-blur-md
-        shadow-[0_-8px_30px_rgba(0,0,0,0.35)]
-        animate-in slide-in-from-bottom-4 fade-in
-        duration-500 ease-out
-      "
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-20">
-        {/* LEFT: Reciter dropdown */}
-        <div className="relative" ref={ref}>
-          {/* Icon button */}
-          <button
-            onClick={() => setOpen((p) => !p)}
-            className="
-              flex items-center justify-center
-              h-10 w-10
-              rounded-full
-              bg-gray-900 text-gray-300
-              hover:bg-gray-800 hover:text-white
-              transition-all duration-300
-              active:scale-90
-            "
+    <div className="flex items-center justify-between gap-4">
+      {/* Reciter Dropdown */}
+      <div className="relative" ref={ref}>
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setOpen((p) => !p)}
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border transition-all duration-200"
+          style={{
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+            color: colors.primary
+          }}
+        >
+          <User size={16} style={{ color: colors.tertiary }} />
+          <span className="text-sm font-medium max-w-[120px] truncate">
+            {selected?.name || "Select Reciter"}
+          </span>
+          <motion.div
+            animate={{ rotate: open ? 180 : 0 }}
+            transition={{ duration: 0.2 }}
           >
-            <HiOutlineUserCircle className="text-[20px]" />
-          </button>
+            <ChevronUp size={14} style={{ color: colors.tertiary }} />
+          </motion.div>
+        </motion.button>
 
-          {/* Dropdown */}
-          <div
-            className={`
-              absolute bottom-12 left-0
-              w-56
-              rounded-xl
-              border border-gray-800
-              bg-black/95 backdrop-blur-md
-              shadow-lg overflow-auto
-
-              transition-all duration-200 origin-bottom
-              ${
-                open
-                  ? "opacity-100 scale-100"
-                  : "opacity-0 scale-95 pointer-events-none"
-              }
-            `}
-          >
-            {reciters.map((r) => {
-              const id = r.id;
-
-              return (
-                <button
-                  key={id}
-                  onClick={() => handleSelect(r)}
-                  className="
-                    w-full text-left px-4 py-2
-                    text-sm text-gray-300
-                    hover:bg-gray-900 hover:text-white
-                    transition
-                  "
-                >
-                  {r.name}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* CENTER / RIGHT */}
-        {children}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              className="absolute bottom-full left-0 mb-2 w-64 rounded-2xl border overflow-hidden shadow-2xl max-h-72 overflow-y-auto"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+                boxShadow: isDark
+                  ? "0 25px 50px -12px rgba(0,0,0,0.5)"
+                  : "0 25px 50px -12px rgba(0,0,0,0.1)"
+              }}
+            >
+              {reciters.map((r) => {
+                const isSelected = (selected?.id || selected) === r.id;
+                return (
+                  <button
+                    key={r.id}
+                    onClick={() => handleSelect(r)}
+                    className="w-full flex items-center justify-between px-4 py-3 text-left text-sm transition-all duration-150 border-b last:border-0"
+                    style={{
+                      color: isSelected ? colors.accent : colors.primary,
+                      backgroundColor: isSelected
+                        ? colors.accentMuted
+                        : "transparent",
+                      fontWeight: isSelected ? 600 : 400,
+                      borderColor: colors.border
+                    }}
+                    onMouseEnter={(e) => {
+                      if (!isSelected)
+                        e.currentTarget.style.backgroundColor = isDark
+                          ? colors.surface4
+                          : colors.surface2;
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!isSelected)
+                        e.currentTarget.style.backgroundColor = "transparent";
+                    }}
+                  >
+                    <span>{r.name}</span>
+                    {isSelected && (
+                      <Check size={14} style={{ color: colors.accent }} />
+                    )}
+                  </button>
+                );
+              })}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
+
+      {/* Player */}
+      <div className="flex-1">{children}</div>
     </div>
   );
 }

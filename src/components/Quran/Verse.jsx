@@ -1,14 +1,10 @@
-// import your language context
-// import { LanguageContext } from "../context/LanguageContext";
-
-import { useEffect, useState } from "react";
-import { HiMiniSpeakerWave } from "react-icons/hi2";
-
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Volume2, Languages, Copy, Check } from "lucide-react";
 import useLanguage from "../../hooks/useLanguage";
-import { HiOutlineLightBulb } from "react-icons/hi2";
 import TranslationBox from "./TranslationBox";
-import { IoCloseCircleOutline } from "react-icons/io5";
-
+import useStaticText from "../../hooks/useStaticText";
+import { useTheme } from "../../context/ThemeProvider";
 function Verse({
   verse,
   selectedReciter,
@@ -16,108 +12,163 @@ function Verse({
   surah_ar,
   surahNumber,
   handleAudioClick,
+  index = 0
 }) {
   const { selectedLanguage } = useLanguage();
-  const arabicVerse = surah_ar?.ayahs?.find(
-    (item) => item.number === verse.number,
-  );
+  const { colors, isDark } = useTheme();
+  const { translatedText } = useStaticText();
   const [showTranslation, setShowTranslation] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  // useEffect(()=>{
-  //   async function getTrVerse(){
-  //     try{
+  const verseNumber = verse?.numberInSurah;
+  const verseText = verse?.text;
+  const arabicVerse = surah_ar?.ayahs?.find(
+    (item) => item.number === verse?.number
+  );
 
-  //       const resp = await fetch("https://global-islam5-islam-g-5.hf.space/quran/",{
-  //         method: "POST",
-  //         body: JSON.stringify({ surah_number:surahNumber, ayah_number:verse?.numberInSurah,language_code:selectedLanguage }),
-  //         headers: {
-  //           "content-type": "application/json",
-  //         },
-  //       })
-  //       if(!resp.ok){
-  //         throw new Error("something went wrong")
-  //       }
-  //       const result  =await resp.json(0);
-  //       console.log(result)
-  //     }catch(err){
-  //       console.log(err);
-  //     }
-  //   }
-  //   getTrVerse();
+  function onPlay() {
+    if (isPlaying) {
+      setIsPlaying(false);
+      return;
+    }
+    setIsPlaying(true);
+    handleAudioClick(verseNumber, surahNumber, selectedReciter).catch(() =>
+      setIsPlaying(false)
+    );
+  }
 
-  // },[surahNumber , verse?.numberInSurah , selectedLanguage]);
+  function onCopy() {
+    const text = `${arabicVerse?.text || verseText} [${surahNumber}:${verseNumber}]`;
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  // ─── Dynamic colors ───
+  const cardBg = colors.surface;
+  const textColor = colors.primary;
+  const mutedColor = colors.tertiary;
+  const accentColor = colors.accent;
+  const borderColor = colors.border;
+
+  const numberBg = isDark ? colors.surface5 : colors.surface2;
+  const numberText = isDark ? colors.successText : colors.secondary;
+
+  const actionBtnBase = {
+    backgroundColor: cardBg,
+    borderColor: borderColor,
+    color: mutedColor
+  };
+
+  const actionActiveStyle = {
+    backgroundColor: accentColor,
+    borderColor: accentColor,
+    color: isDark ? colors.background : "#ffffff"
+  };
+
+  const playingGlow = isDark
+    ? "shadow-[0_0_0_4px_rgba(212,168,83,0.2)]"
+    : "shadow-[0_0_0_4px_rgba(184,134,11,0.15)]";
 
   return (
-    <div className="py-4 border-b border-gray-200 space-y-2">
-      {/* Arabic Text */}
-      <p className="text-xl leading-loose text-right font-serif">
-        {arabicVerse?.text.concat(` (${verse.numberInSurah})`)}
-      </p>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.4,
+        delay: index * 0.04,
+        ease: [0.22, 1, 0.36, 1]
+      }}
+      className={`
+        group relative rounded-2xl border p-6 transition-all duration-300
+        hover:shadow-[0_8px_30px_rgba(0,0,0,${isDark ? "0.3" : "0.08"})]
+      `}
+      style={{
+        backgroundColor: cardBg,
+        borderColor: borderColor
+      }}
+    >
+      {/* Action Buttons */}
+      <div className="absolute top-5 right-5 flex items-center gap-1.5 opacity-0 translate-y-[-4px] group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-250">
+        <button
+          onClick={onCopy}
+          className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-150 hover:opacity-80`}
+          style={
+            copied
+              ? {
+                  backgroundColor: isDark ? colors.surface5 : "#f0fdf4",
+                  borderColor: isDark ? colors.successText : "#86efac",
+                  color: isDark ? colors.successText : "#16a34a"
+                }
+              : actionBtnBase
+          }
+          title="Copy"
+        >
+          {copied ? <Check size={14} /> : <Copy size={14} />}
+        </button>
 
-      {/* Translation (based on global language or toggle) */}
-      {!isArabic && (
-        <p className="text-sm text-gray-600 leading-relaxed">
-          {verse?.text?.concat(` (${verse.numberInSurah})`)}
+        <button
+          onClick={() => setShowTranslation(!showTranslation)}
+          className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-150 hover:opacity-80`}
+          style={showTranslation ? actionActiveStyle : actionBtnBase}
+          title={translatedText?.other?.translation}
+        >
+          <Languages size={14} />
+        </button>
+
+        <button
+          onClick={onPlay}
+          className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-150 hover:opacity-80 ${isPlaying ? playingGlow : ""}`}
+          style={isPlaying ? actionActiveStyle : actionBtnBase}
+          title="Play Audio"
+        >
+          <Volume2 size={14} />
+        </button>
+      </div>
+
+      {/* Arabic Text */}
+      <div className="pr-12 pt-1">
+        <p
+          className="font-['Noto_Naskh_Arabic',serif] text-[26px] leading-[2.4] text-right"
+          style={{ color: textColor }}
+          dir="rtl"
+        >
+          {arabicVerse?.text}
+          <span
+            className="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 text-xs font-bold mr-2 ml-1 align-middle"
+            style={{
+              borderColor: accentColor,
+              color: accentColor
+            }}
+          >
+            {verseNumber}
+          </span>
+        </p>
+      </div>
+
+      {/* Translation Text (inline for non-Arabic) */}
+      {!isArabic && verseText && (
+        <p
+          className="mt-4 text-sm leading-relaxed border-t pt-4"
+          style={{
+            color: mutedColor,
+            borderColor: borderColor
+          }}
+        >
+          {verseText}
         </p>
       )}
 
-      {/* Actions */}
-      <div className="flex items-center justify-end gap-3">
-        {showTranslation ? (
-          <IoCloseCircleOutline
-            className="rounded-full hover:opacity-80 cursor-pointer w-5 h-5"
-            onClick={() => setShowTranslation((prev) => !prev)}
-          />
-        ) : (
-          <button
-            onClick={() => setShowTranslation((prev) => !prev)}
-            className={`text-xs px-3 py-1 rounded-full border border-gray-300 hover:bg-gray-100 transition`}
-          >
-            <HiOutlineLightBulb />
-          </button>
-        )}
-
-        <button
-          onClick={async () =>
-            await handleAudioClick(
-              verse?.numberInSurah,
-              surahNumber,
-              selectedReciter,
-            )
-          }
-          className="
-          hover:text-white
-    inline-flex items-center justify-center
-    p-2
-    bg-white/80
-    text-black
-    border border-gray-200
-    rounded-md
-
-    transition-all duration-200 ease-in-out
-
-    hover:bg-black
-  
-    
-
-    active:scale-95
-
-    focus:outline-none focus:ring-2 focus:ring-green-300
-    cursor-pointer
-  "
-        >
-          <HiMiniSpeakerWave className="text-[16px]" />
-        </button>
-      </div>
+      {/* Expandable Translation Box */}
       {showTranslation && selectedLanguage !== "ar" && (
         <TranslationBox
-          selectedLanguage={selectedLanguage}
           surahNumber={surahNumber}
-          verseNumber={verse?.numberInSurah}
-          key={surahNumber + "" + verse?.numberInSurah}
+          verseNumber={verseNumber}
+          selectedLanguage={selectedLanguage}
         />
       )}
-    </div>
+    </motion.div>
   );
 }
 

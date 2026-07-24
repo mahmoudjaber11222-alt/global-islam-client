@@ -1,574 +1,674 @@
-import { useEffect, useState } from "react";
+import React, {
+  useEffect,
+  useState,
+  useMemo,
+  useCallback,
+  useRef
+} from "react";
 import { NavLink } from "react-router-dom";
 import { IoMenu, IoClose, IoChevronDown } from "react-icons/io5";
-import { HiOutlineGlobeAlt } from "react-icons/hi2";
 import { FaRobot } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
 import { fireEvent } from "../service/events";
 import { getUUID } from "../utils/uuid";
 import useLocalStorage from "../hooks/useLocalStorage";
 import useStaticText from "../hooks/useStaticText";
 import { getLocationInfo } from "../service/location";
 import useLanguage from "../hooks/useLanguage";
+import { useTheme } from "../context/ThemeProvider";
 
-function Navbar({ logo, languageSelector, showLanguages = true }) {
-  const { translatedText } = useStaticText();
-  const { selectedLanguage } = useLanguage();
-  const [open, setOpen] = useState(false);
-  const [desktopDropdown, setDesktopDropdown] = useState(null);
-  const [generateUUID, setGenerateUUID] = useState(null);
-  const [mobileDropdown, setMobileDropdown] = useState(null);
+// ── Theme-aware color generator ───────────────────────────
 
-  const [storageItem, setStorageItem] = useLocalStorage(
-    "session_id",
-    generateUUID
-  );
-
-  useEffect(() => {
-    setStorageItem(generateUUID);
-  }, [setStorageItem, generateUUID]);
-
-  useEffect(() => {
-    setGenerateUUID(getUUID());
-  }, []);
-
-  async function handleClick(item) {
-    async function postData() {
-      const location = await getLocationInfo();
-      const { ip, country } = location;
-
-      await fireEvent("visit", storageItem, ip, {
-        name: item.eventName,
-        countryName: country
-      });
-    }
-
-    if (item.eventName !== "Dashboard") {
-      await postData();
-    }
+const generateColorMap = (colors, isDark) => ({
+  emerald: {
+    activeBg: isDark ? "bg-emerald-700" : "bg-emerald-600",
+    activeText: "text-white",
+    text: isDark ? `text-[${colors.secondary}]` : `text-[${colors.secondary}]`,
+    hoverBg: isDark ? `hover:bg-[${colors.surface2}]` : `hover:bg-emerald-50`,
+    dot: isDark ? colors.success : "#10b981",
+    border: isDark ? colors.border : "#d1fae5"
+  },
+  sky: {
+    activeBg: isDark ? "bg-sky-700" : "bg-sky-600",
+    activeText: "text-white",
+    text: isDark ? `text-[${colors.secondary}]` : `text-[${colors.secondary}]`,
+    hoverBg: isDark ? `hover:bg-[${colors.surface2}]` : `hover:bg-sky-50`,
+    dot: isDark ? colors.accent : "#0ea5e9",
+    border: isDark ? colors.border : "#e0f2fe"
+  },
+  amber: {
+    activeBg: isDark ? "bg-amber-700" : "bg-amber-600",
+    activeText: "text-white",
+    text: isDark ? `text-[${colors.secondary}]` : `text-[${colors.secondary}]`,
+    hoverBg: isDark ? `hover:bg-[${colors.surface2}]` : `hover:bg-amber-50`,
+    dot: isDark ? colors.accent : "#f59e0b",
+    border: isDark ? colors.border : "#fef3c7"
+  },
+  rose: {
+    activeBg: isDark ? "bg-rose-700" : "bg-rose-600",
+    activeText: "text-white",
+    text: isDark ? `text-[${colors.secondary}]` : `text-[${colors.secondary}]`,
+    hoverBg: isDark ? `hover:bg-[${colors.surface2}]` : `hover:bg-rose-50`,
+    dot: isDark ? colors.error : "#f43f5e",
+    border: isDark ? colors.border : "#ffe4e6"
+  },
+  violet: {
+    activeBg: isDark ? "bg-violet-700" : "bg-violet-600",
+    activeText: "text-white",
+    text: isDark ? `text-[${colors.secondary}]` : `text-[${colors.secondary}]`,
+    hoverBg: isDark ? `hover:bg-[${colors.surface2}]` : `hover:bg-violet-50`,
+    dot: isDark ? colors.accent : "#8b5cf6",
+    border: isDark ? colors.border : "#ede9fe"
+  },
+  orange: {
+    activeBg: isDark ? "bg-orange-700" : "bg-orange-600",
+    activeText: "text-white",
+    text: isDark ? `text-[${colors.secondary}]` : `text-[${colors.secondary}]`,
+    hoverBg: isDark ? `hover:bg-[${colors.surface2}]` : `hover:bg-orange-50`,
+    dot: isDark ? colors.accent : "#f97316",
+    border: isDark ? colors.border : "#ffedd5"
+  },
+  slate: {
+    activeBg: isDark ? `bg-[${colors.surface2}]` : "bg-slate-700",
+    activeText: isDark ? `text-[${colors.primary}]` : "text-white",
+    text: isDark ? `text-[${colors.secondary}]` : `text-[${colors.secondary}]`,
+    hoverBg: isDark ? `hover:bg-[${colors.surface2}]` : `hover:bg-slate-100`,
+    dot: isDark ? colors.quaternary : "#64748b",
+    border: isDark ? colors.border : "#e2e8f0"
+  },
+  cyan: {
+    activeBg: isDark ? "bg-cyan-700" : "bg-cyan-600",
+    activeText: "text-white",
+    text: isDark ? `text-[${colors.secondary}]` : `text-[${colors.secondary}]`,
+    hoverBg: isDark ? `hover:bg-[${colors.surface2}]` : `hover:bg-cyan-50`,
+    dot: isDark ? colors.accent : "#06b6d4",
+    border: isDark ? colors.border : "#cffafe"
+  },
+  ai: {
+    activeBg: "bg-gradient-to-r from-violet-600 to-indigo-600",
+    activeText: "text-white",
+    text: "text-white",
+    hoverBg: "",
+    dot: "#ffffff",
+    border: "transparent"
   }
+});
 
-  const isAI = (name) => name === "AI Assistant";
+const dropdownVariants = {
+  hidden: { opacity: 0, y: -4, scale: 0.98 },
+  visible: { opacity: 1, y: 0, scale: 1 }
+};
 
-  const listItems = [
-    {
-      name: translatedText?.navbar?.routes?.home,
-      value: "/home",
-      eventName: "Home",
-      color: "emerald",
-      icon: null
-    },
-    {
-      name: translatedText?.navbar?.routes?.prayers,
-      value: "/prayers",
-      eventName: "Prayers",
-      color: "sky",
-      icon: null
-    },
-    {
-      name: translatedText?.navbar?.routes?.quran,
-      value: "/quran",
-      eventName: "Quran",
-      color: "amber",
-      icon: null
-    },
-    {
-      name: translatedText?.navbar?.routes?.athkar,
-      value: "/mentions",
-      eventName: "Athkar",
-      color: "rose",
-      icon: null
-    },
-    {
-      name: translatedText?.navbar?.routes?.articles,
-      value: "/articles",
-      eventName: "Articles",
-      color: "violet",
-      icon: null,
-      nestedList: [
-        {
-          name: translatedText?.navbar?.routes?.articlesNested?.islamicHistory,
-          value: "/article/article-islamic-history-001",
-          eventName: "Islamic History",
-          color: "violet"
-        },
-        {
-          name: translatedText?.navbar?.routes?.articlesNested?.prayerInIslam,
-          value: "/article/article-salat-how-to-pray-001",
-          eventName: "Prayer in Islam",
-          color: "violet"
-        },
-        {
-          name: translatedText?.navbar?.routes?.articlesNested?.womenInIslam,
-          value: "/article/article-woman-islam-001",
-          eventName: "Women in Islam",
-          color: "violet"
-        },
-        {
-          name: translatedText?.navbar?.routes?.articlesNested?.purification,
-          value: "/article/article-tahara-wudu-002",
-          eventName: "Purification & Ablution",
-          color: "violet"
-        }
-      ]
-    },
-    {
-      name: translatedText?.navbar?.routes?.learn,
-      value: "/learn",
-      eventName: "Learn",
-      color: "orange",
-      icon: null,
-      nestedList: [
-        {
-          name: translatedText?.navbar?.routes?.learnNested?.quranTajweed,
-          value: "/learn/quran",
-          eventName: "Learn Quran & Tajweed",
-          color: "orange"
-        },
-        {
-          name: translatedText?.navbar?.routes?.learnNested?.arabic,
-          value: "/learn/arabic",
-          eventName: "Learn Arabic",
-          color: "orange"
-        }
-      ]
-    },
-    {
-      name: translatedText?.navbar?.routes?.dashboard,
-      value: "/signin",
-      eventName: "Dashboard",
-      color: "slate",
-      icon: null
-    },
-    {
-      name: translatedText?.compareRelg?.staticText?.navbar,
-      value: "/religion-comparison",
-      eventName: "Religion Comparison",
-      color: "cyan",
-      icon: null
-    },
-    {
-      name: translatedText?.navbar?.routes?.aiAssistant,
-      value: "/global-islam-ai",
-      eventName: "AI Assistant",
-      color: "ai",
-      icon: <FaRobot size={16} />
-    }
-  ];
+// ── Sub-components ────────────────────────────────────────
 
-  const isAIItem = (item) => item.eventName === "AI Assistant";
+const AIButton = React.memo(({ item, onClick }) => {
+  const { colors } = useTheme();
+  return (
+    <NavLink
+      to={item.value}
+      onClick={onClick}
+      className="group relative flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-300 overflow-hidden shrink-0"
+      style={({ isActive }) => ({
+        color: colors.primary,
+        backgroundColor: isActive ? "#d4a853" : undefined
+      })}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = "#d4a853";
+        e.currentTarget.style.boxShadow =
+          "0 0 20px rgba(212,168,83,0.15), 0 0 0 1px rgba(212,168,83,0.3)";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = "#2a2a35";
+        e.currentTarget.style.boxShadow = "0 0 0 0 rgba(212,168,83,0)";
+      }}
+    >
+      <span className="relative flex h-1.5 w-1.5">
+        <span
+          className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+          style={{ backgroundColor: "#d4a853" }}
+        />
+        <span
+          className="relative inline-flex rounded-full h-1.5 w-1.5"
+          style={{ backgroundColor: "#d4a853" }}
+        />
+      </span>
+      <FaRobot
+        size={13}
+        className="transition-transform duration-300 group-hover:rotate-12 shrink-0"
+        style={({ isActive }) => ({
+          color: isActive ? colors.primary : "#d4a853"
+        })}
+      />
+      <span className="tracking-wide whitespace-nowrap">{item.name}</span>
+    </NavLink>
+  );
+});
 
-  // Color mapping for consistent, accessible palette
-  const colorMap = {
-    emerald: {
-      bg: "bg-emerald-50",
-      bgHover: "hover:bg-emerald-100",
-      text: "text-emerald-700",
-      textHover: "hover:text-emerald-900",
-      border: "border-emerald-200",
-      activeBg: "bg-emerald-600",
-      activeText: "text-white",
-      dot: "bg-emerald-500",
-      ring: "focus-visible:ring-emerald-500"
-    },
-    sky: {
-      bg: "bg-sky-50",
-      bgHover: "hover:bg-sky-100",
-      text: "text-sky-700",
-      textHover: "hover:text-sky-900",
-      border: "border-sky-200",
-      activeBg: "bg-sky-600",
-      activeText: "text-white",
-      dot: "bg-sky-500",
-      ring: "focus-visible:ring-sky-500"
-    },
-    amber: {
-      bg: "bg-amber-50",
-      bgHover: "hover:bg-amber-100",
-      text: "text-amber-700",
-      textHover: "hover:text-amber-900",
-      border: "border-amber-200",
-      activeBg: "bg-amber-600",
-      activeText: "text-white",
-      dot: "bg-amber-500",
-      ring: "focus-visible:ring-amber-500"
-    },
-    rose: {
-      bg: "bg-rose-50",
-      bgHover: "hover:bg-rose-100",
-      text: "text-rose-700",
-      textHover: "hover:text-rose-900",
-      border: "border-rose-200",
-      activeBg: "bg-rose-600",
-      activeText: "text-white",
-      dot: "bg-rose-500",
-      ring: "focus-visible:ring-rose-500"
-    },
-    violet: {
-      bg: "bg-violet-50",
-      bgHover: "hover:bg-violet-100",
-      text: "text-violet-700",
-      textHover: "hover:text-violet-900",
-      border: "border-violet-200",
-      activeBg: "bg-violet-600",
-      activeText: "text-white",
-      dot: "bg-violet-500",
-      ring: "focus-visible:ring-violet-500"
-    },
-    orange: {
-      bg: "bg-orange-50",
-      bgHover: "hover:bg-orange-100",
-      text: "text-orange-700",
-      textHover: "hover:text-orange-900",
-      border: "border-orange-200",
-      activeBg: "bg-orange-600",
-      activeText: "text-white",
-      dot: "bg-orange-500",
-      ring: "focus-visible:ring-orange-500"
-    },
-    slate: {
-      bg: "bg-slate-100",
-      bgHover: "hover:bg-slate-200",
-      text: "text-slate-700",
-      textHover: "hover:text-slate-900",
-      border: "border-slate-200",
-      activeBg: "bg-slate-800",
-      activeText: "text-white",
-      dot: "bg-slate-500",
-      ring: "focus-visible:ring-slate-500"
-    },
-    cyan: {
-      bg: "bg-cyan-50",
-      bgHover: "hover:bg-cyan-100",
-      text: "text-cyan-700",
-      textHover: "hover:text-cyan-900",
-      border: "border-cyan-200",
-      activeBg: "bg-cyan-600",
-      activeText: "text-white",
-      dot: "bg-cyan-500",
-      ring: "focus-visible:ring-cyan-500"
-    },
-    ai: {
-      bg: "bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600",
-      bgHover: "hover:shadow-[0_12px_35px_rgba(124,58,237,0.55)]",
-      text: "text-white",
-      textHover: "",
-      border: "border-transparent",
-      activeBg:
-        "bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600",
-      activeText: "text-white",
-      dot: "bg-white",
-      ring: "focus-visible:ring-violet-500"
-    }
-  };
-
-  const getColors = (colorKey) => colorMap[colorKey] || colorMap.slate;
+const SimpleNavItem = React.memo(({ item, colorConfig, onClick }) => {
+  const { colors } = useTheme();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur-xl shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* MAIN ROW */}
-        <div className="grid grid-cols-[auto_1fr_auto] items-center h-18 sm:h-20 gap-4 sm:gap-6">
-          {/* LOGO */}
-          <div className="flex items-center shrink-0">
+    <NavLink
+      to={item.value}
+      onClick={onClick}
+      className={({ isActive }) =>
+        `flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs xl:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+          isActive
+            ? `${colorConfig.activeBg} ${colorConfig.activeText} shadow-sm`
+            : `hover:${colorConfig.hoverBg}`
+        }`
+      }
+      style={({ isActive }) => ({
+        color: isActive ? undefined : colors.secondary
+      })}
+    >
+      <span className="w-1.5 h-1.5 rounded-full shrink-0" />
+      {item.name}
+    </NavLink>
+  );
+});
+
+const DropdownNavItem = React.memo(
+  ({ item, colorConfig, isOpen, onToggle, onItemClick }) => {
+    const { colors } = useTheme();
+    const dropdownRef = useRef(null);
+
+    useEffect(() => {
+      if (!isOpen) return;
+      const handleClickOutside = (e) => {
+        if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+          onToggle(null);
+        }
+      };
+      document.addEventListener("mousedown", handleClickOutside);
+      return () =>
+        document.removeEventListener("mousedown", handleClickOutside);
+    }, [isOpen, onToggle]);
+
+    return (
+      <div ref={dropdownRef} className="relative">
+        <button
+          onClick={() => onToggle(isOpen ? null : item.eventName)}
+          onMouseEnter={() => onToggle(item.eventName)}
+          className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs xl:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+            isOpen
+              ? `${colorConfig.activeBg} ${colorConfig.activeText}`
+              : `hover:${colorConfig.hoverBg}`
+          }`}
+          style={{ color: isOpen ? undefined : colors.secondary }}
+          aria-expanded={isOpen}
+          aria-haspopup="true"
+        >
+          <span
+            className="w-1.5 h-1.5 rounded-full shrink-0"
+            style={{
+              backgroundColor: isOpen ? "transparent" : colorConfig.dot
+            }}
+          />
+          {item.name}
+          <IoChevronDown
+            size={13}
+            className={`transition-transform duration-200 shrink-0 ${isOpen ? "rotate-180" : ""}`}
+            style={{ color: isOpen ? undefined : colors.tertiary }}
+          />
+        </button>
+
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              variants={dropdownVariants}
+              initial="hidden"
+              animate="visible"
+              exit="hidden"
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              className="absolute left-0 top-full mt-1.5 w-56 rounded-xl shadow-2xl overflow-hidden z-50"
+              style={{
+                backgroundColor: colors.surface,
+                border: `1px solid ${colors.border}`
+              }}
+            >
+              <div className="p-1">
+                {item.nestedList.map((nested) => (
+                  <NavLink
+                    key={nested.value}
+                    to={nested.value}
+                    onClick={() => onItemClick(nested)}
+                    className={({ isActive }) =>
+                      `flex items-center gap-2 rounded-lg px-3 py-2 text-xs xl:text-sm transition-colors duration-150 ${
+                        isActive ? "font-semibold" : ""
+                      }`
+                    }
+                    style={({ isActive }) => ({
+                      backgroundColor: isActive
+                        ? colors.surface2
+                        : "transparent",
+                      color: isActive ? colors.primary : colors.secondary
+                    })}
+                  >
+                    {nested.name}
+                  </NavLink>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    );
+  }
+);
+
+const MobileMenuItem = React.memo(
+  ({ item, colorConfig, isOpen, onToggle, onClick }) => {
+    const { colors } = useTheme();
+
+    if (item.nestedList) {
+      return (
+        <div
+          className="rounded-xl overflow-hidden"
+          style={{
+            backgroundColor: colors.surface,
+            border: `1px solid ${colors.border}`
+          }}
+        >
+          <button
+            onClick={() => onToggle(isOpen ? null : item.eventName)}
+            className="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold transition-colors"
+            style={{
+              color: isOpen ? colors.primary : colors.secondary,
+              backgroundColor: isOpen ? colors.surface2 : "transparent"
+            }}
+            aria-expanded={isOpen}
+          >
+            <span className="flex items-center gap-2">
+              <span
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: colorConfig.dot }}
+              />
+              {item.name}
+            </span>
+            <IoChevronDown
+              size={16}
+              className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+              style={{ color: colors.tertiary }}
+            />
+          </button>
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="overflow-hidden"
+              >
+                <div className="space-y-0.5 px-2 pb-2">
+                  {item.nestedList.map((nested) => (
+                    <NavLink
+                      key={nested.value}
+                      to={nested.value}
+                      onClick={() => onClick(nested)}
+                      className={({ isActive }) =>
+                        `block rounded-lg px-4 py-2.5 text-sm transition-colors ${
+                          isActive ? "font-medium" : ""
+                        }`
+                      }
+                      style={({ isActive }) => ({
+                        backgroundColor: isActive
+                          ? colors.surface2
+                          : "transparent",
+                        color: isActive ? colors.primary : colors.secondary
+                      })}
+                    >
+                      {nested.name}
+                    </NavLink>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      );
+    }
+
+    if (item.eventName === "AI Assistant") {
+      return (
+        <NavLink
+          to={item.value}
+          onClick={() => onClick(item)}
+          className="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-bold shadow-lg"
+          style={{
+            background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+            color: "#ffffff"
+          }}
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-white" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+          </span>
+          <FaRobot size={16} />
+          {item.name}
+        </NavLink>
+      );
+    }
+
+    return (
+      <NavLink
+        to={item.value}
+        onClick={() => onClick(item)}
+        className={({ isActive }) =>
+          `flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200 ${
+            isActive
+              ? `${colorConfig.activeBg} ${colorConfig.activeText} shadow-sm`
+              : ""
+          }`
+        }
+        style={({ isActive }) => ({
+          backgroundColor: isActive ? undefined : colors.surface,
+          border: isActive ? undefined : `1px solid ${colors.border}`,
+          color: isActive ? undefined : colors.secondary
+        })}
+      >
+        <span
+          className="w-2 h-2 rounded-full shrink-0"
+          style={{ backgroundColor: colorConfig.dot }}
+        />
+        {item.name}
+      </NavLink>
+    );
+  }
+);
+
+// ── Main Component ────────────────────────────────────────
+
+export default function Navbar({ logo }) {
+  const { colors, isDark } = useTheme();
+  const { translatedText } = useStaticText();
+  const { selectedLanguage } = useLanguage();
+
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [mobileDropdown, setMobileDropdown] = useState(null);
+  const [storageItem, setStorageItem] = useLocalStorage("session_id", null);
+
+  const mobileMenuRef = useRef(null);
+
+  // Close on outside click
+  useEffect(() => {
+    if (!isMobileOpen) return;
+    const handleClickOutside = (e) => {
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
+        setIsMobileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isMobileOpen]);
+
+  // Lock body scroll
+  useEffect(() => {
+    document.body.style.overflow = isMobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileOpen]);
+
+  // Initialize UUID once
+  useEffect(() => {
+    if (!storageItem) setStorageItem(getUUID());
+  }, [setStorageItem, storageItem]);
+
+  // Memoized color map
+  const colorMap = useMemo(
+    () => generateColorMap(colors, isDark),
+    [colors, isDark]
+  );
+  const getColors = useCallback(
+    (key) => colorMap[key] || colorMap.slate,
+    [colorMap]
+  );
+
+  // Memoized list items
+  const listItems = useMemo(() => {
+    if (!translatedText?.navbar?.routes) return [];
+    return [
+      {
+        name: translatedText.navbar.routes.home,
+        value: "/home",
+        eventName: "Home",
+        color: "emerald"
+      },
+      {
+        name: translatedText.navbar.routes.prayers,
+        value: "/prayers",
+        eventName: "Prayers",
+        color: "sky"
+      },
+      {
+        name: translatedText.navbar.routes.quran,
+        value: "/quran",
+        eventName: "Quran",
+        color: "amber"
+      },
+      {
+        name: translatedText.navbar.routes.athkar,
+        value: "/mentions",
+        eventName: "Athkar",
+        color: "rose"
+      },
+      {
+        name: translatedText.navbar.routes.articles,
+        value: "/articles",
+        eventName: "Articles",
+        color: "violet",
+        nestedList: [
+          {
+            name: translatedText.navbar.routes.articlesNested?.islamicHistory,
+            value: "/article/article-islamic-history-001",
+            eventName: "Islamic History"
+          },
+          {
+            name: translatedText.navbar.routes.articlesNested?.prayerInIslam,
+            value: "/article/article-salat-how-to-pray-001",
+            eventName: "Prayer in Islam"
+          },
+          {
+            name: translatedText.navbar.routes.articlesNested?.womenInIslam,
+            value: "/article/article-woman-islam-001",
+            eventName: "Women in Islam"
+          },
+          {
+            name: translatedText.navbar.routes.articlesNested?.purification,
+            value: "/article/article-tahara-wudu-002",
+            eventName: "Purification & Ablution"
+          }
+        ]
+      },
+      {
+        name: translatedText.navbar.routes.learn,
+        value: "/learn",
+        eventName: "Learn",
+        color: "orange",
+        nestedList: [
+          {
+            name: translatedText.navbar.routes.learnNested?.quranTajweed,
+            value: "/learn/quran",
+            eventName: "Learn Quran & Tajweed"
+          },
+          {
+            name: translatedText.navbar.routes.learnNested?.arabic,
+            value: "/learn/arabic",
+            eventName: "Learn Arabic"
+          }
+        ]
+      },
+      {
+        name: translatedText.navbar.routes.dashboard,
+        value: "/signin",
+        eventName: "Dashboard",
+        color: "cyan"
+      },
+      {
+        name: translatedText?.compareRelg?.staticText?.navbar,
+        value: "/religion-comparison",
+        eventName: "Religion Comparison",
+        color: "cyan"
+      },
+      {
+        name: translatedText.navbar.routes.aiAssistant,
+        value: "/global-islam-ai",
+        eventName: "AI Assistant",
+        color: "ai"
+      }
+    ];
+  }, [translatedText]);
+
+  // Fire-and-forget analytics
+  const handleClick = useCallback(
+    async (item) => {
+      if (item.eventName === "Dashboard") return;
+      try {
+        console.log("fired");
+        const location = await getLocationInfo();
+        await fireEvent("visit", storageItem, location.ip, {
+          name: item.eventName,
+          countryName: location.country
+        });
+      } catch (err) {
+        console.error("Event tracking failed:", err);
+      }
+    },
+    [storageItem]
+  );
+
+  const handleMobileClick = useCallback(
+    async (item) => {
+      await handleClick(item);
+      setIsMobileOpen(false);
+      setMobileDropdown(null);
+    },
+    [handleClick]
+  );
+
+  const isAIItem = useCallback((item) => item.eventName === "AI Assistant", []);
+
+  return (
+    <header
+      className="sticky top-0 z-50 w-full backdrop-blur-xl transition-colors duration-300"
+      style={{
+        backgroundColor: `${colors.surface}f2`,
+        borderBottom: `1px solid ${colors.border}`,
+        boxShadow: isDark
+          ? `0 1px 3px ${colors.surface}50`
+          : `0 1px 3px ${colors.quaternary}10`
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8">
+        <div className="flex items-center justify-between h-14 sm:h-16">
+          {/* Logo */}
+          <div className="flex-shrink-0">
             {logo || (
               <NavLink
                 to="/home"
-                className="group flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-gray-900 to-black text-white font-extrabold text-xl sm:text-2xl tracking-tight shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 select-none"
+                className="group flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-base sm:text-lg transition-all duration-300 hover:scale-105"
+                style={{
+                  backgroundColor: isDark ? colors.surface2 : colors.primary,
+                  color: isDark ? colors.primary : colors.surface
+                }}
               >
                 <span className="relative">
                   GI
-                  <span className="absolute -bottom-1 left-0 w-full h-[2.5px] bg-yellow-400 rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                  <span
+                    className="absolute -bottom-0.5 left-0 w-full h-[2px] rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+                    style={{ backgroundColor: colors.accent }}
+                  />
                 </span>
               </NavLink>
             )}
           </div>
 
-          {/* DESKTOP NAV */}
-          <nav className="hidden lg:flex items-center justify-center gap-1.5 flex-1 px-4">
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {listItems.map((item) => {
-              const hasNested = item.nestedList?.length;
-              const colors = getColors(item.color);
-
-              if (hasNested) {
+              const c = getColors(item.color);
+              if (item.nestedList) {
                 return (
-                  <div
-                    onClick={async () => handleClick(item)}
+                  <DropdownNavItem
                     key={item.eventName}
-                    className="relative"
-                    onMouseEnter={() => setDesktopDropdown(item.eventName)}
-                    onMouseLeave={() => setDesktopDropdown(null)}
-                  >
-                    <button
-                      className={`
-                        flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5
-                        text-[15px] font-semibold tracking-tight
-                        transition-all duration-200
-                        ${colors.bg} ${colors.bgHover} ${colors.text} ${colors.textHover}
-                        ${desktopDropdown === item.eventName ? `${colors.activeBg} ${colors.activeText} shadow-md` : ""}
-                        focus-visible:outline-none focus-visible:ring-2 ${colors.ring} focus-visible:ring-offset-2
-                      `}
-                    >
-                      <span
-                        className={`w-2 h-2 rounded-full ${colors.dot} shrink-0`}
-                      />
-                      {item.name}
-                      <IoChevronDown
-                        size={16}
-                        className={`transition-transform duration-300 ${
-                          desktopDropdown === item.eventName ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-
-                    <div
-                      className={`absolute left-0 top-[115%] w-80 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl transition-all duration-300 ${
-                        desktopDropdown === item.eventName
-                          ? "opacity-100 visible translate-y-0"
-                          : "opacity-0 invisible -translate-y-2"
-                      }`}
-                    >
-                      <div className="p-2">
-                        {item.nestedList.map((nested) => {
-                          const nestedColors = getColors(
-                            nested.color || item.color
-                          );
-                          return (
-                            <NavLink
-                              onClick={async () => handleClick(nested)}
-                              key={nested.value}
-                              to={nested.value}
-                              className={({ isActive }) =>
-                                `flex items-center gap-3 rounded-xl px-4 py-3.5 text-[15px] font-medium transition-all duration-200 ${
-                                  isActive
-                                    ? `${nestedColors.activeBg} ${nestedColors.activeText} shadow-sm`
-                                    : `${nestedColors.text} hover:${nestedColors.bgHover} hover:pl-5`
-                                }`
-                              }
-                            >
-                              <span
-                                className={`w-1.5 h-1.5 rounded-full ${nestedColors.dot} shrink-0`}
-                              />
-                              {nested.name}
-                            </NavLink>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
+                    item={item}
+                    colorConfig={c}
+                    isOpen={activeDropdown === item.eventName}
+                    onToggle={setActiveDropdown}
+                  />
                 );
               }
-
+              if (isAIItem(item)) {
+                return (
+                  <AIButton
+                    key={item.eventName}
+                    item={item}
+                    onClick={() => handleClick(item)}
+                  />
+                );
+              }
               return (
-                <NavLink
-                  onClick={async () => handleClick(item)}
-                  key={item.value}
-                  to={item.value}
-                  className={({ isActive }) =>
-                    isAIItem(item)
-                      ? `
-                        flex items-center gap-2 rounded-2xl px-5 py-3 text-[15px] font-bold
-                        text-white bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600
-                        bg-[length:200%_200%]
-                        animate-[gradient_6s_ease_infinite]
-                        shadow-[0_8px_25px_rgba(124,58,237,0.4)]
-                        hover:shadow-[0_12px_35px_rgba(124,58,237,0.55)]
-                        hover:scale-[1.04]
-                        transition-all duration-300
-                        relative overflow-hidden
-                        before:absolute before:inset-0
-                        before:bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.25),transparent)]
-                        before:translate-x-[-150%]
-                        hover:before:translate-x-[150%]
-                        before:transition-transform before:duration-1000
-                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2
-                      `
-                      : `
-                        flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5
-                        text-[15px] font-semibold tracking-tight
-                        transition-all duration-200
-                        ${
-                          isActive
-                            ? `${colors.activeBg} ${colors.activeText} shadow-md`
-                            : `${colors.bg} ${colors.bgHover} ${colors.text} ${colors.textHover}`
-                        }
-                        focus-visible:outline-none focus-visible:ring-2 ${colors.ring} focus-visible:ring-offset-2
-                      `
-                  }
-                >
-                  {!isAIItem(item) && (
-                    <span
-                      className={`w-2 h-2 rounded-full ${colors.dot} shrink-0`}
-                    />
-                  )}
-                  {isAIItem(item) && <FaRobot size={16} />}
-                  {item.name}
-                </NavLink>
+                <SimpleNavItem
+                  key={item.eventName}
+                  item={item}
+                  colorConfig={c}
+                  onClick={() => handleClick(item)}
+                />
               );
             })}
           </nav>
 
-          {/* RIGHT SIDE */}
-          <div className="flex items-center justify-end gap-3">
-            {showLanguages && (
-              <div className="hidden lg:flex items-center gap-2.5 shrink-0 rounded-xl border border-gray-200 px-3 py-2 bg-gray-50/80">
-                <HiOutlineGlobeAlt className="text-gray-700" size={20} />
-                <span className="text-sm font-semibold text-gray-800">
-                  {languageSelector}
-                </span>
-              </div>
-            )}
-
+          {/* Right Side - Mobile Toggle Only */}
+          <div className="flex items-center">
             <button
-              onClick={() => setOpen(!open)}
-              className="lg:hidden rounded-xl p-2.5 bg-gray-100 hover:bg-gray-200 transition active:scale-95"
+              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              className="lg:hidden rounded-lg p-2 transition-all duration-200 active:scale-95 hover:opacity-80"
+              style={{
+                backgroundColor: colors.surface2,
+                color: colors.primary
+              }}
               aria-label="Toggle menu"
+              aria-expanded={isMobileOpen}
             >
-              {open ? (
-                <IoClose size={26} className="text-gray-900" />
-              ) : (
-                <IoMenu size={26} className="text-gray-900" />
-              )}
+              {isMobileOpen ? <IoClose size={22} /> : <IoMenu size={22} />}
             </button>
           </div>
         </div>
 
-        {/* MOBILE MENU */}
-        <div
-          dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-          className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            open ? "max-h-[900px] pb-6" : "max-h-0"
-          }`}
-        >
-          <div className="space-y-2 pt-4 border-t border-gray-100 mt-2">
-            {showLanguages && (
-              <div className="flex items-center gap-2.5 rounded-2xl border border-gray-200 px-4 py-3 bg-gray-50">
-                <HiOutlineGlobeAlt className="text-gray-700" size={20} />
-                <span className="text-sm font-semibold text-gray-800">
-                  {languageSelector}
-                </span>
-              </div>
-            )}
-
-            {listItems.map((item) => {
-              const hasNested = item.nestedList?.length;
-              const colors = getColors(item.color);
-
-              if (hasNested) {
-                return (
-                  <div
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isMobileOpen && (
+            <motion.div
+              ref={mobileMenuRef}
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="lg:hidden overflow-hidden"
+              dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
+            >
+              <div
+                className="space-y-1.5 py-3 mt-1"
+                style={{ borderTop: `1px solid ${colors.border}` }}
+              >
+                {listItems.map((item) => (
+                  <MobileMenuItem
                     key={item.eventName}
-                    className={`rounded-2xl border ${colors.border} bg-white shadow-sm overflow-hidden`}
-                  >
-                    <button
-                      onClick={() =>
-                        setMobileDropdown((prev) =>
-                          prev === item.eventName ? null : item.eventName
-                        )
-                      }
-                      className={`
-                        flex w-full items-center justify-between px-5 py-4 text-left
-                        text-[15px] font-bold
-                        transition-all duration-200
-                        ${mobileDropdown === item.eventName ? `${colors.bg} ${colors.text}` : `${colors.text} hover:${colors.bg}`}
-                        focus-visible:outline-none focus-visible:ring-2 ${colors.ring} focus-visible:ring-inset
-                      `}
-                    >
-                      <span className="flex items-center gap-3">
-                        <span
-                          className={`w-2.5 h-2.5 rounded-full ${colors.dot} shrink-0`}
-                        />
-                        {item.name}
-                      </span>
-                      <IoChevronDown
-                        size={18}
-                        className={`transition-transform duration-300 ${
-                          mobileDropdown === item.eventName ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-
-                    <div
-                      className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                        mobileDropdown === item.eventName
-                          ? "max-h-96 pb-3"
-                          : "max-h-0"
-                      }`}
-                    >
-                      <div className="space-y-1 px-3">
-                        {item.nestedList.map((nested) => {
-                          const nestedColors = getColors(
-                            nested.color || item.color
-                          );
-                          return (
-                            <NavLink
-                              onClick={async () => handleClick(nested)}
-                              key={nested.value}
-                              to={nested.value}
-                              onClickCapture={() => setOpen(false)}
-                              className={({ isActive }) =>
-                                `flex items-center gap-3 rounded-xl px-5 py-3.5 text-[15px] font-medium transition-all duration-200 ${
-                                  isActive
-                                    ? `${nestedColors.activeBg} ${nestedColors.activeText} shadow-sm`
-                                    : `${nestedColors.text} hover:${nestedColors.bgHover} hover:pl-6`
-                                }`
-                              }
-                            >
-                              <span
-                                className={`w-1.5 h-1.5 rounded-full ${nestedColors.dot} shrink-0`}
-                              />
-                              {nested.name}
-                            </NavLink>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                );
-              }
-
-              return (
-                <NavLink
-                  key={item.value}
-                  to={item.value}
-                  onClick={async () => {
-                    await handleClick(item);
-                    setOpen(false);
-                  }}
-                  className={({ isActive }) =>
-                    isAIItem(item)
-                      ? `
-                        flex items-center gap-2 rounded-2xl px-5 py-4 text-[15px] font-bold
-                        text-white bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600
-                        shadow-lg
-                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2
-                      `
-                      : `
-                        flex items-center gap-3 rounded-2xl px-5 py-4 text-[15px] font-bold tracking-tight
-                        transition-all duration-200
-                        ${
-                          isActive
-                            ? `${colors.activeBg} ${colors.activeText} shadow-md`
-                            : `bg-white border ${colors.border} ${colors.text} hover:${colors.bgHover} hover:shadow-sm`
-                        }
-                        focus-visible:outline-none focus-visible:ring-2 ${colors.ring} focus-visible:ring-offset-2
-                      `
-                  }
-                >
-                  {!isAIItem(item) && (
-                    <span
-                      className={`w-2.5 h-2.5 rounded-full ${colors.dot} shrink-0`}
-                    />
-                  )}
-                  {isAIItem(item) && <FaRobot size={18} />}
-                  {item.name}
-                </NavLink>
-              );
-            })}
-          </div>
-        </div>
+                    item={item}
+                    colorConfig={getColors(item.color)}
+                    isOpen={mobileDropdown === item.eventName}
+                    onToggle={setMobileDropdown}
+                    onClick={handleMobileClick}
+                  />
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );
 }
-
-export default Navbar;

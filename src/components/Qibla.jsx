@@ -5,8 +5,10 @@ import Button from "./common/Button";
 import useStaticText from "../hooks/useStaticText";
 import useQibla from "../hooks/useQibla";
 import Compass from "./prayeres/Compass";
+import { useTheme } from "../context/ThemeProvider";
 
 export default function Qibla({ cardStyles }) {
+  const { colors, isDark } = useTheme();
   const { translatedText } = useStaticText();
   const { rotation, liveUserCoords, loading, error, enableCompassHandler } =
     useQibla();
@@ -30,7 +32,7 @@ export default function Qibla({ cardStyles }) {
             size={64}
             className="transition-transform duration-200 ease-out"
             style={{
-              transform: `rotate(${rotation}deg)`
+              transform: `rotate(${rotation}deg)`,
             }}
           />
         </div>
@@ -60,7 +62,10 @@ export default function Qibla({ cardStyles }) {
 
         {/* LOCATION STATUS */}
         {liveUserCoords && (
-          <div className="mt-3 text-center text-sm text-gray-500">
+          <div
+            className="mt-3 text-center text-sm"
+            style={{ color: colors.successText }}
+          >
             Location acquired ✓
           </div>
         )}

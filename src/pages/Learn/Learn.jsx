@@ -16,26 +16,30 @@ import LearnCard from "../../components/Learn/LearnCard";
 import { getTranslationFile } from "../../utils/filter";
 import useStaticText from "../../hooks/useStaticText";
 import LearnCustom from "./LearnCustom";
+import { useTheme } from "../../context/ThemeProvider";
 const avalibleLearningResources = ["quran", "arabic"];
+
 function Learn() {
   const { languages, handleLanguage, selectedLanguage } = useLanguage();
   const [term, setTerm] = useState("");
   const [playlist, setPlalist] = useState();
+  const { colors, isDark } = useTheme();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
   useEffect(() => {
     async function seGetPlaylist() {
       const res = await getTranslationFile(
         selectedLanguage,
         "learn_translations"
       );
-
       setPlalist(res?.default);
-      // ar , en , cs , da , de , el, es , et , fi , fr , he , hi , id , it , ja ko, lv , ms , nl , no , pl , pt , ro , ru , sv , th , tr , uk , vi , zh
     }
     seGetPlaylist();
   }, [selectedLanguage]);
+
   const { id: learnType } = useParams();
   const navigate = useNavigate();
   const data = getData(learnType);
@@ -46,6 +50,7 @@ function Learn() {
       !term
   );
   const { translatedText } = useStaticText();
+
   useEffect(() => {
     if (!avalibleLearningResources.includes(learnType)) {
       navigate("/");
@@ -54,10 +59,12 @@ function Learn() {
 
   const [value, handleChange] = useInput("");
   const titleTexts = getTitleTexts(learnType);
+
   function handleLanguageChange(e) {
     handleChange(e);
     handleLanguage(e.target.value);
   }
+
   function getTitleTexts(section) {
     switch (section) {
       case "quran": {
@@ -66,14 +73,12 @@ function Learn() {
           subtitle: translatedText?.learning?.["quran"]?.subtitle
         };
       }
-
       case "arabic": {
         return {
           title: translatedText?.learning?.["arabic"]?.title,
           subtitle: translatedText?.learning?.["arabic"]?.subtitle
         };
       }
-
       default: {
         return {
           title: translatedText?.learning?.["default"]?.title,
@@ -88,11 +93,9 @@ function Learn() {
       case "quran": {
         return playlist?.playlistTajweed.data;
       }
-
       case "arabic": {
         return playlist?.playlistArabic.data;
       }
-
       default: {
         return {};
       }
@@ -102,9 +105,18 @@ function Learn() {
   return (
     <>
       {/* Page Wrapper */}
-      <div className="min-h-screen flex flex-col bg-white text-slate-900">
+      <div
+        className="min-h-screen flex flex-col"
+        style={{ backgroundColor: colors.background, color: colors.primary }}
+      >
         {/* Navbar */}
-        <header className="w-full border-b border-slate-100 bg-white sticky top-0 z-50">
+        <header
+          className="w-full sticky top-0 z-50"
+          style={{
+            backgroundColor: colors.surface,
+            borderBottom: `1px solid ${colors.border}`
+          }}
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Navbar
               logo={
@@ -139,30 +151,28 @@ function Learn() {
               align="center"
               title={titleTexts?.title}
               subtitle={titleTexts?.subtitle}
+              theme={isDark ? "dark" : "light"}
             />
 
             {/* Grid + Custom Section */}
             <div className="flex flex-col gap-10">
               <input
                 placeholder={`${translatedText?.contentNormal?.searchSection?.button}...`}
-                className="
-    w-full
-  
-    h-14
-    px-5
-    rounded-2xl
-    border border-slate-300
-    bg-white
-    text-slate-800
-    placeholder:text-slate-400
-    text-base
-    outline-none
-    transition-colors
-    duration-200
-    focus:border-slate-900
-    focus:ring-2
-    focus:ring-slate-200
-  "
+                className="w-full h-14 px-5 rounded-2xl border text-base outline-none transition-colors duration-200 focus:ring-2"
+                style={{
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
+                  color: colors.primary,
+                  boxShadow: `0 0 0 2px transparent`
+                }}
+                onFocus={(e) => {
+                  e.currentTarget.style.borderColor = colors.accent;
+                  e.currentTarget.style.boxShadow = `0 0 0 2px ${colors.accentMuted}`;
+                }}
+                onBlur={(e) => {
+                  e.currentTarget.style.borderColor = colors.border;
+                  e.currentTarget.style.boxShadow = `0 0 0 2px transparent`;
+                }}
                 onChange={(e) => setTerm(e.target.value)}
                 value={term}
               />
@@ -179,20 +189,47 @@ function Learn() {
                 ) : (
                   <div className="col-span-full flex flex-col items-center justify-center py-20">
                     <div className="relative flex items-center justify-center">
-                      {/* soft yellow glow */}
-                      <div className="absolute h-24 w-24 rounded-full bg-yellow-400/20 blur-2xl" />
+                      {/* soft glow */}
+                      <div
+                        className="absolute h-24 w-24 rounded-full blur-2xl"
+                        style={{
+                          backgroundColor: isDark
+                            ? `${colors.accent}30`
+                            : `${colors.accent}20`
+                        }}
+                      />
 
                       {/* icon container */}
-                      <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-yellow-500/30 bg-yellow-400/10">
-                        <CiWarning className="h-11 w-11 text-yellow-500" />
+                      <div
+                        className="relative flex h-20 w-20 items-center justify-center rounded-2xl border"
+                        style={{
+                          backgroundColor: isDark
+                            ? `${colors.accent}15`
+                            : `${colors.accent}10`,
+                          borderColor: isDark
+                            ? `${colors.accent}40`
+                            : `${colors.accent}30`
+                        }}
+                      >
+                        <CiWarning
+                          className="h-11 w-11"
+                          style={{ color: colors.accent }}
+                        />
                       </div>
                     </div>
 
                     {/* subtle indicator */}
                     <div className="mt-6 flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-yellow-500/60 animate-pulse" />
-                      <span className="h-1.5 w-1.5 rounded-full bg-yellow-500/60 animate-pulse delay-150" />
-                      <span className="h-1.5 w-1.5 rounded-full bg-yellow-500/60 animate-pulse delay-300" />
+                      {[0, 150, 300].map((delay) => (
+                        <span
+                          key={delay}
+                          className="h-1.5 w-1.5 rounded-full animate-pulse"
+                          style={{
+                            backgroundColor: `${colors.accent}99`,
+                            animationDelay: `${delay}ms`
+                          }}
+                        />
+                      ))}
                     </div>
                   </div>
                 )}

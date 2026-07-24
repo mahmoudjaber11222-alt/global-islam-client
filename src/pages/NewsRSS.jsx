@@ -1,96 +1,116 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { translateText } from "../service/translation";
 import useLanguage from "../hooks/useLanguage";
+import { useTheme } from "../context/ThemeProvider";
+
+const RSS_FEEDS = [
+  "https://www.aljazeera.com/xml/rss/all.xml",
+  "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+  "https://feeds.skynews.com/feeds/rss/world.xml",
+  "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+];
+
+const ISLAMIC_EVENTS = [
+  { title: "Muslims worldwide preparing for Hajj season in Makkah", link: "#" },
+  { title: "Ramadan community initiatives across countries", link: "#" },
+  { title: "Eid celebrations and global Muslim gatherings", link: "#" },
+  { title: "Islamic New Year community events worldwide", link: "#" },
+];
+
+const RTL_LANGS = new Set(["ar", "ur", "fa", "he", "ps", "ku"]);
 
 function NewsRSS() {
+  const { colors, isDark } = useTheme();
+  const { selectedLanguage } = useLanguage();
+
   const [articles, setArticles] = useState([]);
   const [translatedTitles, setTranslatedTitles] = useState({});
   const [loading, setLoading] = useState(true);
-  const { selectedLanguage } = useLanguage();
   const [titleLabel, setTitleLabel] = useState("Muslims News");
-  const [translationsReady, setTranslationsReady] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const opacityRef = useRef(1);
-  const translateYRef = useRef(0);
-  const [animState, setAnimState] = useState({ opacity: 1, translateY: 0 });
+  // Use refs for animation values to avoid re-renders
+  const animRef = useRef({ opacity: 1, translateY: 0 });
+  const [, forceRender] = useState(0); // Minimal state to trigger render
+  const intervalRef = useRef(null);
+  const abortRef = useRef(new AbortController());
 
-  // FETCH ONLY
-  useEffect(() => {
-    const ISLAMIC_EVENTS = [
-      {
-        title: "Muslims worldwide preparing for Hajj season in Makkah",
-        link: "#",
-      },
-      { title: "Ramadan community initiatives across countries", link: "#" },
-      { title: "Eid celebrations and global Muslim gatherings", link: "#" },
-      { title: "Islamic New Year community events worldwide", link: "#" },
-    ];
-    const RSS_FEEDS = [
-      "https://www.aljazeera.com/xml/rss/all.xml",
-      "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
-      "https://feeds.skynews.com/feeds/rss/world.xml",
-      "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
-    ];
-    const fetchRSS = async () => {
-      try {
-        setLoading(true);
+  // Memoize current article
+  const currentArticle = useMemo(
+    () => articles[currentIndex],
+    [articles, currentIndex],
+  );
+  const isRTL = useMemo(
+    () => RTL_LANGS.has(selectedLanguage),
+    [selectedLanguage],
+  );
 
-        const allArticles = [];
+  // ── Fetch RSS ───────────────────────────────────────────
 
-        for (const rssUrl of RSS_FEEDS) {
+  const fetchRSS = useCallback(async () => {
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    try {
+      setLoading(true);
+      const allArticles = [];
+
+      await Promise.all(
+        RSS_FEEDS.map(async (rssUrl) => {
           try {
             const response = await fetch(
-              `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(
-                rssUrl,
-              )}`,
+              `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`,
+              { signal: controller.signal },
             );
-
             const data = await response.json();
-
-            if (data.items) {
-              allArticles.push(...data.items);
-            }
+            if (data.items) allArticles.push(...data.items);
           } catch (err) {
-            console.log(err);
-            console.error("Feed failed:", rssUrl);
+            if (err.name !== "AbortError")
+              console.error("Feed failed:", rssUrl, err);
           }
+        }),
+      );
+
+      // Deduplicate by title
+      const seen = new Set();
+      const unique = [];
+      for (const article of [...allArticles, ...ISLAMIC_EVENTS]) {
+        if (!seen.has(article.title)) {
+          seen.add(article.title);
+          unique.push(article);
         }
-
-        allArticles.push(...ISLAMIC_EVENTS);
-
-        const uniqueArticles = allArticles.filter(
-          (article, index, self) =>
-            index === self.findIndex((a) => a.title === article.title),
-        );
-
-        setArticles(uniqueArticles);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
       }
-    };
 
-    fetchRSS();
-    const interval = setInterval(fetchRSS, 5 * 60 * 1000);
-    return () => clearInterval(interval);
+      setArticles(unique);
+    } catch (error) {
+      if (error.name !== "AbortError") console.error(error);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  // TRANSLATION TRIGGERED BY selectedLanguage
   useEffect(() => {
-    const runTranslation = async () => {
-      setTranslationsReady(false);
+    fetchRSS();
+    const interval = setInterval(fetchRSS, 5 * 60 * 1000);
+    return () => {
+      clearInterval(interval);
+      abortRef.current.abort();
+    };
+  }, [fetchRSS]);
 
+  // ── Translation ─────────────────────────────────────────
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const runTranslation = async () => {
       if (selectedLanguage === "en") {
         setTranslatedTitles({});
         setTitleLabel("Muslims News");
-        setTranslationsReady(true);
         return;
       }
 
       const translations = {};
-
       await Promise.all(
         articles.map(async (article) => {
           try {
@@ -98,92 +118,119 @@ function NewsRSS() {
               from: "en",
               to: selectedLanguage,
             });
-
             translations[article.link] = translated;
           } catch {
             translations[article.link] = article.title;
           }
         }),
       );
-      const label = await translateText("Muslims News", {
-        from: "en",
-        to: selectedLanguage,
-      });
 
-      setTitleLabel(label);
+      if (cancelled) return;
       setTranslatedTitles(translations);
-      setTranslationsReady(true);
+
+      try {
+        const label = await translateText("Muslims News", {
+          from: "en",
+          to: selectedLanguage,
+        });
+        if (!cancelled) setTitleLabel(label);
+      } catch {
+        if (!cancelled) setTitleLabel("Muslims News");
+      }
     };
 
-    if (articles.length > 0) {
-      runTranslation();
-    }
+    if (articles.length > 0) runTranslation();
+    return () => {
+      cancelled = true;
+    };
   }, [selectedLanguage, articles]);
 
-  // Auto-rotate news item every 5s with fade/slide animation
+  // ── Auto-rotate with optimized animation ────────────────
+
   useEffect(() => {
     if (articles.length <= 1) return;
 
-    const animate = (from, to, duration, callback) => {
+    const animate = (from, to, duration, onUpdate) => {
       const start = performance.now();
-      const step = (now) => {
+      const tick = (now) => {
         const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-
-        const val = from + (to - from) * eased;
-        callback(val);
-
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        }
+        const eased = 1 - Math.pow(1 - progress, 3);
+        onUpdate(from + (to - from) * eased);
+        if (progress < 1) requestAnimationFrame(tick);
       };
-      requestAnimationFrame(step);
+      requestAnimationFrame(tick);
     };
 
-    const interval = setInterval(() => {
+    intervalRef.current = setInterval(() => {
       // Fade out + slide up
       animate(1, 0, 250, (v) => {
-        opacityRef.current = v;
-        setAnimState((s) => ({ ...s, opacity: v }));
+        animRef.current.opacity = v;
+        forceRender((n) => n + 1);
       });
       animate(0, -8, 250, (v) => {
-        translateYRef.current = v;
-        setAnimState((s) => ({ ...s, translateY: v }));
+        animRef.current.translateY = v;
+        forceRender((n) => n + 1);
       });
 
       setTimeout(() => {
         setCurrentIndex((prev) => (prev + 1) % articles.length);
-
-        // Reset position below
-        translateYRef.current = 8;
-        setAnimState((s) => ({ ...s, translateY: 8 }));
+        animRef.current.translateY = 8;
 
         // Fade in + slide to center
         animate(0, 1, 250, (v) => {
-          opacityRef.current = v;
-          setAnimState((s) => ({ ...s, opacity: v }));
+          animRef.current.opacity = v;
+          forceRender((n) => n + 1);
         });
         animate(8, 0, 250, (v) => {
-          translateYRef.current = v;
-          setAnimState((s) => ({ ...s, translateY: v }));
+          animRef.current.translateY = v;
+          forceRender((n) => n + 1);
         });
       }, 260);
     }, 5000);
 
-    return () => clearInterval(interval);
-  }, [articles]);
+    return () => clearInterval(intervalRef.current);
+  }, [articles.length]);
 
-  const loadingText =
-    selectedLanguage === "ar"
+  // ── Display text ────────────────────────────────────────
+
+  const displayTitle = useMemo(() => {
+    if (!currentArticle) return "";
+    const title =
+      selectedLanguage === "en"
+        ? currentArticle.title
+        : translatedTitles[currentArticle.link] || currentArticle.title;
+    return title.length > 200 ? title.substring(0, 200) + "..." : title;
+  }, [currentArticle, selectedLanguage, translatedTitles]);
+
+  const loadingText = useMemo(() => {
+    return isRTL
       ? "جاري تحميل الأخبار الإسلامية..."
       : "Loading Muslim world news...";
+  }, [isRTL]);
+
+  // ── Render ──────────────────────────────────────────────
 
   if (loading) {
     return (
-      <div className="border-b border-neutral-200 bg-white py-3 px-5">
+      <div
+        className="py-3 px-5 transition-colors duration-300"
+        style={{
+          backgroundColor: colors.surface,
+          borderBottom: `1px solid ${colors.border}`,
+        }}
+      >
         <div className="flex flex-col items-center justify-center gap-2">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-neutral-300 border-t-emerald-500" />
-          <p className="text-xs text-center tracking-wide text-neutral-400">
+          <div
+            className="h-4 w-4 animate-spin rounded-full border-2"
+            style={{
+              borderColor: colors.border,
+              borderTopColor: colors.success,
+            }}
+          />
+          <p
+            className="text-xs text-center tracking-wide"
+            style={{ color: colors.tertiary }}
+          >
             {loadingText}
           </p>
         </div>
@@ -191,28 +238,30 @@ function NewsRSS() {
     );
   }
 
-  const currentArticle = articles[currentIndex];
-  const displayTitle =
-    selectedLanguage === "en"
-      ? currentArticle?.title
-      : translatedTitles[currentArticle?.link] || currentArticle?.title;
-
-  const isRTL = selectedLanguage === "ar";
-
   return (
     <div
-      className="border-b border-neutral-200 bg-white overflow-hidden"
+      className="overflow-hidden transition-colors duration-300"
       dir={isRTL ? "rtl" : "ltr"}
+      style={{
+        backgroundColor: colors.surface,
+        borderBottom: `1px solid ${colors.border}`,
+      }}
     >
       <div className="flex items-center h-12">
         {/* Title Badge */}
-        <div className="px-4 h-full flex items-center justify-center shrink-0 bg-emerald-500">
-          <span className="text-[11px] font-bold tracking-[1.5px] uppercase text-white leading-tight text-center">
+        <div
+          className="px-4 h-full flex items-center justify-center shrink-0"
+          style={{ backgroundColor: colors.success }}
+        >
+          <span
+            className="text-[11px] font-bold tracking-[1.5px] uppercase leading-tight text-center"
+            style={{ color: isDark ? colors.background : colors.surface }}
+          >
             {isRTL ? "أخبار\nالمسلمين" : titleLabel}
           </span>
         </div>
 
-        {/* Single news item with fade/slide */}
+        {/* News ticker */}
         <div className="flex-1 overflow-hidden px-2">
           <a
             href={currentArticle?.link || "#"}
@@ -221,16 +270,15 @@ function NewsRSS() {
             className="block py-3 px-2"
           >
             <span
-              className="text-[18px] tracking-wide text-neutral-600 block truncate"
+              className="text-[18px] tracking-wide block truncate"
               style={{
-                opacity: animState.opacity,
-                transform: `translateY(${animState.translateY}px)`,
+                color: colors.secondary,
+                opacity: animRef.current.opacity,
+                transform: `translateY(${animRef.current.translateY}px)`,
                 transition: "none",
               }}
             >
-              {displayTitle
-                ?.substring(0, 200)
-                .concat(displayTitle?.length > 200 ? "..." : "")}
+              {displayTitle}
             </span>
           </a>
         </div>

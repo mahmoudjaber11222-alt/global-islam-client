@@ -1,4 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Moon, Sun } from "lucide-react";
 import QuranHome from "./pages/Quran/QuranHome";
 import QuranSurah from "./pages/Quran/QuranSurah";
 import Quran from "./pages/Quran/Quran";
@@ -37,180 +40,291 @@ import LearnCMS from "./pages/Dashboard/LearnCMS";
 import LearnView from "./pages/Dashboard/LearnView";
 import LearnMain from "./pages/Dashboard/LearnMain";
 import QuastionMain from "./pages/Dashboard/QuestionMain";
+import { useTheme } from "./context/ThemeProvider";
+
+// ── Theme Transition Overlay ─────────────────────────────
+function ThemeTransition({ isAnimating, onComplete, isDark }) {
+  return (
+    <AnimatePresence>
+      {isAnimating && (
+        <motion.div
+          initial={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }}
+          animate={{
+            clipPath: isDark
+              ? "circle(150% at calc(100% - 40px) 40px)"
+              : "circle(150% at calc(100% - 40px) 40px)"
+          }}
+          exit={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          onAnimationComplete={onComplete}
+          className="fixed inset-0 z-[9999] pointer-events-none"
+          style={{
+            backgroundColor: isDark ? "#0c0c0e" : "#e8e8ec"
+          }}
+        />
+      )}
+    </AnimatePresence>
+  );
+}
+
+// ── Floating Theme Toggle Button ─────────────────────────
+function ThemeToggleButton({ onToggle, isDark, colors }) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <motion.button
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ delay: 1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      onClick={onToggle}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center cursor-pointer"
+      style={{
+        background: isDark
+          ? "linear-gradient(135deg, #d4a853 0%, #b8885a 100%)"
+          : "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)",
+        boxShadow: isHovered
+          ? isDark
+            ? "0 8px 32px rgba(212,168,83,0.4), 0 0 0 4px rgba(212,168,83,0.15)"
+            : "0 8px 32px rgba(99,102,241,0.3), 0 0 0 4px rgba(99,102,241,0.12)"
+          : isDark
+            ? "0 4px 16px rgba(212,168,83,0.25)"
+            : "0 4px 16px rgba(99,102,241,0.2)",
+        border: "2px solid rgba(255,255,255,0.15)"
+      }}
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.9 }}
+    >
+      {/* Inner glow */}
+      <div
+        className="absolute inset-0 rounded-full opacity-0 transition-opacity duration-300"
+        style={{
+          background: isDark
+            ? "radial-gradient(circle, rgba(212,168,83,0.3) 0%, transparent 70%)"
+            : "radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%)",
+          opacity: isHovered ? 1 : 0
+        }}
+      />
+
+      {/* Icon with rotation */}
+      <motion.div
+        animate={{ rotate: isDark ? 0 : 180 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10"
+      >
+        {isDark ? (
+          <Sun size={22} style={{ color: "#0c0c0e" }} strokeWidth={2.5} />
+        ) : (
+          <Moon size={22} style={{ color: "#ffffff" }} strokeWidth={2.5} />
+        )}
+      </motion.div>
+
+      {/* Ripple ring on hover */}
+      <motion.div
+        className="absolute inset-0 rounded-full"
+        style={{
+          border: isDark
+            ? "1px solid rgba(212,168,83,0.3)"
+            : "1px solid rgba(99,102,241,0.25)"
+        }}
+        animate={
+          isHovered ? { scale: [1, 1.4, 1.4], opacity: [0.5, 0.2, 0] } : {}
+        }
+        transition={{ duration: 1.2, repeat: isHovered ? Infinity : 0 }}
+      />
+    </motion.button>
+  );
+}
+
 function App() {
+  const { colors, toggle, isDark } = useTheme();
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  const handleToggle = useCallback(() => {
+    setIsTransitioning(true);
+    // Toggle happens after a brief delay to let the overlay start
+    setTimeout(() => {
+      toggle();
+    }, 200);
+  }, [toggle]);
+
+  const handleTransitionComplete = useCallback(() => {
+    setIsTransitioning(false);
+  }, []);
+
   return (
     <>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <>
-              <HeroSection />
-            </>
-          }
-        />
-        <Route
-          path="/hadith/:id"
-          element={
-            <>
-              <NewsRSS />
+      {/* Theme Transition Overlay */}
+      <ThemeTransition
+        isAnimating={isTransitioning}
+        onComplete={handleTransitionComplete}
+        isDark={isDark}
+      />
 
-              <Hadith />
-              <BaseFooter />
-            </>
-          }
-        />
+      {/* Floating Theme Toggle */}
+      <ThemeToggleButton
+        onToggle={handleToggle}
+        isDark={isDark}
+        colors={colors}
+      />
 
-        <Route
-          path="/home"
-          element={
-            <>
+      {/* Main App */}
+      <div style={{ backgroundColor: colors.background }}>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <HeroSection />
+              </>
+            }
+          />
+          <Route
+            path="/hadith/:id"
+            element={
+              <>
+                <NewsRSS />
+                <Hadith />
+                <BaseFooter />
+              </>
+            }
+          />
+          <Route
+            path="/home"
+            element={
               <PrayeresContext>
                 <QiblaContext>
                   <NewsRSS />
-
                   <Home />
                   <BaseFooter />
                 </QiblaContext>
               </PrayeresContext>
-            </>
-          }
-        />
-
-        <Route
-          path="/prayers"
-          element={
-            <>
+            }
+          />
+          <Route
+            path="/prayers"
+            element={
               <PrayeresContext>
                 <QiblaContext>
                   <NewsRSS />
-
                   <Prayeres />
                   <BaseFooter />
                 </QiblaContext>
               </PrayeresContext>
-            </>
-          }
-        />
-        <Route
-          path="/quran"
-          element={
-            <>
+            }
+          />
+          <Route
+            path="/quran"
+            element={
               <QuranContext>
                 <NewsRSS />
-
                 <Quran />
                 <BaseFooter />
               </QuranContext>
-            </>
-          }
-        >
+            }
+          >
+            <Route
+              index
+              element={
+                <>
+                  <QuranHome />
+                </>
+              }
+            />
+            <Route
+              path="surah/:id"
+              element={
+                <>
+                  <QuranSurah />
+                </>
+              }
+            />
+          </Route>
           <Route
-            index
+            path="/signin"
             element={
-              <>
-                <QuranHome />
-              </>
+              <DashboardContext>
+                <UserContext>
+                  <SignIn />
+                </UserContext>
+              </DashboardContext>
             }
           />
-          {/* <Route path="surah" element={<QuranSurah />} /> */}
+          <Route path="/global-islam-ai" element={<GIAI />} />
           <Route
-            path="surah/:id"
-            element={
-              <>
-                <QuranSurah />
-              </>
-            }
-          />
-        </Route>
-        <Route
-          path="/signin"
-          element={
-            <DashboardContext>
-              <UserContext>
-                <SignIn />
-              </UserContext>
-            </DashboardContext>
-          }
-        />
-        <Route path="/global-islam-ai" element={<GIAI />} />
-        <Route
-          path="/religion-comparison"
-          element={
-            <>
-              <NewsRSS />
-
-              <CompareR heroImage={trainImg} />
-            </>
-          }
-        />
-
-        <Route
-          path="/mentions"
-          element={
-            <>
-              <NewsRSS />
-
-              <Mentions />
-            </>
-          }
-        >
-          <Route
-            path=":id"
-            element={
-              <>
-                <Content />
-              </>
-            }
-          />
-        </Route>
-        <Route
-          path="/article"
-          element={
-            <>
-              <ArticlesContainer />
-            </>
-          }
-        >
-          <Route
-            path=":id"
+            path="/religion-comparison"
             element={
               <>
                 <NewsRSS />
-
-                <Article />
+                <CompareR heroImage={trainImg} />
+              </>
+            }
+          />
+          <Route
+            path="/mentions"
+            element={
+              <>
+                <NewsRSS />
+                <Mentions />
+              </>
+            }
+          >
+            <Route
+              path=":id"
+              element={
+                <>
+                  <Content />
+                </>
+              }
+            />
+          </Route>
+          <Route
+            path="/article"
+            element={
+              <>
+                <ArticlesContainer />
+              </>
+            }
+          >
+            <Route
+              path=":id"
+              element={
+                <>
+                  <NewsRSS />
+                  <Article />
+                  <BaseFooter />
+                </>
+              }
+            />
+          </Route>
+          <Route
+            path="/learn/:id"
+            element={
+              <>
+                <NewsRSS />
+                <Learn />
                 <BaseFooter />
               </>
             }
           />
-        </Route>
-        <Route
-          path="/learn/:id"
-          element={
-            <>
-              <NewsRSS />
-
-              <Learn />
-              <BaseFooter />
-            </>
-          }
-        />
-        <Route
-          path="/dashboard"
-          element={
-            <DashboardContext>
-              <UserContext>
-                <Dashboard />
-              </UserContext>
-            </DashboardContext>
-          }
-        >
-          <Route path="overview" index element={<Overview />} />
-          <Route path="settings" element={<Settings />} />
-          <Route path="learn-management-cms" element={<LearnMain />} />
-          <Route path="quastion-management-cms" element={<QuastionMain />} />
-        </Route>
-      </Routes>
+          <Route
+            path="/dashboard"
+            element={
+              <DashboardContext>
+                <UserContext>
+                  <Dashboard />
+                </UserContext>
+              </DashboardContext>
+            }
+          >
+            <Route path="overview" index element={<Overview />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="learn-management-cms" element={<LearnMain />} />
+            <Route path="quastion-management-cms" element={<QuastionMain />} />
+          </Route>
+        </Routes>
+      </div>
     </>
   );
 }

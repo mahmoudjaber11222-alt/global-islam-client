@@ -18,9 +18,10 @@ import useInput from "../../hooks/useInput";
 
 import Navbar from "../../components/Navbar";
 import SelectInput from "../../components/common/Input/SelectInput";
-
+import { useTheme } from "../../context/ThemeProvider";
 function GIAI() {
   const { selectedLanguage, languages, handleLanguage } = useLanguage();
+  const { colors, isDark } = useTheme();
 
   const [loading, setLoading] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -33,14 +34,15 @@ function GIAI() {
   const [value, handleChange] = useInput("");
 
   const disabled = loading || !searchValue.trim();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
   useEffect(() => {
     async function getUserLocation() {
       try {
         const data = await getLocationInfo();
-
         if (data?.ip) {
           setIp(data.ip);
         }
@@ -48,7 +50,6 @@ function GIAI() {
         console.log(err);
       }
     }
-
     getUserLocation();
   }, []);
 
@@ -104,7 +105,6 @@ function GIAI() {
       }
 
       const { data } = result;
-
       setAnswer(data?.text || "");
 
       if (data?.text?.length > 350) {
@@ -121,6 +121,32 @@ function GIAI() {
     handleChange(e);
     handleLanguage(e.target.value);
   }
+
+  // Dynamic styles
+  const pageBg = colors.background;
+  const cardBg = colors.surface;
+  const cardBorder = colors.border;
+  const cardBorderHover = colors.border2;
+  const textPrimary = colors.primary;
+  const textSecondary = colors.secondary;
+  const textMuted = colors.tertiary;
+  const inputBg = colors.surface;
+  const inputBorder = colors.border;
+  const inputBorderFocus = colors.accent;
+  const inputRingFocus = colors.accentMuted;
+  const sendBtnBg = isDark ? colors.accent : colors.primary;
+  const sendBtnText = isDark ? colors.background : colors.surface;
+  const sendBtnHover = isDark ? colors.accent : colors.secondary;
+  const disabledBg = colors.surface2;
+  const disabledText = colors.quaternary;
+  const errorBg = isDark ? colors.surface6 : "rgba(184,48,48,0.08)";
+  const errorBorder = isDark ? colors.border5 : "rgba(184,48,48,0.20)";
+  const suggestionBg = colors.surface;
+  const suggestionBorder = colors.border;
+  const suggestionHoverBg = colors.surface2;
+  const suggestionHoverBorder = colors.border2;
+  const skeletonBg = colors.surface2;
+  const gradientFrom = colors.background;
 
   return (
     <>
@@ -145,56 +171,37 @@ function GIAI() {
         }
       />
 
-      <div className="min-h-screen bg-zinc-50 text-zinc-900 flex flex-col">
+      <div
+        className="min-h-screen flex flex-col"
+        style={{ backgroundColor: pageBg, color: textPrimary }}
+      >
         {/* MAIN */}
         <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-40 flex flex-col">
           {/* HEADER */}
           <div className="w-full max-w-2xl mx-auto text-center mb-14">
             <div
-              className="
-                inline-flex
-                items-center
-                gap-2
-                px-3
-                py-1.5
-                rounded-full
-                border
-                border-zinc-200
-                bg-white
-                text-zinc-600
-                text-xs
-                font-medium
-                mb-5
-              "
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium mb-5"
+              style={{
+                backgroundColor: cardBg,
+                borderColor: cardBorder,
+                color: textMuted
+              }}
             >
-              <PiSparkleFill className="text-zinc-500" size={14} />
-
+              <PiSparkleFill style={{ color: textMuted }} size={14} />
               <span>AI Assistant</span>
             </div>
 
             <h1
-              className="
-                text-3xl
-                sm:text-4xl
-                font-semibold
-                tracking-tight
-                text-zinc-900
-              "
+              className="text-3xl sm:text-4xl font-semibold tracking-tight"
+              style={{ color: textPrimary }}
             >
               {translatedText?.ai?.header.title}
             </h1>
 
             {!answer && (
               <p
-                className="
-                  mt-4
-                  text-sm
-                  sm:text-base
-                  leading-relaxed
-                  text-zinc-500
-                  max-w-xl
-                  mx-auto
-                "
+                className="mt-4 text-sm sm:text-base leading-relaxed max-w-xl mx-auto"
+                style={{ color: textMuted }}
               >
                 {translatedText?.ai?.header.subtitle}
               </p>
@@ -206,48 +213,44 @@ function GIAI() {
             {loading ? (
               <div className="flex-1 flex items-center justify-center">
                 <div
-                  className="
-                    w-full
-                    max-w-2xl
-                    rounded-3xl
-                    border
-                    border-zinc-200
-                    bg-white
-                    px-6
-                    py-8
-                    shadow-sm
-                  "
+                  className="w-full max-w-2xl rounded-3xl border px-6 py-8 shadow-sm"
+                  style={{ backgroundColor: cardBg, borderColor: cardBorder }}
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <div className="flex gap-1">
-                      <span className="w-2 h-2 rounded-full bg-zinc-400 animate-bounce" />
-                      <span className="w-2 h-2 rounded-full bg-zinc-400 animate-bounce [animation-delay:120ms]" />
-                      <span className="w-2 h-2 rounded-full bg-zinc-400 animate-bounce [animation-delay:240ms]" />
+                      {[0, 120, 240].map((delay) => (
+                        <span
+                          key={delay}
+                          className="w-2 h-2 rounded-full animate-bounce"
+                          style={{
+                            backgroundColor: textMuted,
+                            animationDelay: `${delay}ms`
+                          }}
+                        />
+                      ))}
                     </div>
 
-                    <span className="text-sm text-zinc-500">
+                    <span className="text-sm" style={{ color: textMuted }}>
                       {translatedText?.ai?.loading.label}
                     </span>
                   </div>
 
                   <div className="space-y-3">
-                    <div className="h-4 rounded-full bg-zinc-100 w-full animate-pulse" />
-                    <div className="h-4 rounded-full bg-zinc-100 w-[92%] animate-pulse" />
-                    <div className="h-4 rounded-full bg-zinc-100 w-[85%] animate-pulse" />
-                    <div className="h-4 rounded-full bg-zinc-100 w-[70%] animate-pulse" />
+                    {["100%", "92%", "85%", "70%"].map((width, i) => (
+                      <div
+                        key={i}
+                        className="h-4 rounded-full animate-pulse"
+                        style={{ backgroundColor: skeletonBg, width }}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
             ) : error ? (
               <div className="w-full max-w-2xl mx-auto">
                 <div
-                  className="
-                    rounded-2xl
-                    border
-                    border-red-200
-                    bg-red-50
-                    p-4
-                  "
+                  className="rounded-2xl border p-4"
+                  style={{ backgroundColor: errorBg, borderColor: errorBorder }}
                 >
                   <Toast
                     theme="error"
@@ -257,27 +260,11 @@ function GIAI() {
                 </div>
               </div>
             ) : answer ? (
-              <div
-                className="
-                  w-full
-                  max-w-3xl
-                  mx-auto
-                  space-y-6
-                  animate-in
-                  fade-in
-                  duration-300
-                "
-              >
+              <div className="w-full max-w-3xl mx-auto space-y-6 animate-in fade-in duration-300">
                 {/* ANSWER */}
                 <div
-                  className="
-                    rounded-[28px]
-                    border
-                    border-zinc-200
-                    bg-white
-                    shadow-sm
-                    overflow-hidden
-                  "
+                  className="rounded-[28px] border shadow-sm overflow-hidden"
+                  style={{ backgroundColor: cardBg, borderColor: cardBorder }}
                 >
                   <div className="px-6 sm:px-8 py-7">
                     <AnswerBox
@@ -290,35 +277,20 @@ function GIAI() {
                 {/* SOURCES */}
                 {!!resources?.length && (
                   <div
-                    className="
-                      rounded-[28px]
-                      border
-                      border-zinc-200
-                      bg-white
-                      shadow-sm
-                      overflow-hidden
-                    "
+                    className="rounded-[28px] border shadow-sm overflow-hidden"
+                    style={{ backgroundColor: cardBg, borderColor: cardBorder }}
                   >
                     <div
-                      className="
-                        px-6
-                        py-5
-                        border-b
-                        border-zinc-100
-                      "
+                      className="px-6 py-5 border-b"
+                      style={{ borderColor: colors.surface2 }}
                     >
                       <h2
-                        className="
-                          text-sm
-                          font-semibold
-                          tracking-tight
-                          text-zinc-900
-                        "
+                        className="text-sm font-semibold tracking-tight"
+                        style={{ color: textPrimary }}
                       >
                         Sources
                       </h2>
-
-                      <p className="mt-1 text-xs text-zinc-500">
+                      <p className="mt-1 text-xs" style={{ color: textMuted }}>
                         Research & references used in this answer
                       </p>
                     </div>
@@ -330,34 +302,25 @@ function GIAI() {
                 )}
               </div>
             ) : (
-              <div
-                className="
-                  flex
-                  flex-wrap
-                  justify-center
-                  gap-3
-                  max-w-3xl
-                  mx-auto
-                "
-              >
+              <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
                 {translatedText?.ai?.suggestions.map((item, i) => (
                   <button
                     key={i}
                     onClick={() => handleSuggestionClick(item)}
-                    className="
-                      px-4
-                      py-2.5
-                      rounded-full
-                      border
-                      border-zinc-200
-                      bg-white
-                      text-sm
-                      text-zinc-700
-                      transition-colors
-                      duration-200
-                      hover:bg-zinc-100
-                      hover:border-zinc-300
-                    "
+                    className="px-4 py-2.5 rounded-full border text-sm transition-colors duration-200"
+                    style={{
+                      backgroundColor: suggestionBg,
+                      borderColor: suggestionBorder,
+                      color: textSecondary
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = suggestionHoverBg;
+                      e.currentTarget.style.borderColor = suggestionHoverBorder;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = suggestionBg;
+                      e.currentTarget.style.borderColor = suggestionBorder;
+                    }}
                   >
                     {item}
                   </button>
@@ -369,53 +332,26 @@ function GIAI() {
 
         {/* INPUT */}
         <div
-          className="
-            fixed
-            bottom-0
-            left-0
-            right-0
-            z-50
-            px-4
-            sm:px-6
-            pb-4
-            bg-gradient-to-t
-            from-zinc-50
-            via-zinc-50
-            to-transparent
-          "
+          className="fixed bottom-0 left-0 right-0 z-50 px-4 sm:px-6 pb-4"
+          style={{
+            background: `linear-gradient(to top, ${gradientFrom}, ${gradientFrom}, transparent)`
+          }}
         >
           <div className="max-w-3xl mx-auto">
             <div
-              className="
-                flex
-                items-end
-                gap-3
-                rounded-[28px]
-                border
-                border-zinc-200
-                bg-white
-                px-4
-                py-3
-                shadow-sm
-                transition-colors
-                duration-200
-                focus-within:border-zinc-300
-              "
+              className="flex items-end gap-3 rounded-[28px] border px-4 py-3 shadow-sm transition-colors duration-200"
+              style={{
+                backgroundColor: inputBg,
+                borderColor: inputBorder
+              }}
             >
               {/* ICON */}
               <div
-                className="
-                  hidden
-                  sm:flex
-                  h-10
-                  w-10
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  bg-zinc-100
-                  text-zinc-600
-                "
+                className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl"
+                style={{
+                  backgroundColor: colors.surface2,
+                  color: textMuted
+                }}
               >
                 <PiSparkleFill size={18} />
               </div>
@@ -428,40 +364,41 @@ function GIAI() {
                 onChange={(e) => setSearchValue(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                 placeholder={translatedText?.ai?.input.placeholder}
-                className="
-                  flex-1
-                  bg-transparent
-                  outline-none
-                  border-0
-                  text-[15px]
-                  sm:text-base
-                  leading-relaxed
-                  text-zinc-900
-                  placeholder:text-zinc-400
-                  py-2
-                "
+                className="flex-1 bg-transparent outline-none border-0 text-[15px] sm:text-base leading-relaxed py-2"
+                style={{
+                  color: textPrimary
+                }}
+                onFocus={(e) => {
+                  e.currentTarget.parentElement.style.borderColor =
+                    inputBorderFocus;
+                  e.currentTarget.parentElement.style.boxShadow = `0 0 0 3px ${inputRingFocus}`;
+                }}
+                onBlur={(e) => {
+                  e.currentTarget.parentElement.style.borderColor = inputBorder;
+                  e.currentTarget.parentElement.style.boxShadow = "none";
+                }}
               />
 
               {/* SEND */}
               <button
                 onClick={handleSubmit}
                 disabled={disabled}
-                className={`
-                  h-11
-                  w-11
-                  shrink-0
-                  flex
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  transition-colors
-                  duration-200
-                  ${
-                    disabled
-                      ? "bg-zinc-100 text-zinc-400 cursor-not-allowed"
-                      : "bg-zinc-900 text-white hover:bg-zinc-800"
+                className="h-11 w-11 shrink-0 flex items-center justify-center rounded-2xl transition-colors duration-200"
+                style={{
+                  backgroundColor: disabled ? disabledBg : sendBtnBg,
+                  color: disabled ? disabledText : sendBtnText,
+                  cursor: disabled ? "not-allowed" : "pointer"
+                }}
+                onMouseEnter={(e) => {
+                  if (!disabled) {
+                    e.currentTarget.style.backgroundColor = sendBtnHover;
                   }
-                `}
+                }}
+                onMouseLeave={(e) => {
+                  if (!disabled) {
+                    e.currentTarget.style.backgroundColor = sendBtnBg;
+                  }
+                }}
               >
                 <IoSend size={18} />
               </button>
