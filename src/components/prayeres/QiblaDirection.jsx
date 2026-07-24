@@ -4,6 +4,7 @@ import Toast from "../common/Toast";
 import Button from "../common/Button";
 import Loader from "../common/Loader";
 import { useEffect, useState } from "react";
+import useStaticText from "../../hooks/useStaticText";
 
 function QiblaDirection() {
   const [loading, setLoading] = useState(false);
@@ -16,6 +17,7 @@ function QiblaDirection() {
     enableCompass,
     enableCompassHandler
   } = useQibla();
+  const { translatedText } = useStaticText();
   async function startQibla() {
     try {
       setLoading(true);
@@ -44,7 +46,6 @@ function QiblaDirection() {
           w-full max-w-4xl
           bg-white/70
           backdrop-blur-xl
-          border border-white/30
           rounded-3xl
           shadow-[0_10px_50px_rgba(0,0,0,0.08)]
           p-6 sm:p-10
@@ -109,7 +110,6 @@ function QiblaDirection() {
             className="
               rounded-2xl
               bg-white/80
-              border border-neutral-100
               p-5
               shadow-sm
             "
@@ -125,7 +125,6 @@ function QiblaDirection() {
             className="
               rounded-2xl
               bg-white/80
-              border border-neutral-100
               p-5
               shadow-sm
             "
@@ -141,7 +140,6 @@ function QiblaDirection() {
             className="
               rounded-2xl
               bg-white/80
-              border border-neutral-100
               p-5
               shadow-sm
             "
@@ -167,7 +165,9 @@ function QiblaDirection() {
             onClick={startQibla}
             disabled={loading}
           >
-            {liveUserCoords ? "Refresh Qibla Direction" : "Enable Location"}
+            {liveUserCoords
+              ? translatedText?.qibla?.refreshLocation
+              : translatedText?.qibla?.enableLocation}
           </Button>
         </div>
         {/* error */}

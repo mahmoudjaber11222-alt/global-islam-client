@@ -4,8 +4,10 @@ import useQibla from "../../hooks/useQibla";
 import Button from "../common/Button";
 import Loader from "../common/Loader";
 import Toast from "../common/Toast";
-
+import { IoIosRefresh } from "react-icons/io";
+import useStaticText from "../../hooks/useStaticText";
 export default function QiblaScreen() {
+  const { translatedText } = useStaticText();
   const { colors } = useTheme();
   const {
     bearing,
@@ -36,14 +38,14 @@ export default function QiblaScreen() {
         style={{ backgroundColor: colors.background }}
       >
         <div
-          className="w-10 h-10 border-4 rounded-full animate-spin"
+          className="w-10 h-10  rounded-full animate-spin"
           style={{
             borderColor: colors.border,
             borderTopColor: colors.accent || colors.success
           }}
         />
         <p className="text-sm mt-4" style={{ color: colors.tertiary }}>
-          Getting location...
+          {translatedText?.qibla?.locationLoading}
         </p>
       </div>
     );
@@ -69,7 +71,7 @@ export default function QiblaScreen() {
             color: colors.accent || colors.success
           }}
         >
-          Retry
+          <IoIosRefresh />
         </button>
       </div>
     );
@@ -77,7 +79,7 @@ export default function QiblaScreen() {
 
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className=" flex flex-col"
       style={{ backgroundColor: colors.background }}
     >
       <style>{`
@@ -93,13 +95,10 @@ export default function QiblaScreen() {
       {/* ── Header ── */}
       <div className="px-6 pt-6 pb-2 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold" style={{ color: colors.primary }}>
-            Qibla Compass
-          </h1>
           <p className="text-xs mt-1" style={{ color: colors.quaternary }}>
             {liveUserCoords
               ? `${liveUserCoords.latitude.toFixed(4)}, ${liveUserCoords.longitude.toFixed(4)}`
-              : "Locating..."}
+              : translatedText?.qibla?.locationLoading}
           </p>
         </div>
         <div className="text-right">
@@ -263,103 +262,6 @@ export default function QiblaScreen() {
         </div>
 
         {/* ── Heading info ── */}
-        <div className="mt-8 flex flex-col items-center min-h-[80px]">
-          {isAligned ? (
-            <div
-              className="flex items-center gap-2 px-4 py-2 rounded-full"
-              style={{
-                backgroundColor: colors.surface3 || colors.surface2,
-                border: `1px solid ${colors.accent || colors.success}`
-              }}
-            >
-              <span className="text-lg">✓</span>
-              <span
-                className="text-sm font-bold"
-                style={{ color: colors.accent || colors.success }}
-              >
-                Aligned with Qibla
-              </span>
-            </div>
-          ) : (
-            <div className="text-center">
-              <p
-                className="text-xs uppercase tracking-widest mb-1"
-                style={{ color: colors.quaternary }}
-              >
-                Turn {directionText}
-              </p>
-              <p
-                className="text-3xl font-light"
-                style={{ color: colors.secondary }}
-              >
-                {compassHeading ? compassHeading.toFixed(1) : "--"}°
-              </p>
-              <p className="text-xs mt-1" style={{ color: colors.quaternary }}>
-                Device heading
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* ── Status bar ── */}
-      <div className="px-6 pb-4">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <div
-              className="w-2 h-2 rounded-full"
-              style={{
-                backgroundColor: liveUserCoords ? colors.success : colors.error
-              }}
-            />
-            <span className="text-xs" style={{ color: colors.tertiary }}>
-              {liveUserCoords ? "Compass active" : "Compass offline"}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div
-              className="w-2 h-2 rounded-full"
-              style={{
-                backgroundColor: liveUserCoords ? colors.success : colors.error
-              }}
-            />
-            <span className="text-xs" style={{ color: colors.tertiary }}>
-              {liveUserCoords ? "GPS tracking" : "GPS offline"}
-            </span>
-          </div>
-        </div>
-
-        {/* Hint card */}
-        <div
-          className="rounded-xl p-4 flex items-center gap-3"
-          style={{
-            backgroundColor: colors.surface,
-            border: `1px solid ${colors.border}`
-          }}
-        >
-          <span className="text-xl">{isAligned ? "✓" : "🧭"}</span>
-          <p
-            className="text-xs leading-5 flex-1"
-            style={{ color: colors.tertiary }}
-          >
-            {isAligned
-              ? "You are facing the Qibla. Hold steady for accurate prayer direction."
-              : "Hold your device flat and rotate until the arrow points to Qibla."}
-          </p>
-        </div>
-
-        {/* Action Button */}
-        <div className="mt-4">
-          <Button
-            theme="success"
-            size="lg"
-            fullWidth
-            onClick={enableCompassHandler}
-            disabled={loading}
-          >
-            {liveUserCoords ? "Refresh Qibla Direction" : "Enable Location"}
-          </Button>
-        </div>
       </div>
     </div>
   );

@@ -90,7 +90,8 @@ function Verse({
       }}
     >
       {/* Action Buttons */}
-      <div className="absolute top-5 right-5 flex items-center gap-1.5 opacity-0 translate-y-[-4px] group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-250">
+      {/* Action Buttons */}
+      <div className="absolute top-1 right-5 flex items-center gap-1.5 opacity-100 translate-y-0 transition-all duration-250 md:opacity-0 md:translate-y-[-4px] md:group-hover:opacity-100 md:group-hover:translate-y-0">
         <button
           onClick={onCopy}
           className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-150 hover:opacity-80`}
@@ -107,7 +108,6 @@ function Verse({
         >
           {copied ? <Check size={14} /> : <Copy size={14} />}
         </button>
-
         <button
           onClick={() => setShowTranslation(!showTranslation)}
           className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-150 hover:opacity-80`}
@@ -116,7 +116,6 @@ function Verse({
         >
           <Languages size={14} />
         </button>
-
         <button
           onClick={onPlay}
           className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-150 hover:opacity-80 ${isPlaying ? playingGlow : ""}`}

@@ -4,21 +4,12 @@ import { useTheme } from "../../../context/ThemeProvider";
 function NextPrayer({
   translatedNextName = "Next Prayer At",
   nextPrayrTime = "00:00",
-  nextPrayerName = "Asr",
+  nextPrayerName = "Asr"
 }) {
   const { colors, isDark } = useTheme();
 
   return (
-    <div
-      className="w-full rounded-2xl backdrop-blur-md h-full py-4 transition-colors duration-300"
-      style={{
-        backgroundColor: isDark ? `${colors.surface}40` : `${colors.surface}90`,
-        border: `1px solid ${isDark ? `${colors.border}30` : `${colors.border}50`}`,
-        boxShadow: isDark
-          ? `0 10px 40px ${colors.surface}30`
-          : `0 10px 40px ${colors.quaternary}10`,
-      }}
-    >
+    <div className="w-full rounded-2xl backdrop-blur-md  py-4 transition-colors duration-300">
       <div className="flex flex-col justify-center items-center gap-6">
         {/* Countdown Container */}
         <div
@@ -27,7 +18,7 @@ function NextPrayer({
             backgroundColor: isDark
               ? `${colors.surface}30`
               : `${colors.surface2}60`,
-            border: `1px solid ${isDark ? `${colors.border}20` : `${colors.border}40`}`,
+            border: `1px solid ${isDark ? `${colors.border}20` : `${colors.border}40`}`
           }}
         >
           <Countdown

@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { MoonStar, Landmark, Hash, ScrollText, BookOpen } from "lucide-react";
 import { useTheme } from "../../context/ThemeProvider"; // adjust path as needed
+import { useNavigate } from "react-router";
+import { IoMdArrowRoundBack } from "react-icons/io";
 
 function Surah({
   children,
@@ -33,13 +35,21 @@ function Surah({
   const badgeBg = isMeccan ? meccanBg : medinanBg;
   const badgeBorder = isMeccan ? meccanBorder : medinanBorder;
   const badgeText = isMeccan ? meccanText : medinanText;
-
+  const navigate = useNavigate();
   return (
     <div
       className="min-h-screen transition-colors duration-700"
       style={{ backgroundColor: colors.background }}
     >
       <div className="max-w-3xl mx-auto px-4 py-8">
+        <button
+          className="relative -top-3 cursor-pointer hover:opacity-55 transition-all"
+          onClick={() => {
+            navigate(-1);
+          }}
+        >
+          <IoMdArrowRoundBack size={25} style={{ color: colors.accent }} />
+        </button>
         {/* Header Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -62,6 +72,7 @@ function Surah({
 
           <div className="relative px-8 py-10 overflow-hidden">
             {/* Soft background glow */}
+
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
@@ -184,7 +195,6 @@ function Surah({
             </div>
           </div>
         </motion.div>
-
         {/* Bismillah (hide for Surah 9) */}
         {number !== 9 && (
           <motion.div
@@ -192,17 +202,8 @@ function Surah({
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
             className="py-10 text-center"
-          >
-            <p
-              className="font-['Noto_Naskh_Arabic',serif] text-[28px] opacity-70"
-              style={{ color: accentColor }}
-              dir="rtl"
-            >
-              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-            </p>
-          </motion.div>
+          ></motion.div>
         )}
-
         {/* Verses Container */}
         <div className="space-y-4 pb-32">{children}</div>
       </div>

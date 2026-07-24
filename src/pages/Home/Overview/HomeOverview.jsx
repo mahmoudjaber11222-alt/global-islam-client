@@ -24,15 +24,15 @@ function HomeOverview() {
     loading,
     nextPrayer,
     currentPrayer,
-    staticSeconds,
+    staticSeconds
   } = usePrayeres();
 
   const navigate = useNavigate();
 
   // Theme-aware card styles using CSS variables
   const cardStyles = isDark
-    ? "rounded-3xl border border-theme-border/30 bg-theme-surface/60 backdrop-blur-xl shadow-lg shadow-black/20"
-    : "rounded-3xl border border-theme-border/50 bg-theme-surface/80 backdrop-blur-xl shadow-lg shadow-theme-quaternary/10";
+    ? "rounded-3xl  bg-theme-surface/60 backdrop-blur-xl shadow-lg shadow-black/20"
+    : "rounded-3xl  bg-theme-surface/80 backdrop-blur-xl shadow-lg shadow-theme-quaternary/10";
 
   return (
     <div
@@ -48,12 +48,12 @@ function HomeOverview() {
             <div className="px-3 sm:px-4 lg:px-6 pb-6">
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 lg:gap-6 items-stretch">
                 <div className="min-w-0 flex">
-                  <div className="flex-1 h-full rounded-2xl overflow-hidden border border-theme-border/20">
+                  <div className="flex-1 h-full rounded-2xl overflow-hidden ">
                     <VerseOfTheDay />
                   </div>
                 </div>
                 <div className="min-w-0 flex">
-                  <div className="flex-1 h-full rounded-2xl overflow-hidden border border-theme-border/20">
+                  <div className="flex-1 h-full rounded-2xl overflow-hidden ">
                     <HadithOfTheDay />
                   </div>
                 </div>

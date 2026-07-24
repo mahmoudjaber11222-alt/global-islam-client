@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUp, Loader2 } from "lucide-react";
+import { useNavigate, useNavigation, useParams } from "react-router-dom";
+import { motion, AnimatePresence, color } from "framer-motion";
+import { ArrowBigLeft, ArrowBigLeftDash, ArrowUp, Loader2 } from "lucide-react";
+import { IoMdArrowRoundBack } from "react-icons/io";
+
 import Surah from "../../components/Quran/Surah";
 import Verse from "../../components/Quran/Verse";
 import useLanguage from "../../hooks/useLanguage";
@@ -30,7 +32,7 @@ function QuranSurah() {
   const [value, setValue] = useState();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
+  const navigate = useNavigate();
   const surahInArabic = allSurahList.find((item) => item.number == id);
 
   // ─── Fetch Surah Data ───
@@ -150,21 +152,6 @@ function QuranSurah() {
       className="min-h-screen transition-colors duration-700"
       style={{ backgroundColor: colors.background }}
     >
-      {/* Theme Toggle (top-right floating) */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={toggle}
-        className="fixed top-6 right-6 z-50 p-3 rounded-2xl border backdrop-blur-md shadow-lg hover:shadow-xl transition-all"
-        style={{
-          backgroundColor: colors.surface,
-          borderColor: colors.border,
-          color: colors.primary
-        }}
-      >
-        {isDark ? "☀️" : "🌙"}
-      </motion.button>
-
       <Surah
         number={surahData?.number}
         numberOfAyahs={surahData?.numberOfAyahs}

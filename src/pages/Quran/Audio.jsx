@@ -22,7 +22,6 @@ export default function AudioPlayer({
   loading = false,
   id
 }) {
-  // const id = useSearchParams();
   const audioRef = useRef(null);
   const progressRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -111,139 +110,119 @@ export default function AudioPlayer({
   return (
     <>
       <audio ref={audioRef} preload="metadata" />
-      <div className="flex items-center gap-4">
-        {/* Thumbnail */}
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          className="relative w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0 border"
-          style={{ borderColor: colors.border }}
-        >
-          <img
-            src={thumbnail}
-            alt={title}
-            className="w-full h-full object-cover"
-          />
-          {isPlaying && (
-            <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-              <div className="flex gap-0.5">
-                {[1, 2, 3].map((i) => (
-                  <motion.div
-                    key={i}
-                    animate={{ height: [4, 16, 4] }}
-                    transition={{
-                      duration: 0.6,
-                      repeat: Infinity,
-                      delay: i * 0.1
-                    }}
-                    className="w-1 bg-white rounded-full"
-                  />
-                ))}
+      <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 w-full">
+        {/* ── Top row on mobile / Left group on desktop ── */}
+        <div className="flex items-center gap-3 w-full md:w-auto">
+          {/* Thumbnail */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl overflow-hidden flex-shrink-0 border"
+            style={{ borderColor: colors.border }}
+          >
+            <img
+              src={thumbnail}
+              alt={title}
+              className="w-full h-full object-cover"
+            />
+            {isPlaying && (
+              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <div className="flex gap-0.5">
+                  {[1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      animate={{ height: [4, 16, 4] }}
+                      transition={{
+                        duration: 0.6,
+                        repeat: Infinity,
+                        delay: i * 0.1
+                      }}
+                      className="w-1 bg-white rounded-full"
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
-        </motion.div>
+            )}
+          </motion.div>
 
-        {/* Info */}
-        <div className="flex-1 min-w-0 hidden sm:block">
-          <p
-            className="text-sm font-semibold truncate"
-            style={{ color: colors.primary }}
-          >
-            {title}
-          </p>
-          <p className="text-xs truncate" style={{ color: colors.tertiary }}>
-            {reciter}
-          </p>
-        </div>
-
-        {/* Controls */}
-        <div className="flex items-center gap-2">
-          {/* <button
-            onClick={() => setIsShuffling(!isShuffling)}
-            className="p-2 rounded-xl transition-all duration-200 hover:opacity-80"
-            style={getControlStyle(isShuffling)}
-          >
-            <Shuffle size={16} />
-          </button> */}
-
-          <button
-            onClick={() => {
-              if (id - 1 <= 0) {
-                return;
-              }
-              console.log(id);
-              navigate(`/quran/surah/${Number(id) - 1}`);
-              console.log("next clicked");
-            }}
-            className="p-2 rounded-xl transition-colors hover:opacity-80"
-            style={{ color: colors.tertiary }}
-          >
-            <SkipBack size={18} />
-          </button>
-
-          {loading ? (
-            <div className="w-12 h-12 flex items-center justify-center">
-              <Loader />
-            </div>
-          ) : (
-            <motion.button
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
-              onClick={toggleAudio}
-              className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg"
-              style={{
-                backgroundColor: colors.accent,
-                color: isDark ? colors.background : "#ffffff",
-                boxShadow: isDark
-                  ? "0 10px 15px -3px rgba(0,0,0,0.5)"
-                  : "0 10px 15px -3px rgba(0,0,0,0.2)"
-              }}
+          {/* Info — visible on ALL screens now */}
+          <div className="flex-1 min-w-0">
+            <p
+              className="text-sm font-semibold truncate"
+              style={{ color: colors.primary }}
             >
-              {isPlaying ? (
-                <Pause size={20} fill="currentColor" />
-              ) : (
-                <Play size={20} fill="currentColor" className="ml-0.5" />
-              )}
-            </motion.button>
-          )}
+              {title}
+            </p>
+            <p className="text-xs truncate" style={{ color: colors.tertiary }}>
+              {reciter}
+            </p>
+          </div>
 
-          <button
-            className="p-2 rounded-xl transition-colors hover:opacity-80"
-            style={{ color: colors.tertiary }}
-            onClick={() => {
-              if (id + 1 > 114) {
-                return;
-              }
-              navigate(`/quran/surah/${Number(id) + 1}`);
-              console.log("next clicked");
-            }}
-          >
-            <SkipForward size={18} />
-          </button>
+          {/* Controls */}
+          <div className="flex items-center gap-1 md:gap-2 flex-shrink-0">
+            <button
+              onClick={() => {
+                if (id - 1 <= 0) return;
+                navigate(`/quran/surah/${Number(id) - 1}`);
+              }}
+              className="p-2 rounded-xl transition-colors hover:opacity-80"
+              style={{ color: colors.tertiary }}
+            >
+              <SkipBack size={18} />
+            </button>
 
-          {/* <button
-            onClick={() => setIsLooping(!isLooping)}
-            className="p-2 rounded-xl transition-all duration-200 hover:opacity-80"
-            style={getControlStyle(isLooping)}
-          >
-            <Repeat size={16} />
-          </button> */}
+            {loading ? (
+              <div className="w-12 h-12 flex items-center justify-center">
+                <Loader />
+              </div>
+            ) : (
+              <motion.button
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
+                onClick={toggleAudio}
+                className="w-11 h-11 md:w-12 md:h-12 rounded-xl md:rounded-2xl flex items-center justify-center shadow-lg"
+                style={{
+                  backgroundColor: colors.accent,
+                  color: isDark ? colors.background : "#ffffff",
+                  boxShadow: isDark
+                    ? "0 10px 15px -3px rgba(0,0,0,0.5)"
+                    : "0 10px 15px -3px rgba(0,0,0,0.2)"
+                }}
+              >
+                {isPlaying ? (
+                  <Pause size={20} fill="currentColor" />
+                ) : (
+                  <Play size={20} fill="currentColor" className="ml-0.5" />
+                )}
+              </motion.button>
+            )}
+
+            <button
+              onClick={() => {
+                if (id + 1 > 114) return;
+                navigate(`/quran/surah/${Number(id) + 1}`);
+              }}
+              className="p-2 rounded-xl transition-colors hover:opacity-80"
+              style={{ color: colors.tertiary }}
+            >
+              <SkipForward size={18} />
+            </button>
+          </div>
         </div>
 
-        {/* Progress & Volume */}
-        <div className="hidden md:flex items-center gap-4 flex-1 max-w-xs">
+        {/* ── Bottom row on mobile / Right group on desktop ── */}
+        <div className="flex items-center gap-2 md:gap-4 flex-1 w-full md:max-w-xs">
           <span
-            className="text-[11px] font-medium tabular-nums w-10 text-right"
+            className="text-[11px] font-medium tabular-nums w-10 text-right flex-shrink-0"
             style={{ color: colors.tertiary }}
           >
             {formatTime(currentTime)}
           </span>
 
-          {/* Progress Bar */}
+          {/* Progress Bar — thicker on mobile for easy touch */}
           <div
             ref={progressRef}
             onClick={handleProgressClick}
-            className="relative flex-1 h-1.5 rounded-full cursor-pointer overflow-hidden"
+            className="relative flex-1 h-2 md:h-1.5 rounded-full cursor-pointer overflow-hidden"
             style={{
               backgroundColor: isDark ? colors.surface2 : colors.surface2
             }}
@@ -256,8 +235,9 @@ export default function AudioPlayer({
               }}
               layoutId="progress"
             />
+            {/* Scrubber knob — always visible on mobile */}
             <div
-              className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full shadow-lg opacity-0 hover:opacity-100 transition-opacity"
+              className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 md:w-3 md:h-3 rounded-full shadow-lg opacity-100 md:opacity-0 md:hover:opacity-100 transition-opacity"
               style={{
                 left: `calc(${progressPercent}% - 6px)`,
                 backgroundColor: colors.accent
@@ -266,7 +246,7 @@ export default function AudioPlayer({
           </div>
 
           <span
-            className="text-[11px] font-medium tabular-nums w-10"
+            className="text-[11px] font-medium tabular-nums w-10 flex-shrink-0"
             style={{ color: colors.tertiary }}
           >
             {formatTime(duration)}
@@ -278,7 +258,7 @@ export default function AudioPlayer({
               setIsMuted(!isMuted);
               if (audioRef.current) audioRef.current.muted = !isMuted;
             }}
-            className="p-2 rounded-xl transition-colors hover:opacity-80"
+            className="p-2 rounded-xl transition-colors hover:opacity-80 flex-shrink-0"
             style={{ color: colors.tertiary }}
           >
             {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}

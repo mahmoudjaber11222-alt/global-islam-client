@@ -15,7 +15,7 @@ export default function Qibla({ cardStyles }) {
 
   return (
     <div
-      className={`xl:col-span-4 p-5 md:p-6 h-fit flex flex-col justify-between ${cardStyles}`}
+      className={`xl:col-span-4 p-5 md:p-6 h-fit flex flex-col justify-between `}
     >
       <div>
         <SectionTitle
@@ -56,7 +56,7 @@ export default function Qibla({ cardStyles }) {
             className="mt-3 text-center text-sm"
             style={{ color: colors.successText }}
           >
-            Location acquired ✓
+            ✓
           </div>
         )}
       </div>

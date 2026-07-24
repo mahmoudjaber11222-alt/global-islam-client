@@ -27,6 +27,7 @@ import {
 } from "../../utils/validator";
 import { useTheme } from "../../context/ThemeProvider";
 import quranMeta from "../../assets/mock data/surahsMeta.json";
+import { IoMdArrowRoundBack } from "react-icons/io";
 /* ─── Animated Number Counter ─── */
 
 /* ─── Surah Card ─── */
@@ -253,6 +254,7 @@ function StatPill({ icon: Icon, label, value, delay, colors, isDark }) {
 
 /* ─── Main Component ─── */
 export default function QuranHome() {
+  const navigate = useNavigate();
   const { colors, isDark } = useTheme();
   const { translatedText } = useStaticText();
   const {
@@ -389,6 +391,14 @@ export default function QuranHome() {
           dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
           className="max-w-4xl mx-auto px-6 pt-16 pb-8"
         >
+          <button
+            className="relative -top-3 cursor-pointer hover:opacity-55 transition-all"
+            onClick={() => {
+              navigate(-1);
+            }}
+          >
+            <IoMdArrowRoundBack size={25} style={{ color: colors.accent }} />
+          </button>
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -614,15 +624,6 @@ export default function QuranHome() {
       </div>
 
       {/* Scroll to top */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="fixed bottom-8 right-8 p-4 rounded-2xl shadow-2xl transition-all duration-300"
-        style={scrollTopStyle}
-      >
-        <ArrowUpRight size={20} />
-      </motion.button>
     </div>
   );
 }
