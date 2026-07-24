@@ -92,7 +92,7 @@ function QiblaDirection() {
 
         {/* compass */}
         <div className="mt-10 flex justify-center">
-          <Compass rotation={rotation || bearing} />
+          <Compass rotation={rotation} />
         </div>
 
         {/* info cards */}

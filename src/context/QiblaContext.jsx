@@ -30,9 +30,12 @@ export function QiblaContext({ children }) {
   // ROTATION
   // ========================
   const rotation = useMemo(() => {
-    return (((bearing - compassHeading) % 360) + 360) % 360;
+    let raw = (bearing - compassHeading) % 360;
+    // Normalize to -180...180 for shortest rotation path
+    if (raw > 180) raw -= 360;
+    if (raw < -180) raw += 360;
+    return raw;
   }, [bearing, compassHeading]);
-
   // ========================
   // ORIENTATION HANDLER
   // ========================

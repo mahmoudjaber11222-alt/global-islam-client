@@ -24,19 +24,9 @@ export default function Qibla({ cardStyles }) {
           title={translatedText?.home?.qibla.title}
           align="center"
         />
-
-        {/* COMPASS */}
-        <div className="mt-6 flex justify-center">
-          <Compass
-            rotation={rotation}
-            size={64}
-            className="transition-transform duration-200 ease-out"
-            style={{
-              transform: `rotate(${rotation}deg)`,
-            }}
-          />
+        <div className="">
+          <Compass rotation={rotation} />
         </div>
-
         {/* LOADING */}
         {loading && (
           <div className="mt-4">
