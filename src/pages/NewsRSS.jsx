@@ -7,14 +7,14 @@ const RSS_FEEDS = [
   "https://www.aljazeera.com/xml/rss/all.xml",
   "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
   "https://feeds.skynews.com/feeds/rss/world.xml",
-  "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+  "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
 ];
 
 const ISLAMIC_EVENTS = [
   { title: "Muslims worldwide preparing for Hajj season in Makkah", link: "#" },
   { title: "Ramadan community initiatives across countries", link: "#" },
   { title: "Eid celebrations and global Muslim gatherings", link: "#" },
-  { title: "Islamic New Year community events worldwide", link: "#" },
+  { title: "Islamic New Year community events worldwide", link: "#" }
 ];
 
 const RTL_LANGS = new Set(["ar", "ur", "fa", "he", "ps", "ku"]);
@@ -38,11 +38,11 @@ function NewsRSS() {
   // Memoize current article
   const currentArticle = useMemo(
     () => articles[currentIndex],
-    [articles, currentIndex],
+    [articles, currentIndex]
   );
   const isRTL = useMemo(
     () => RTL_LANGS.has(selectedLanguage),
-    [selectedLanguage],
+    [selectedLanguage]
   );
 
   // ── Fetch RSS ───────────────────────────────────────────
@@ -60,7 +60,7 @@ function NewsRSS() {
           try {
             const response = await fetch(
               `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`,
-              { signal: controller.signal },
+              { signal: controller.signal }
             );
             const data = await response.json();
             if (data.items) allArticles.push(...data.items);
@@ -68,7 +68,7 @@ function NewsRSS() {
             if (err.name !== "AbortError")
               console.error("Feed failed:", rssUrl, err);
           }
-        }),
+        })
       );
 
       // Deduplicate by title
@@ -116,13 +116,13 @@ function NewsRSS() {
           try {
             const translated = await translateText(article.title, {
               from: "en",
-              to: selectedLanguage,
+              to: selectedLanguage
             });
             translations[article.link] = translated;
           } catch {
             translations[article.link] = article.title;
           }
-        }),
+        })
       );
 
       if (cancelled) return;
@@ -131,7 +131,7 @@ function NewsRSS() {
       try {
         const label = await translateText("Muslims News", {
           from: "en",
-          to: selectedLanguage,
+          to: selectedLanguage
         });
         if (!cancelled) setTitleLabel(label);
       } catch {
@@ -216,7 +216,7 @@ function NewsRSS() {
         className="py-3 px-5 transition-colors duration-300"
         style={{
           backgroundColor: colors.surface,
-          borderBottom: `1px solid ${colors.border}`,
+          borderBottom: `1px solid ${colors.border}`
         }}
       >
         <div className="flex flex-col items-center justify-center gap-2">
@@ -224,7 +224,7 @@ function NewsRSS() {
             className="h-4 w-4 animate-spin rounded-full border-2"
             style={{
               borderColor: colors.border,
-              borderTopColor: colors.success,
+              borderTopColor: colors.success
             }}
           />
           <p
@@ -244,17 +244,17 @@ function NewsRSS() {
       dir={isRTL ? "rtl" : "ltr"}
       style={{
         backgroundColor: colors.surface,
-        borderBottom: `1px solid ${colors.border}`,
+        borderBottom: `1px solid ${colors.border}`
       }}
     >
-      <div className="flex items-center h-12">
+      <div className="flex items-center h-14">
         {/* Title Badge */}
         <div
           className="px-4 h-full flex items-center justify-center shrink-0"
           style={{ backgroundColor: colors.success }}
         >
           <span
-            className="text-[11px] font-bold tracking-[1.5px] uppercase leading-tight text-center"
+            className="hidden md:block text-[11px] font-bold tracking-[1.5px] uppercase leading-tight text-center"
             style={{ color: isDark ? colors.background : colors.surface }}
           >
             {isRTL ? "أخبار\nالمسلمين" : titleLabel}
@@ -275,7 +275,7 @@ function NewsRSS() {
                 color: colors.secondary,
                 opacity: animRef.current.opacity,
                 transform: `translateY(${animRef.current.translateY}px)`,
-                transition: "none",
+                transition: "none"
               }}
             >
               {displayTitle}

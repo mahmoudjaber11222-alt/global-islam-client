@@ -25,11 +25,11 @@ export default function QiblaScreen() {
     setIsAligned(rotation < 5 || rotation > 355);
   }, [rotation]);
 
+  const absRotation = Math.abs(rotation);
   const directionText =
-    rotation <= 180
-      ? `${rotation.toFixed(1)}° right`
-      : `${(360 - rotation).toFixed(1)}° left`;
-
+    rotation >= 0
+      ? `${absRotation.toFixed(1)}° right`
+      : `${absRotation.toFixed(1)}° left`;
   // ── Loading state ──
   if (loading && !liveUserCoords) {
     return (
@@ -178,20 +178,20 @@ export default function QiblaScreen() {
           })}
 
           {/* Qibla label on ring */}
+          {/* Kaaba icon fixed on the dial at the Qibla bearing */}
           <div
             className="absolute top-1/2 left-1/2"
             style={{
-              transform: `translate(-50%, -50%) rotate(${bearing}deg) translateY(-142px)`
+              transform: `translate(-50%, -50%) rotate(${bearing}deg) translateY(-130px)`
             }}
           >
             <span
-              className="text-[9px] font-bold whitespace-nowrap block text-center"
               style={{
-                color: colors.accent || colors.success,
-                transform: `rotate(-${bearing}deg)`
+                transform: `rotate(-${bearing}deg)`,
+                display: "inline-block"
               }}
             >
-              QIBLA
+              🕋
             </span>
           </div>
 

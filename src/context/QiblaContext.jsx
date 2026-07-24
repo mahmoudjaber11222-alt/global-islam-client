@@ -31,9 +31,6 @@ export function QiblaContext({ children }) {
   // ========================
   const rotation = useMemo(() => {
     let raw = (bearing - compassHeading) % 360;
-    // Normalize to -180...180 for shortest rotation path
-    if (raw > 180) raw -= 360;
-    if (raw < -180) raw += 360;
     return raw;
   }, [bearing, compassHeading]);
   // ========================
@@ -46,25 +43,37 @@ export function QiblaContext({ children }) {
     if (typeof event.webkitCompassHeading === "number") {
       heading = event.webkitCompassHeading;
     }
-    // Android
+    // Android — prefer absolute orientation if available
+    else if (event.absolute && typeof event.alpha === "number") {
+      heading = (360 - event.alpha) % 360;
+    }
+    // Fallback
     else if (typeof event.alpha === "number") {
-      heading = 360 - event.alpha;
+      heading = (360 - event.alpha) % 360;
     }
 
     if (heading == null) return;
-
     heading = ((heading % 360) + 360) % 360;
 
-    setCompassHeading((prev) => prev * 0.85 + heading * 0.15);
+    setCompassHeading((prev) => {
+      // Circular interpolation across 0°/360° boundary
+      let diff = heading - prev;
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      let smoothed = prev + diff * 0.15; // 0.15 = smoothing factor
+      return ((smoothed % 360) + 360) % 360;
+    });
   }
 
   // ========================
   // INIT COMPASS (FIXED)
   // ========================
   async function enableCompassHandler() {
+    setLoading(true);
+    setError("");
+
     try {
       const isSupported = "DeviceOrientationEvent" in window;
-
       const granted = await requestDeviceOrientationPermission?.();
 
       if (!isSupported || granted === false) {
@@ -73,21 +82,35 @@ export function QiblaContext({ children }) {
         return;
       }
 
-      // ❌ REMOVE OLD LISTENER FIRST (critical fix)
+      // Remove old listeners
       if (orientationRef.current) {
         window.removeEventListener("deviceorientation", orientationRef.current);
+        window.removeEventListener(
+          "deviceorientationabsolute",
+          orientationRef.current
+        );
       }
 
       orientationRef.current = handleOrientation;
 
-      window.addEventListener("deviceorientation", orientationRef.current, {
-        passive: true
-      });
+      // Use absolute on Android if available
+      if ("ondeviceorientationabsolute" in window) {
+        window.addEventListener(
+          "deviceorientationabsolute",
+          orientationRef.current,
+          { passive: true }
+        );
+      } else {
+        window.addEventListener("deviceorientation", orientationRef.current, {
+          passive: true
+        });
+      }
 
       getLocation();
     } catch (err) {
-      console.log(err);
+      console.error(err);
       setError("Failed to start compass");
+      setLoading(false);
     }
   }
 
