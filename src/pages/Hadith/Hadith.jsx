@@ -15,7 +15,7 @@ import useStaticText from "../../hooks/useStaticText";
 import { fetchHadith } from "../../service/hadith";
 import { useTheme } from "../../context/ThemeProvider";
 
-function Hadith() {
+function SelectedHadith() {
   const { colors, isDark } = useTheme();
   const { selectedLanguage } = useLanguage();
   const { id } = useParams();
@@ -344,4 +344,4 @@ function Hadith() {
   );
 }
 
-export default Hadith;
+export default SelectedHadith;

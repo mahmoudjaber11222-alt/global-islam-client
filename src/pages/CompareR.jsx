@@ -1,21 +1,15 @@
+import { motion } from "framer-motion";
+import { BookOpen, ChevronDown, Globe, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import logo from "../assets/logo.svg";
-import {
-  ChevronDown,
-  ChevronUp,
-  Sparkles,
-  BookOpen,
-  Globe
-} from "lucide-react";
-import useStaticText from "../hooks/useStaticText";
+import OtherQuestions from "../components/Compare Religions/OtherQuestions";
 import Navbar from "../components/Navbar";
 import SelectInput from "../components/common/Input/SelectInput";
-import useLanguage from "../hooks/useLanguage";
-import useInput from "../hooks/useInput";
-import { motion } from "framer-motion";
-import BaseFooter from "./Footer";
-import OtherQuestions from "../components/Compare Religions/OtherQuestions";
 import { useTheme } from "../context/ThemeProvider";
+import useInput from "../hooks/useInput";
+import useLanguage from "../hooks/useLanguage";
+import useStaticText from "../hooks/useStaticText";
+import BaseFooter from "./Footer";
 const fadeUp = {
   hidden: {
     opacity: 0,

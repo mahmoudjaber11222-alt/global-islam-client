@@ -114,50 +114,6 @@ export default function AudioPlayer({
         {/* ── Top row on mobile / Left group on desktop ── */}
         <div className="flex items-center gap-3 w-full md:w-auto">
           {/* Thumbnail */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl overflow-hidden flex-shrink-0 border"
-            style={{ borderColor: colors.border }}
-          >
-            <img
-              src={thumbnail}
-              alt={title}
-              className="w-full h-full object-cover"
-            />
-            {isPlaying && (
-              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                <div className="flex gap-0.5">
-                  {[1, 2, 3].map((i) => (
-                    <motion.div
-                      key={i}
-                      animate={{ height: [4, 16, 4] }}
-                      transition={{
-                        duration: 0.6,
-                        repeat: Infinity,
-                        delay: i * 0.1
-                      }}
-                      className="w-1 bg-white rounded-full"
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-          </motion.div>
-
-          {/* Info — visible on ALL screens now */}
-          <div className="flex-1 min-w-0">
-            <p
-              className="text-sm font-semibold truncate"
-              style={{ color: colors.primary }}
-            >
-              {title}
-            </p>
-            <p className="text-xs truncate" style={{ color: colors.tertiary }}>
-              {reciter}
-            </p>
-          </div>
-
-          {/* Controls */}
           <div className="flex items-center gap-1 md:gap-2 flex-shrink-0">
             <button
               onClick={() => {
@@ -207,6 +163,50 @@ export default function AudioPlayer({
               <SkipForward size={18} />
             </button>
           </div>
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl overflow-hidden flex-shrink-0 border"
+            style={{ borderColor: colors.border }}
+          >
+            <img
+              src={thumbnail}
+              alt={title}
+              className="w-full h-full object-cover"
+            />
+            {isPlaying && (
+              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <div className="flex gap-0.5">
+                  {[1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      animate={{ height: [4, 16, 4] }}
+                      transition={{
+                        duration: 0.6,
+                        repeat: Infinity,
+                        delay: i * 0.1
+                      }}
+                      className="w-1 bg-white rounded-full"
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </motion.div>
+
+          {/* Info — visible on ALL screens now */}
+          <div className="flex-1 min-w-0">
+            <p
+              className="text-sm font-semibold truncate"
+              style={{ color: colors.primary }}
+            >
+              {title}
+            </p>
+            <p className="text-xs truncate" style={{ color: colors.tertiary }}>
+              {reciter}
+            </p>
+          </div>
+
+          {/* Controls */}
         </div>
 
         {/* ── Bottom row on mobile / Right group on desktop ── */}
