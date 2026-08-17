@@ -16,7 +16,7 @@ export default function QiblaScreen() {
     liveUserCoords,
     error,
     loading,
-    enableCompassHandler
+    enableCompassHandler,
   } = useQibla();
 
   const [isAligned, setIsAligned] = useState(false);
@@ -41,7 +41,7 @@ export default function QiblaScreen() {
           className="w-10 h-10  rounded-full animate-spin"
           style={{
             borderColor: colors.border,
-            borderTopColor: colors.accent || colors.success
+            borderTopColor: colors.accent || colors.success,
           }}
         />
         <p className="text-sm mt-4" style={{ color: colors.tertiary }}>
@@ -68,7 +68,7 @@ export default function QiblaScreen() {
           style={{
             backgroundColor: colors.surface2,
             border: `1px solid ${colors.border2}`,
-            color: colors.accent || colors.success
+            color: colors.accent || colors.success,
           }}
         >
           <IoIosRefresh />
@@ -107,7 +107,7 @@ export default function QiblaScreen() {
             style={{
               backgroundColor: colors.surface3 || colors.surface2,
               border: `1px solid ${colors.border3 || colors.border}`,
-              color: colors.accent || colors.success
+              color: colors.accent || colors.success,
             }}
           >
             {bearing ? `${bearing.toFixed(1)}°` : "--"}
@@ -126,7 +126,7 @@ export default function QiblaScreen() {
             height: 288,
             backgroundColor: colors.surface,
             border: `2px solid ${colors.border}`,
-            boxShadow: `0 20px 60px rgba(0,0,0,${colors.background?.includes("0,0,0") ? "0.4" : "0.08"})`
+            boxShadow: `0 20px 60px rgba(0,0,0,${colors.background?.includes("0,0,0") ? "0.4" : "0.08"})`,
           }}
         >
           {/* Cardinal marks */}
@@ -171,7 +171,7 @@ export default function QiblaScreen() {
                     : colors.border2 || colors.border,
                   transform: `translate(-50%, -50%) rotate(${
                     i * 5
-                  }deg) translateY(-130px)`
+                  }deg) translateY(-130px)`,
                 }}
               />
             );
@@ -182,13 +182,13 @@ export default function QiblaScreen() {
           <div
             className="absolute top-1/2 left-1/2"
             style={{
-              transform: `translate(-50%, -50%) rotate(${bearing}deg) translateY(-130px)`
+              transform: `translate(-50%, -50%) rotate(${bearing}deg) translateY(-130px)`,
             }}
           >
             <span
               style={{
                 transform: `rotate(-${bearing}deg)`,
-                display: "inline-block"
+                display: "inline-block",
               }}
             >
               🕋
@@ -199,7 +199,7 @@ export default function QiblaScreen() {
           <div
             className="absolute top-1/2 left-1/2 z-20 will-change-transform"
             style={{
-              transform: `translate(-50%, -50%) rotate(${rotation}deg)`
+              transform: `translate(-50%, -50%) rotate(${rotation}deg)`,
             }}
           >
             <div className="relative" style={{ width: 6, height: 112 }}>
@@ -207,7 +207,7 @@ export default function QiblaScreen() {
               <div
                 className="absolute inset-0 rounded-full"
                 style={{
-                  backgroundColor: colors.accent || colors.success
+                  backgroundColor: colors.accent || colors.success,
                 }}
               />
               {/* Arrow head */}
@@ -218,14 +218,14 @@ export default function QiblaScreen() {
                   height: 0,
                   borderLeft: "12px solid transparent",
                   borderRight: "12px solid transparent",
-                  borderBottom: `24px solid ${colors.accent || colors.success}`
+                  borderBottom: `24px solid ${colors.accent || colors.success}`,
                 }}
               />
               {/* Arrow tail */}
               <div
                 className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full"
                 style={{
-                  backgroundColor: colors.accent || colors.success
+                  backgroundColor: colors.accent || colors.success,
                 }}
               />
             </div>
@@ -236,13 +236,13 @@ export default function QiblaScreen() {
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-5 h-5 rounded-full flex items-center justify-center"
             style={{
               backgroundColor: colors.background,
-              border: `2px solid ${colors.accent || colors.success}`
+              border: `2px solid ${colors.accent || colors.success}`,
             }}
           >
             <div
               className="w-1.5 h-1.5 rounded-full"
               style={{
-                backgroundColor: colors.accent || colors.success
+                backgroundColor: colors.accent || colors.success,
               }}
             />
           </div>
@@ -255,7 +255,7 @@ export default function QiblaScreen() {
                 width: 256,
                 height: 256,
                 border: `2px solid ${colors.accent || colors.success}`,
-                opacity: 0.3
+                opacity: 0.3,
               }}
             />
           )}

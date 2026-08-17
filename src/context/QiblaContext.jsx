@@ -22,7 +22,7 @@ export function QiblaContext({ children }) {
 
     return calculateQiblaDirection(
       liveUserCoords.latitude,
-      liveUserCoords.longitude
+      liveUserCoords.longitude,
     );
   }, [liveUserCoords]);
 
@@ -87,7 +87,7 @@ export function QiblaContext({ children }) {
         window.removeEventListener("deviceorientation", orientationRef.current);
         window.removeEventListener(
           "deviceorientationabsolute",
-          orientationRef.current
+          orientationRef.current,
         );
       }
 
@@ -98,11 +98,11 @@ export function QiblaContext({ children }) {
         window.addEventListener(
           "deviceorientationabsolute",
           orientationRef.current,
-          { passive: true }
+          { passive: true },
         );
       } else {
         window.addEventListener("deviceorientation", orientationRef.current, {
-          passive: true
+          passive: true,
         });
       }
 
@@ -124,7 +124,7 @@ export function QiblaContext({ children }) {
       (pos) => {
         setLiveUserCoords({
           latitude: pos.coords.latitude,
-          longitude: pos.coords.longitude
+          longitude: pos.coords.longitude,
         });
 
         setLoading(false);
@@ -136,8 +136,8 @@ export function QiblaContext({ children }) {
       {
         enableHighAccuracy: true,
         timeout: 30000,
-        maximumAge: 10000
-      }
+        maximumAge: 10000,
+      },
     );
   }
 
@@ -158,12 +158,12 @@ export function QiblaContext({ children }) {
       (pos) => {
         setLiveUserCoords({
           latitude: pos.coords.latitude,
-          longitude: pos.coords.longitude
+          longitude: pos.coords.longitude,
         });
       },
       (err) => {
         setError(err?.message || "Location error");
-      }
+      },
     );
   }
 
@@ -199,7 +199,7 @@ export function QiblaContext({ children }) {
         getLocation,
         startLocationTracking,
         stopLocationTracking,
-        enableCompassHandler
+        enableCompassHandler,
       }}
     >
       {children}
@@ -209,5 +209,5 @@ export function QiblaContext({ children }) {
 
 export default {
   qiblaContext,
-  QiblaContext
+  QiblaContext,
 };
