@@ -57,6 +57,23 @@
   --color-success-muted: rgba(46, 125, 50, 0.1);
   --color-success-text: #4a9a4e;
 }
+/* Width */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Track */
+
+/* Thumb */
+::-webkit-scrollbar-thumb {
+  background: #d4a853;
+  border-radius: 999px;
+}
+
+/* Thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #d4a85399;
+}
 @keyframes softFadeUp {
   0% {
     opacity: 0;

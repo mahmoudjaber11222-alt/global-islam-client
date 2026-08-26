@@ -113,6 +113,40 @@ function Home() {
     [navigate]
   );
 
+  if (true) {
+    return (
+      <div>
+        <div className="w-full h-fit bg-black">
+          <Navbar
+            logo={
+              <img
+                className="h-14 md:h-16 lg:h-15 w-auto object-contain transition-all duration-300 hover:scale-105"
+                src={logo}
+                alt="Logo"
+              />
+            }
+            languageSelector={
+              <SelectInput
+                data={languages.map((item) => ({
+                  key: item.code,
+                  label: item.name
+                }))}
+                value={value}
+                theme="subtle"
+                onChange={handleLanguageChange}
+                placeholder={selectedLanguage}
+              />
+            }
+          />
+        </div>
+        <div className="w-full h-fit sm:px-4 md:px-8">
+          <HomeOverview />
+        </div>
+        <Explore />
+      </div>
+    );
+  }
+
   return (
     <>
       <div className="w-full h-fit bg-black">

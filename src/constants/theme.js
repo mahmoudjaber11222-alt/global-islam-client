@@ -23,10 +23,10 @@ export const Colors = {
     errorMuted: "rgba(212,92,92,0.15)",
     success: "#5a9a5a",
     successMuted: "rgba(90,154,90,0.15)",
-    successText: "#7aba7a",
+    successText: "#7aba7a"
   },
   light: {
-    background: "#e8e8ec",
+    background: "#FFFFFF",
     surface: "#ffffff",
     surface2: "#f2f2f5",
     surface3: "#faf4e8",
@@ -49,8 +49,8 @@ export const Colors = {
     errorMuted: "rgba(184,48,48,0.10)",
     success: "#2e7d32",
     successMuted: "rgba(46,125,50,0.10)",
-    successText: "#4a9a4e",
-  },
+    successText: "#4a9a4e"
+  }
 };
 
 export const getThemeColors = (theme) => Colors[theme];

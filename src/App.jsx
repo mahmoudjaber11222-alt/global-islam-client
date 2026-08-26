@@ -79,7 +79,7 @@ function ThemeToggleButton({ onToggle, isDark, colors }) {
       onClick={onToggle}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="fixed bottom-6 right-6 z-100 w-14 h-14 rounded-full flex items-center justify-center cursor-pointer"
+      className="fixed bottom-22 right-6 z-100 w-14 h-14 rounded-full flex items-center justify-center cursor-pointer "
       style={{
         background: isDark
           ? "linear-gradient(135deg, #d4a853 0%, #b8885a 100%)"
@@ -193,13 +193,15 @@ function App() {
           <Route
             path="/home"
             element={
-              <PrayeresContext>
-                <QiblaContext>
-                  <NewsRSS />
-                  <Home />
-                  <BaseFooter />
-                </QiblaContext>
-              </PrayeresContext>
+              // <PrayeresContext>
+              /* <QiblaContext> */
+              <>
+                <NewsRSS />
+                <Home />
+                <BaseFooter />
+              </>
+              // </QiblaContext>
+              // </PrayeresContext>
             }
           />
           <Route

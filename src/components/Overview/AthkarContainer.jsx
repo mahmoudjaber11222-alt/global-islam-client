@@ -26,7 +26,7 @@ import {
   LuAlarmClock,
   LuBookOpen,
   LuScrollText,
-  LuBookText,
+  LuBookText
 } from "react-icons/lu";
 import {
   FaMoon,
@@ -34,7 +34,7 @@ import {
   FaBookOpen,
   FaKaaba,
   FaMosque,
-  FaQuran,
+  FaQuran
 } from "react-icons/fa";
 import { GiMonclerJacket } from "react-icons/gi";
 import { IoSparkles } from "react-icons/io5";
@@ -80,7 +80,7 @@ const categoryIconMap = {
   32: LuCloud,
   33: LuBrain,
   34: FaQuran,
-  35: LuStar,
+  35: LuStar
 };
 
 function AthkarContainer() {
@@ -90,7 +90,7 @@ function AthkarContainer() {
   const [data, loading] = useMention(
     selectedLanguage,
     "category",
-    "categories_translations",
+    "categories_translations"
   );
   const sliced = data.slice(0, 10);
 
@@ -105,7 +105,7 @@ function AthkarContainer() {
       isDark ? "#7aba7a" : "#2e7d32", // success
       isDark ? "#6a9ec0" : "#4a7ab8", // blue-ish
       isDark ? "#c080c0" : "#8a5a8a", // purple-ish
-      isDark ? "#c0a060" : "#a08040", // amber-ish
+      isDark ? "#c0a060" : "#a08040" // amber-ish
     ];
     const accent = accents[index % accents.length];
 
@@ -113,7 +113,7 @@ function AthkarContainer() {
       backgroundColor: isDark ? `${colors.surface}90` : `${colors.surface}80`,
       borderColor: `${accent}30`,
       borderWidth: "1px",
-      borderStyle: "solid",
+      borderStyle: "solid"
     };
   };
 
@@ -123,66 +123,87 @@ function AthkarContainer() {
       isDark ? "#7aba7a" : "#2e7d32",
       isDark ? "#6a9ec0" : "#4a7ab8",
       isDark ? "#c080c0" : "#8a5a8a",
-      isDark ? "#c0a060" : "#a08040",
+      isDark ? "#c0a060" : "#a08040"
     ];
     return accents[index % accents.length];
   };
 
   return (
-    <LanguageContext>
-      <div className="w-full px-4 py-6">
-        {/* Mobile Horizontal Scroll */}
-        <div className="flex gap-3 overflow-x-auto pb-2 md:hidden scrollbar-hide">
-          {sliced.map((item, i) => (
-            <button
-              key={item.id}
-              className="rounded-2xl p-4 flex flex-col items-center gap-3 text-center transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
-              style={getItemStyles(i)}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = `${getHoverStyles(i)}60`;
-                e.currentTarget.style.backgroundColor = isDark
-                  ? `${colors.surface2}90`
-                  : `${colors.surface2}80`;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = `${getHoverStyles(i)}30`;
-                e.currentTarget.style.backgroundColor = isDark
-                  ? `${colors.surface}90`
-                  : `${colors.surface}80`;
-              }}
-            >
-              <MentionCategory
-                sliceText={false}
-                onClick={() => handleCategoryClick(item)}
-                theme={isDark ? "dark" : "light"}
-                accentColor={getHoverStyles(i)}
-                name={item[`name_${selectedLanguage}`] || item["content"]}
-                icon={categoryIconMap[item.id]}
-              />
-            </button>
-          ))}
-        </div>
+    <div className="w-full px-4 py-6">
+      {/* Mobile Horizontal Scroll */}
+      <div
+        className="
+    grid grid-cols-2 gap-3
+  
+    
+    xl:grid-cols-5
+  "
+      >
+        {sliced.map((item, i) => (
+          <button
+            key={item.id}
+            type="button"
+            className="
+        group relative
+        flex min-h-[150px] flex-col
+        items-center justify-center
+        gap-3
+        overflow-hidden
+        rounded-2xl
+        border
+        p-5
+        text-center
+        backdrop-blur-sm
 
-        {/* Desktop Grid */}
-        <div className="hidden md:grid grid-cols-3 gap-4">
-          {sliced.map((item, i) => (
-            <button
-              key={item.id}
-              className="rounded-2xl p-5 flex flex-col items-center gap-3 text-center transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
-              style={getItemStyles(i)}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = `${getHoverStyles(i)}60`;
-                e.currentTarget.style.backgroundColor = isDark
-                  ? `${colors.surface2}90`
-                  : `${colors.surface2}80`;
+        transition-all
+        duration-300
+        ease-out
+
+        hover:-translate-y-1
+        hover:shadow-xl
+
+        active:translate-y-0
+        focus:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-offset-2
+      "
+            style={getItemStyles(i)}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = `${getHoverStyles(i)}60`;
+              e.currentTarget.style.backgroundColor = isDark
+                ? `${colors.surface2}90`
+                : `${colors.surface2}80`;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = `${getHoverStyles(i)}30`;
+              e.currentTarget.style.backgroundColor = isDark
+                ? `${colors.surface}90`
+                : `${colors.surface}80`;
+            }}
+          >
+            {/* Decorative glow */}
+            <span
+              className="
+          pointer-events-none
+          absolute
+          -right-8
+          -top-8
+          h-24
+          w-24
+          rounded-full
+          opacity-0
+          blur-2xl
+          transition-opacity
+          duration-300
+          group-hover:opacity-40
+        "
+              style={{
+                backgroundColor: getHoverStyles(i)
               }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = `${getHoverStyles(i)}30`;
-                e.currentTarget.style.backgroundColor = isDark
-                  ? `${colors.surface}90`
-                  : `${colors.surface}80`;
-              }}
-            >
+            />
+
+            {/* Content */}
+            <div className="relative z-10 transition-transform duration-300 group-hover:scale-[1.03]">
               <MentionCategory
                 sliceText={false}
                 onClick={() => handleCategoryClick(item)}
@@ -191,11 +212,31 @@ function AthkarContainer() {
                 name={item[`name_${selectedLanguage}`] || item["content"]}
                 icon={categoryIconMap[item.id]}
               />
-            </button>
-          ))}
-        </div>
+            </div>
+
+            {/* Bottom accent */}
+            <span
+              className="
+          pointer-events-none
+          absolute
+          bottom-0
+          left-1/2
+          h-[2px]
+          w-0
+          -translate-x-1/2
+          rounded-full
+          transition-all
+          duration-300
+          group-hover:w-1/2
+        "
+              style={{
+                backgroundColor: getHoverStyles(i)
+              }}
+            />
+          </button>
+        ))}
       </div>
-    </LanguageContext>
+    </div>
   );
 }
 

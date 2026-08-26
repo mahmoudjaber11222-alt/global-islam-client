@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IoSend } from "react-icons/io5";
 import { PiSparkleFill } from "react-icons/pi";
 
@@ -17,8 +17,12 @@ import useStaticText from "../../hooks/useStaticText";
 import useInput from "../../hooks/useInput";
 
 import Navbar from "../../components/Navbar";
+import { FaMicrophone } from "react-icons/fa";
+
 import SelectInput from "../../components/common/Input/SelectInput";
 import { useTheme } from "../../context/ThemeProvider";
+import TextToSpeech from "./SpeechToText";
+import SpeechToText from "./SpeechToText";
 function GIAI() {
   const { selectedLanguage, languages, handleLanguage } = useLanguage();
   const { colors, isDark } = useTheme();
@@ -29,7 +33,7 @@ function GIAI() {
   const [error, setError] = useState("");
   const [resources, setResources] = useState([]);
   const [ip, setIp] = useState(null);
-
+  const recognitionRef = useRef(null);
   const { translatedText } = useStaticText();
   const [value, handleChange] = useInput("");
 
@@ -148,6 +152,13 @@ function GIAI() {
   const skeletonBg = colors.surface2;
   const gradientFrom = colors.background;
 
+  // if (true) {
+  //   return (
+  //     <div className="w-full h-full">
+  //       <TextToSpeech />;
+  //     </div>
+  //   );
+  // }
   return (
     <>
       <Navbar
@@ -339,7 +350,7 @@ function GIAI() {
         >
           <div className="max-w-3xl mx-auto">
             <div
-              className="flex items-end gap-3 rounded-[28px] border px-4 py-3 shadow-sm transition-colors duration-200"
+              className="flex items-center gap-3 rounded-[28px] border px-6 py-3 shadow-sm transition-colors duration-200"
               style={{
                 backgroundColor: inputBg,
                 borderColor: inputBorder
@@ -355,7 +366,9 @@ function GIAI() {
               >
                 <PiSparkleFill size={18} />
               </div>
+              <SpeechToText setError={setError} setText={setSearchValue} />
 
+              {/* <div className="w-8 h-8 rounded-full bg-black"></div> */}
               {/* INPUT */}
               <input
                 dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
