@@ -1,5 +1,4 @@
-## Live Demo
-- 🌐 https://theislam.us
+
 
 
 # Islamic Knowledge Platform — Client
