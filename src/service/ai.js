@@ -58,11 +58,16 @@ export async function aiRequest(path, body, signal) {
 }
 
 export function aiMessage(error, language) {
+  if (error.status === 422) {
+    return language === "ar"
+      ? "لم يجتز الطلب أو الرد فحص السلامة. جرّب سؤالًا أكثر تحديدًا."
+      : "The request or response did not pass the safety check. Try a more specific question.";
+  }
   if (language !== "ar") return error.message;
   if (error.code === "AI_WARMING_UP") return "الخدمة قيد التشغيل. حاول مجددًا بعد دقيقة.";
   if (error.code === "AI_DAILY_LIMIT") return "نفدت حصة اليوم. حاول بعد منتصف الليل بتوقيت UTC.";
   if (error.status === 429) return "تم بلوغ حد الطلبات. حاول لاحقًا.";
   if (error.status === 408) return "انتهت مهلة الطلب. حاول مجددًا.";
-  if ([400, 422].includes(error.status)) return "تحقق من نص الطلب وحاول مجددًا.";
+  if (error.status === 400) return "تحقق من نص الطلب وحاول مجددًا.";
   return "تعذر الوصول إلى الخدمة حاليًا. حاول مجددًا لاحقًا.";
 }

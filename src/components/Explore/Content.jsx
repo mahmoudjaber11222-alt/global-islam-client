@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { memo } from "react";
 import SearchableList from "../common/List/SearchableList";
 import Loader from "../common/Loader";
@@ -62,12 +63,15 @@ const Content = memo(
         ) : hadithLoading ? (
           <Loader label={translatedText?.explore?.content.loading.label} />
         ) : networkError ? (
-          <div className="mx-auto w-80 h-40 flex items-center justify-center">
+          <div className="mx-auto w-full max-w-md py-6 flex flex-col items-center gap-4">
             <Toast
               theme="error"
               title={translatedText?.explore?.content.error.title}
               msg={networkError}
             />
+            <Link to="/home?mode=normal" className="underline" style={{ color: colors.primary }}>
+              {selectedLanguage === "ar" ? "البحث العادي بدون ذكاء اصطناعي" : "Use normal search without AI"}
+            </Link>
           </div>
         ) : hadithResult?.length === 0 ? (
           <Toast

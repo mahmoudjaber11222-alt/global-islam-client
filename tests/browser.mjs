@@ -30,6 +30,8 @@ try {
       const body = request.postDataJSON();
       calls.push({ path, auth: request.headers().authorization, body });
       if (path === "/eligibility/adult") return reply({ token: grant, expiresAt: Date.now() + 600000, assurance: "self_declared_adult" }, 201);
+      if (mode === "limit" && path === "/hadith/") return reply({ detail: { code: "AI_DAILY_LIMIT" } }, 429);
+      if (mode === "review" && ["/fatwa/", "/hadith/"].includes(path)) return reply({}, 422);
       if (path === "/fatwa/") {
         if (mode === "warming") return reply({ detail: { code: "AI_WARMING_UP" } }, 503);
         if (mode === "expired") return reply({}, 401);
@@ -120,7 +122,12 @@ try {
   await advanced.press("Enter");
   await see("Sample narration");
   assert.equal(last("/hadith/").body.query, "kindness");
+  mode = "review";
   await advanced.fill("family");
+  await advanced.press("Enter");
+  await see("The request or response did not pass the safety check. Try a more specific question.");
+  assert.equal(await page.getByText("Sample narration").count(), 0);
+  mode = "";
   await button("Search").last().click();
   await see("Sample narration");
   assert.equal(last("/hadith/").auth, "Bearer " + grant);
@@ -130,7 +137,15 @@ try {
   await see("Sample narration");
   assert.equal(last("/hadith/").body.offset, 1);
   assert.equal(await button("Show more results").count(), 0);
-  console.log("PASS advanced Hadith search and pagination");
+  mode = "limit";
+  await advanced.fill("prayer");
+  await advanced.press("Enter");
+  await see("Daily AI allowance used. Try again after 00:00 UTC.");
+  await page.getByRole("link", { name: "Use normal search without AI" }).click();
+  await page.waitForURL("**/home?mode=normal");
+  await page.locator('select option[value="bukhari"]').first().waitFor({ state: "attached" });
+  mode = "";
+  console.log("PASS advanced Hadith, pagination, safety errors and daily limit fallback");
   await go("/signin");
   assert.equal(last("/track-event/"), undefined);
   await page.getByPlaceholder("Username").fill("tester");
@@ -249,7 +264,11 @@ try {
   await field.press("Enter");
   await see("Sample answer");
   assert.deepEqual(last("/fatwa/").body, { query: "ما معنى الرحمة؟", language: "ar" });
-  console.log("PASS Arabic AI request");
+  mode = "review";
+  await field.press("Enter");
+  await see("لم يجتز الطلب أو الرد فحص السلامة. جرّب سؤالًا أكثر تحديدًا.");
+  mode = "";
+  console.log("PASS Arabic AI request and bilingual safety errors");
   await page.clock.setFixedTime(new Date("2026-12-29T19:25:00Z"));
   await go("/prayers");
   await see("04:01");
