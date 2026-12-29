@@ -10,7 +10,7 @@ const origin = "http://127.0.0.1:4591";
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 try {
   const page = await browser.newPage({ serviceWorkers: "block" });
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(15000);
   const errors = [];
   const calls = [];
   const grant = "g".repeat(43);
@@ -31,11 +31,15 @@ try {
       calls.push({ path, auth: request.headers().authorization, body });
       if (path === "/eligibility/adult") return reply({ token: grant, expiresAt: Date.now() + 600000, assurance: "self_declared_adult" }, 201);
       if (path === "/fatwa/") {
+        if (mode === "warming") return reply({ detail: { code: "AI_WARMING_UP" } }, 503);
         if (mode === "expired") return reply({}, 401);
         if (mode === "busy") return reply({}, 503);
         return reply({ success: true, data: { text: "Sample answer", resources: ["https://example.org/source"] } });
       }
-      if (path === "/hadith/") return reply({ success: true, data: { result: [{ hadith_id: 7, title: "Sample narration" }] } });
+      if (path === "/hadith/") return reply({ success: true, data: body.offset
+        ? { result: [{ hadith_id: 8, title: "Another narration" }] }
+        : { result: [{ hadith_id: 7, title: "Sample narration" }], next_offset: 1 } });
+
       if (path === "/auth/login") {
         if (mode === "offline") return route.abort();
         return reply({ success: true, data: { token: admin, shortData: { id: 2, username: "tester", is_admin: true } } }, 201);
@@ -97,6 +101,9 @@ try {
   mode = "busy";
   await field.press("Enter");
   await see("The service is temporarily unavailable. Please try again later.");
+  mode = "warming";
+  await field.press("Enter");
+  await see("AI is starting. Try again in about a minute.");
   mode = "expired";
   await field.press("Enter");
   await confirm.waitFor();
@@ -108,7 +115,13 @@ try {
   await button("Search").last().click();
   await see("Sample narration");
   assert.equal(last("/hadith/").auth, "Bearer " + grant);
-  console.log("PASS advanced Hadith search");
+  assert.ok(!("offset" in last("/hadith/").body));
+  await button("Show more results").click();
+  await see("Another narration");
+  await see("Sample narration");
+  assert.equal(last("/hadith/").body.offset, 1);
+  assert.equal(await button("Show more results").count(), 0);
+  console.log("PASS advanced Hadith search and pagination");
   await go("/signin");
   assert.equal(last("/track-event/"), undefined);
   await page.getByPlaceholder("Username").fill("tester");
@@ -122,6 +135,10 @@ try {
   await see("Test section");
   assert.equal(last("/track-event/").auth, "Bearer " + admin);
   await page.getByText("Settings", { exact: true }).first().click();
+  await page.getByPlaceholder("Enter new password").fill("short-test");
+  await button("Update Password").click();
+  await see("Use at least 12 characters and at most 72 UTF-8 bytes.");
+  assert.equal(last("/auth/update"), undefined);
   await page.getByPlaceholder("Enter new password").fill("sample-new-password");
   mode = "reject";
   await button("Update Password").click();

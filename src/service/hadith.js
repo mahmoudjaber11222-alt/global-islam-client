@@ -2,9 +2,16 @@ import { HADITH_URL } from "./BASE_URLS.js";
 import { aiRequest } from "./ai.js";
 import { asList } from "./api.js";
 
-export async function fetchHadithList(query, language, signal) {
-  const data = await aiRequest("/hadith/", { query, language, chapters: null }, signal);
-  return asList(data.result);
+export async function fetchHadithList(query, language, signal, offset = 0) {
+  const body = { query, language, chapters: null };
+  // Earlier deployments only accept the original three fields.
+  if (offset) body.offset = offset;
+  const data = await aiRequest("/hadith/", body, signal);
+  const next = data.next_offset;
+  return {
+    rows: asList(data.result),
+    next: Number.isInteger(next) && next > offset && next < 100 ? next : null
+  };
 }
 
 export async function fetchHadith(hadithId, language = "en", signal) {

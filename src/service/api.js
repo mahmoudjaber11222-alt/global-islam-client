@@ -1,9 +1,10 @@
 import { GLOBAL_ISLAM_URL } from "./BASE_URLS.js";
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  constructor(status, message, code) {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -27,6 +28,12 @@ export async function api(path, { method = "GET", body, token, signal, timeout =
       credentials: "omit", redirect: "error", cache: "no-store"
     });
     if (!response.ok) {
+      if ([429, 503].includes(response.status) && response.headers.get("content-type")?.includes("application/json")) {
+        const data = await response.json().catch(() => null);
+        const code = data?.detail?.code;
+        if (code === "AI_WARMING_UP") throw new ApiError(503, "AI is starting. Try again in about a minute.", code);
+        if (code === "AI_DAILY_LIMIT") throw new ApiError(429, "Daily AI allowance used. Try again after 00:00 UTC.", code);
+      }
       const messages = {
         400: "Please check the submitted details.",
         401: "Authorization required. Please sign in again.",

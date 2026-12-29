@@ -15,14 +15,14 @@ export default function useHadith(searchTerm, language) {
     };
   }, [searchTerm, language]);
 
-  async function search() {
+  async function search(offset) {
     if (current.current) return;
     const request = new AbortController();
     current.current = request;
     setLoading(true);
     setError("");
     try {
-      const rows = await fetchHadithList(searchTerm, language, request.signal);
+      const rows = await fetchHadithList(searchTerm, language, request.signal, offset);
       if (!request.signal.aborted) return rows;
     } catch (err) {
       if (!request.signal.aborted) setError(aiMessage(err, language));

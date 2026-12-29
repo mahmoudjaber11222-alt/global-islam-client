@@ -151,11 +151,20 @@ function AdvancedSearch() {
           <Content
             onClick={handleres?.handleHadithClick}
             firstSearch={data.firstSearch}
-            hadithLoading={loaderes.hadithLoading}
+            hadithLoading={!data.next && loaderes.hadithLoading}
             hadithResult={data.hadithResult}
-            networkError={errors.networkError}
+            networkError={!data.next && errors.networkError}
             selectedLanguage={data.selectedLanguage}
           />
+          {data.next != null && (
+            <div className="text-center py-3">
+              {errors.networkError && <p role="alert">{errors.networkError}</p>}
+              <button type="button" disabled={loaderes.hadithLoading}
+                className="underline disabled:opacity-50" onClick={handleres.loadMore}>
+                {loaderes.hadithLoading ? "…" : data.selectedLanguage === "ar" ? "عرض المزيد" : "Show more results"}
+              </button>
+            </div>
+          )}
     </>
   );
 }

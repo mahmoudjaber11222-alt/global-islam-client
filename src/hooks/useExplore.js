@@ -99,6 +99,7 @@ export default function useExplore() {
   //   selectedLanguage
   // );
   const [hadithResult, setHadithResult] = useState(null);
+  const [next, setNext] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("");
 
   const [hadithSearch, hadithLoading, hadithError] = useHadith(
@@ -124,7 +125,7 @@ export default function useExplore() {
   function handleError(err) {
     setError(err);
   }
-  async function handleHadithSearch() {
+  async function searchPage(offset) {
     try {
       let errMsg = null;
       if (hadithLoading) return;
@@ -139,13 +140,17 @@ export default function useExplore() {
       }
       handleFirstSearch();
 
-      setHadithResult(null);
-      const result = await hadithSearch();
+      if (!offset) {
+        setNext(null);
+        setHadithResult(null);
+      }
+      const result = await hadithSearch(offset);
       if (!result) return;
-      const formatedData = result?.map((item) => {
+      const formatedData = result.rows.map((item) => {
         return { content: item.title, headerData: { ID: item.hadith_id } };
       });
-      setHadithResult(formatedData);
+      setHadithResult(previous => offset ? [...(previous || []), ...formatedData] : formatedData);
+      setNext(result.next);
     } catch (err) {
 
       handleError(err?.message);
@@ -158,6 +163,7 @@ export default function useExplore() {
   useEffect(() => {
     handleError("");
     setFirstSearch(true);
+    setNext(null);
     setHadithResult(null);
   }, [searchValue, selectedCategory, selectedLanguage]);
   return {
@@ -167,11 +173,13 @@ export default function useExplore() {
       handleHadithResult,
       handleCategoryChange,
       handleFirstSearch,
-      handleHadithSearch,
+      handleHadithSearch: () => searchPage(0),
+      loadMore: () => searchPage(next),
       handleHadithClick
     },
     data: {
       categories,
+      next,
       hadithResult,
       firstSearch,
       selectedCategory,
