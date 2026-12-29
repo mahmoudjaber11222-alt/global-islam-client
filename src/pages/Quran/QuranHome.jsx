@@ -28,9 +28,15 @@ import { IoMdArrowRoundBack } from "react-icons/io";
 
 /* ─── Surah Card ─── */
 /* ─── Surah Card ─── */
+function normalizeSurah(value = "") {
+  return value.toLowerCase()
+    .replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/[\s’'-]/g, "");
+}
+
 function SurahCard({ surah, index, isArabic, onClick, colors, isDark }) {
   const isMeccan = surah.revelation === "Meccan";
-  console.log(surah);
   const { translatedText } = useStaticText();
   useEffect(() => {
     window.scroll(0, 0);
@@ -293,12 +299,11 @@ export default function QuranHome() {
 
   // Filter & search
   const filteredSurahs = useMemo(() => {
+    const query = normalizeSurah(searchQuery);
     return allSurahList.filter((surah) => {
-      const matchesSearch =
-        !searchQuery ||
-        surah.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        surah.englishName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        surah.arabicName?.includes(searchQuery);
+      const matchesSearch = !query || String(surah.number) === query ||
+        [surah.name, surah.englishName, surah.arabicName, surah.englishNameTranslation]
+          .some(name => name && normalizeSurah(name).includes(query));
       const matchesFilter =
         filterRevelation === "all" || surah.revelation === filterRevelation;
       return matchesSearch && matchesFilter;

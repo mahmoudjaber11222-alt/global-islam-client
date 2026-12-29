@@ -26,8 +26,9 @@ const LANGUAGE_MAP = {
 
 const normalize = (t = "") =>
   t
-    .replace(/[\u064B-\u065F]/g, "")
-    .replace(/أ|إ|آ/g, "ا")
+    .replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/\s+/g, " ")
     .toLowerCase();
 
 const ContentNormal = memo(() => {
@@ -161,7 +162,7 @@ const ContentNormal = memo(() => {
   return (
     <div ref={topRef} className="space-y-5">
       {/* Search */}
-      <div className="flex flex-col md:flex-row gap-3">
+      <form className="flex flex-col md:flex-row gap-3" onSubmit={event => { event.preventDefault(); handleSearch(); }}>
         <input
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
@@ -182,7 +183,7 @@ const ContentNormal = memo(() => {
           }}
         />
         <button
-          onClick={handleSearch}
+          type="submit"
           className="px-5 py-3 rounded-xl transition-all duration-200 font-medium"
           style={{
             backgroundColor: colors.success,
@@ -217,7 +218,7 @@ const ContentNormal = memo(() => {
             </option>
           ))}
         </select>
-      </div>
+      </form>
 
       {/* Fallback Toast */}
       {isFallbackLanguage && (
@@ -271,7 +272,7 @@ const ContentNormal = memo(() => {
                       color: colors.successText
                     }}
                   >
-                    {h.bookName}
+                    {h.bookName || BOOKS.find(option => option.value === book)?.label}
                   </span>
                   <span className="text-xs" style={{ color: colors.tertiary }}>
                     {
@@ -362,7 +363,7 @@ const ContentNormal = memo(() => {
                       className="text-sm font-semibold"
                       style={{ color: colors.primary }}
                     >
-                      {h.bookName} {h.hadithnumber}
+                      {h.bookName || BOOKS.find(option => option.value === book)?.label} {h.hadithnumber}
                     </div>
                   </div>
 

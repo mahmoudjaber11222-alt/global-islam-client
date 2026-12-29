@@ -77,7 +77,7 @@ function SearchBar({
         </div>
 
         {/* Search row */}
-        <div className="flex flex-col sm:flex-row gap-3">
+        <form className="flex flex-col sm:flex-row gap-3" onSubmit={event => { event.preventDefault(); handleHadithSearch(); }}>
           <div className="relative flex-1">
             <div
               className="absolute left-4 top-1/2 -translate-y-1/2 z-10"
@@ -95,13 +95,13 @@ function SearchBar({
             />
           </div>
 
-          <Button onClick={handleHadithSearch} theme="accent" size="lg">
+          <Button theme="accent" size="lg">
             <div className="flex items-center gap-2">
               <Search className="w-4 h-4" />
               {translatedText?.explore?.searchBar?.button}
             </div>
           </Button>
-        </div>
+        </form>
       </div>
     </div>
   );

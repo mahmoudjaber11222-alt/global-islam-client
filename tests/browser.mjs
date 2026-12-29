@@ -18,7 +18,7 @@ try {
   let mode = "";
   let downloads = 0;
   const dates = [];
-  const surah = { name: "سورة", englishName: "Example", englishNameTranslation: "Sample", revelationType: "Meccan", numberOfAyahs: 1 };
+  const surah = { name: "سُورَةُ ٱلۡفَاتِحَةِ", englishName: "Example", englishNameTranslation: "Sample", revelationType: "Meccan", numberOfAyahs: 1 };
   page.on("pageerror", err => { errors.push(err.message); console.error(err.message); });
   await page.route("**/*", async route => {
     const request = route.request();
@@ -111,7 +111,16 @@ try {
   mode = "";
   await go("/home?mode=advanced");
   await confirm.click();
-  await page.getByPlaceholder(/Hadith about kindness/).fill("kindness");
+  const advanced = page.getByPlaceholder(/Hadith about kindness/);
+  await advanced.fill(" ");
+  await advanced.press("Enter");
+  await see("Select a category or enter a topic.");
+  assert.equal(last("/hadith/"), undefined);
+  await advanced.fill("kindness");
+  await advanced.press("Enter");
+  await see("Sample narration");
+  assert.equal(last("/hadith/").body.query, "kindness");
+  await advanced.fill("family");
   await button("Search").last().click();
   await see("Sample narration");
   assert.equal(last("/hadith/").auth, "Bearer " + grant);
@@ -201,14 +210,22 @@ try {
   await button("Try again").click();
   await see("Sample kindness...");
   await normal.fill("generosity");
-  await normal.locator("..").locator("button").click();
+  await normal.press("Enter");
   await see("Example generosity...");
   assert.equal(downloads, 2);
   console.log("PASS normal search retry and reuse of a downloaded book");
   await go("/article/invalid");
   await see("Article unavailable.");
   await go("/quran");
-  await page.getByText("Example", { exact: true }).first().waitFor();
+  const example = page.getByText("Example", { exact: true }).first();
+  await example.waitFor();
+  const query = page.locator("input").first();
+  for (const term of ["الفاتحة", "  ex-ample ", "Sample", "1"]) {
+    await query.fill("missing");
+    await example.waitFor({ state: "detached" });
+    await query.fill(term);
+    await example.waitFor();
+  }
   mode = "offline";
   await go("/quran/surah/12");
   await button("Try again").waitFor();
