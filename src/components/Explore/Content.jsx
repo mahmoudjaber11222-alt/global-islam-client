@@ -66,7 +66,7 @@ const Content = memo(
             <Toast
               theme="error"
               title={translatedText?.explore?.content.error.title}
-              msg={translatedText?.explore?.content.error.message}
+              msg={networkError}
             />
           </div>
         ) : hadithResult?.length === 0 ? (

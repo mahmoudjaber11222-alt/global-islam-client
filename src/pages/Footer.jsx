@@ -1,3 +1,4 @@
+import useLanguage from "../hooks/useLanguage";
 import { useState } from "react";
 import useStaticText from "../hooks/useStaticText";
 import logo from "../assets/logo.svg";
@@ -5,6 +6,7 @@ import { Link } from "react-router";
 import { useTheme } from "../context/ThemeProvider";
 
 function BaseFooter() {
+  const { selectedLanguage } = useLanguage();
   const { translatedText } = useStaticText();
   const { colors, isDark } = useTheme();
   const [form, setForm] = useState({
@@ -38,12 +40,6 @@ function BaseFooter() {
       name: translatedText?.navbar?.routes?.aiAssistant,
       href: "/global-islam-ai"
     }
-  ];
-
-  const socialLinks = [
-    { name: "Instagram", href: "https://instagram.com/yourpage" },
-    { name: "YouTube", href: "https://youtube.com/@yourchannel" },
-    { name: "Twitter / X", href: "https://x.com/yourpage" }
   ];
 
   const whatsappNumber = "+962778382986";
@@ -82,7 +78,7 @@ function BaseFooter() {
         }}
       />
 
-      <div className="max-w-6xl mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-6xl mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
         {/* Brand */}
         <div className="sm:col-span-2 lg:col-span-1">
           <img
@@ -146,41 +142,6 @@ function BaseFooter() {
                 >
                   {link.name}
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Social Links */}
-        <div>
-          <h3
-            className="text-sm font-semibold uppercase tracking-wider mb-5"
-            style={{ color: textSecondary }}
-          >
-            {translatedText?.baseFooter?.followUs}
-          </h3>
-          <ul className="space-y-3">
-            {socialLinks.map((social, index) => (
-              <li key={index}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm transition-colors duration-200 inline-flex items-center gap-2"
-                  style={{ color: textMuted }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = colors.accent;
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = textMuted;
-                  }}
-                >
-                  <span
-                    className="w-1 h-1 rounded-full"
-                    style={{ backgroundColor: textFaint }}
-                  />
-                  {social.name}
-                </a>
               </li>
             ))}
           </ul>
@@ -280,7 +241,7 @@ function BaseFooter() {
                 e.currentTarget.style.backgroundColor = submitBg;
               }}
             >
-              {translatedText?.baseFooter?.contact?.sendMsg}
+              {selectedLanguage === "ar" ? "فتح تطبيق البريد الإلكتروني" : "Open email app"}
             </button>
           </form>
         </div>

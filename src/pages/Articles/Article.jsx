@@ -1,3 +1,4 @@
+import Retry from "../../components/common/Retry";
 import { useParams } from "react-router";
 import Title from "../../components/Article/Title";
 import ContentContainer from "../../components/Article/ContentContainer";
@@ -16,7 +17,7 @@ import { useTheme } from "../../context/ThemeProvider";
 function Article() {
   const { selectedLanguage } = useLanguage();
   const { id } = useParams();
-  const [_, loading, img, article, resources] = useArticle(
+  const [_, loading, img, article, resources, failed, retry] = useArticle(
     selectedLanguage,
     id,
     "articles_translations"
@@ -29,6 +30,10 @@ function Article() {
   }, []);
 
   if (loading) return <Loader />;
+  if (failed) return <Retry onClick={retry} />;
+  if (!article) return <p role="status" className="p-8 text-center">
+    {selectedLanguage === "ar" ? "المقال غير متوفر." : "Article unavailable."}
+  </p>;
 
   return (
     <div

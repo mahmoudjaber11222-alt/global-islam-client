@@ -1,3 +1,4 @@
+import { api } from "../../service/api";
 import { useState } from "react";
 import Button from "../../components/common/Button";
 import useUser from "../../hooks/useUser";
@@ -50,14 +51,14 @@ function ReligionCard({ religion, index, updateReligion, removeReligion }) {
         />
 
         <div className="flex gap-2">
-          <button
+          <button type="button"
             onClick={() => setOpen((p) => !p)}
             className="px-4 py-2 rounded-lg border hover:bg-gray-100"
           >
             {open ? "Hide Details" : "Show Details"}
           </button>
 
-          <button
+          <button type="button"
             onClick={() => removeReligion(index)}
             className="px-4 py-2 rounded-lg bg-red-500 text-white"
           >
@@ -90,7 +91,7 @@ function ReligionCard({ religion, index, updateReligion, removeReligion }) {
             <div className="flex justify-between items-center">
               <h3 className="font-semibold">References</h3>
 
-              <button
+              <button type="button"
                 onClick={addRef}
                 className="px-3 py-2 rounded-lg bg-black text-white"
               >
@@ -108,7 +109,7 @@ function ReligionCard({ religion, index, updateReligion, removeReligion }) {
                   className="flex-1 border rounded-lg px-3 py-2"
                 />
 
-                <button
+                <button type="button"
                   onClick={() => removeRef(ref.id)}
                   className="px-4 py-2 rounded-lg bg-red-500 text-white"
                 >
@@ -129,7 +130,7 @@ export default function QuastionCreate() {
     brief: "",
     religions: []
   });
-  const { user } = useUser() || "";
+  const { user, handleLogout } = useUser();
   const token = user?.token;
   const [loading, setLoading] = useState(false);
 
@@ -144,86 +145,43 @@ export default function QuastionCreate() {
     brief: question.brief
   };
 
-  async function onSaveReligions(question_id, answer, discussion, title, refs) {
-    try {
-      const response = await fetch(
-        `https://global-islam5-islam-g-5.hf.space/compare/answer`,
-        {
-          method: "POST",
-          body: JSON.stringify({
-            question_id,
-            answer,
-            title,
-            discussion,
-            refs
-          }),
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
-
-      const result = await response.json();
-      console.log(result);
-
-      if (!response.ok) {
-        const err = new Error();
-        err.message =
-          result?.detail || "Something went wrong, please try again later";
-        throw err;
-      }
-    } catch (err) {
-      console.log(err);
-    }
-  }
+  const [savedId, setSavedId] = useState(null);
   async function onSave() {
+    if (loading) return;
+    setLoading(true);
+    setShowToast(false);
     try {
-      setShowToast(false);
-      setLoading(true);
-      const response = await fetch(
-        "https://global-islam5-islam-g-5.hf.space/compare/question",
-        {
-          method: "POST",
-          body: JSON.stringify(submitQuestion),
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
-
-      const result = await response.json();
-      console.log(result);
-
-      if (!response.ok) {
-        const err = new Error();
-        err.message =
-          result?.detail || "Something went wrong, please try again later";
-        throw err;
+      let questionId = savedId;
+      if (questionId == null) {
+        const created = await api("/compare/question", {
+          method: "POST", body: submitQuestion, token
+        });
+        questionId = created.id;
+        if (questionId == null) throw new Error("Check the question list before trying again.");
+        setSavedId(questionId);
       }
-      question.religions.forEach(async (rel) => {
-        const refsUpdated = rel.refs.map((item) => item.content);
-        await onSaveReligions(
-          result.id,
-          rel.answer,
-          rel.discussion,
-          rel.name,
-          refsUpdated
-        );
-      });
-      setMsg({
-        title: "Success",
-        detail: "Question has been created successfully.",
-        type: "success"
-      });
+      const results = await Promise.allSettled(question.religions.map(rel =>
+        api("/compare/answer", {
+          method: "POST", token,
+          body: {
+            question_id: questionId, answer: rel.answer, title: rel.name,
+            discussion: rel.discussion, refs: rel.refs.map(item => item.content)
+          }
+        })
+      ));
+      const failed = question.religions.filter((_, i) => results[i].status === "rejected");
+      if (failed.length) {
+        setQuestion({ ...question, religions: failed });
+        setMsg({ title: "Question saved", type: "error",
+          detail: failed.length + " answer(s) could not be confirmed. Check and retry only these answers." });
+      } else {
+        setQuestion({ title: "", brief: "", religions: [] });
+        setSavedId(null);
+        setMsg({ title: "Success", type: "success", detail: "Question and answers saved." });
+      }
     } catch (err) {
-      console.log(err);
-      setMsg({
-        detail: err?.message || "Something went wrong, please try again later",
-        type: "error",
-        title: "Error"
-      });
+      if (err.status === 401) return handleLogout();
+      setMsg({ type: "error", title: "Unable to save", detail: err.message });
     } finally {
       setShowToast(true);
       setLoading(false);
@@ -258,7 +216,7 @@ export default function QuastionCreate() {
       religions: q.religions.filter((_, i) => i !== index)
     }));
   };
-  console.log(question);
+
 
   return (
     <form
@@ -283,7 +241,7 @@ export default function QuastionCreate() {
         </div>
 
         <button
-          type="submit"
+          type="submit" disabled={loading}
           className="
         w-full md:w-auto
         px-6 py-3
@@ -295,10 +253,11 @@ export default function QuastionCreate() {
         active:bg-gray-900
       "
         >
-          Save Question
+          {loading ? "Saving…" : savedId == null ? "Save Question" : "Retry answers"}
         </button>
       </div>
 
+      <fieldset disabled={loading} className="space-y-8">
       {/* Question Information */}
       <div className="border rounded-2xl p-5 md:p-6 bg-white space-y-5">
         <h2 className="text-lg font-semibold">Question Information</h2>
@@ -312,7 +271,7 @@ export default function QuastionCreate() {
             required
             type="text"
             placeholder="Enter question title..."
-            value={question.title}
+            readOnly={savedId != null} value={question.title}
             onChange={(e) =>
               setQuestion({
                 ...question,
@@ -338,7 +297,7 @@ export default function QuastionCreate() {
 
           <textarea
             placeholder="Write a brief description..."
-            value={question.brief}
+            readOnly={savedId != null} value={question.brief}
             onChange={(e) =>
               setQuestion({
                 ...question,
@@ -414,6 +373,7 @@ export default function QuastionCreate() {
           )}
         </div>
       </div>
+      </fieldset>
     </form>
   );
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -15,16 +15,12 @@ import {
   Bookmark
 } from "lucide-react";
 import useQuranContext from "../../hooks/useQuranContext";
-import useQuran from "../../hooks/useQuran";
+import { fetchSurahList } from "../../service/quran";
 import useLanguage from "../../hooks/useLanguage";
-import useQuranSupportedLanguages from "../../hooks/useQuranSupportedLanguages";
+import Retry from "../../components/common/Retry";
 import useStaticText from "../../hooks/useStaticText";
 import { formatArabicText } from "../../utils/formater";
 import Loader from "../../components/common/Loader";
-import {
-  getFallbackLanguage,
-  isLanguageSupported
-} from "../../utils/validator";
 import { useTheme } from "../../context/ThemeProvider";
 import quranMeta from "../../assets/mock data/surahsMeta.json";
 import { IoMdArrowRoundBack } from "react-icons/io";
@@ -144,12 +140,12 @@ function SurahCard({ surah, index, isArabic, onClick, colors, isDark }) {
           >
             <BookOpen size={13} strokeWidth={2.5} />
             {quranMeta[surah.number - 1].numberOfVerses}
-            {translatedText.other.verse}
+            {translatedText?.other?.verse || "Verse"}
             <span
               className="w-1 h-1 rounded-full"
               style={{ backgroundColor: colors.border }}
             />
-            {translatedText.other.page}
+            {translatedText?.other?.page || "Page"}
             {quranMeta[surah.number - 1].pageInQuran}
           </p>
         </div>
@@ -260,36 +256,23 @@ export default function QuranHome() {
   const {
     allSurahList,
     handleSetAllSurahs,
-    handleSupportedLanguages,
-    handleSupportedEditions,
     handleSurahClick
   } = useQuranContext();
 
   const { selectedLanguage } = useLanguage();
-  const [run, loading] = useQuran();
-  const [getSupportedLanguages] = useQuranSupportedLanguages();
+  const loading = !allSurahList.length;
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
   const isArabic = selectedLanguage === "ar";
 
   const [searchQuery, setSearchQuery] = useState("");
   const [filterRevelation, setFilterRevelation] = useState("all");
   const [showFilters, setShowFilters] = useState(false);
   const searchRef = useRef(null);
-  const runRef = useRef(run);
-  const getSupportedLanguagesRef = useRef(getSupportedLanguages);
-  const handleSupportedEditionsRef = useRef(handleSupportedEditions);
-  const handleSupportedLanguagesRef = useRef(handleSupportedLanguages);
-  const handleSetAllSurahsRef = useRef(handleSetAllSurahs);
-
-  // Fetch data
   useEffect(() => {
-    async function fetchData() {
-      const data = await runRef.current();
-      const supportedLang = await getSupportedLanguagesRef.current();
-      const supportedEdi = await getSupportedLanguagesRef.current(
-        isLanguageSupported(selectedLanguage, supportedLang)
-          ? selectedLanguage
-          : getFallbackLanguage()
-      );
+    if (allSurahList.length) return;
+    const controller = new AbortController();
+    fetchSurahList(controller.signal).then(({ data: { surahs: data } }) => {
       const formattedData = data.map((item) => ({
         ...item,
         name: formatArabicText(item?.name),
@@ -297,12 +280,12 @@ export default function QuranHome() {
         verses: item.numberOfAyahs,
         startsPage: item.number
       }));
-      handleSupportedEditionsRef.current(supportedEdi);
-      handleSupportedLanguagesRef.current(supportedLang);
-      handleSetAllSurahsRef.current(formattedData);
-    }
-    fetchData();
-  }, [selectedLanguage]);
+      if (!controller.signal.aborted) handleSetAllSurahs(formattedData);
+    }).catch(() => {
+      if (!controller.signal.aborted) setFailed(true);
+    });
+    return () => controller.abort();
+  }, [attempt, allSurahList.length, handleSetAllSurahs]);
 
   useEffect(() => {
     window.scroll(0, 0);
@@ -577,7 +560,7 @@ export default function QuranHome() {
 
       {/* Surah List */}
       <div className="max-w-4xl mx-auto px-6 py-10">
-        {loading ? (
+        {failed ? <Retry onClick={() => { setFailed(false); retry(n => n + 1); }} /> : loading ? (
           <div className="flex justify-center py-20">
             <Loader />
           </div>

@@ -182,6 +182,7 @@ export function QiblaContext({ children }) {
       stopLocationTracking();
 
       if (orientationRef.current) {
+        window.removeEventListener("deviceorientationabsolute", orientationRef.current);
         window.removeEventListener("deviceorientation", orientationRef.current);
       }
     };

@@ -1,3 +1,4 @@
+import { api } from "../../service/api";
 import { useEffect, useState } from "react";
 import { BookOpen, CalendarDays, Globe, RefreshCw } from "lucide-react";
 import useLanguage from "../../hooks/useLanguage";
@@ -69,19 +70,11 @@ function VerseOfTheDay() {
         const [surahNumber, verseNumber] = verseData.verse_key
           .split(":")
           .map(Number);
-        const resp = await fetch(
-          "https://global-islam5-islam-g-5.hf.space/quran/",
-          {
-            method: "POST",
-            body: JSON.stringify({
-              surah_number: surahNumber,
-              ayah_number: verseNumber,
-              language_code: selectedLanguage,
-            }),
-            headers: { "content-type": "application/json" },
-          },
-        );
-        const translationData = await resp.json();
+        const translationData = await api("/quran/", {
+          method: "POST",
+          body: { surah_number: surahNumber, ayah_number: verseNumber, language_code: selectedLanguage }
+        });
+        if (!translationData?.data?.["translation-content"]) throw new Error("Translation unavailable.");
         translation = translationData?.data?.["translation-content"] || "";
       }
 

@@ -41,7 +41,7 @@ function Overview() {
     visitsOverTime,
     loading,
     mostVisitedSectionsList,
-    error
+    error, retry
   } = useDashboard();
   const kpis = [
     {
@@ -98,10 +98,11 @@ function Overview() {
         <Toast
           icon={MdOutlineNearbyError}
           allowClose={false}
-          title="Too many requests"
+          title="Analytics unavailable"
           theme="error"
-          msg="Something went wrong while fetching analatycs data, please try again later, if problem persist, contact website owner"
+          msg={error}
         />
+        <button className="p-3 underline" onClick={retry}>Retry</button>
       </div>
     );
   if (loading) return <Loader />;

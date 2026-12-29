@@ -14,7 +14,7 @@ export default function AudioWrapper({
   const ref = useRef(null);
   const { colors, isDark } = useTheme();
 
-  const selected = value ?? internalSelected;
+  const selected = reciters.find(item => item.id === value) ?? internalSelected;
 
   useEffect(() => {
     const handler = (e) => {

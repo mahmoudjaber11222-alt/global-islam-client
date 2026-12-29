@@ -1,5 +1,6 @@
+import Retry from "../../components/common/Retry";
 import { useNavigate, useParams } from "react-router";
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   BookOpen,
   ChevronLeft,
@@ -20,7 +21,7 @@ function SelectedHadith() {
   const { selectedLanguage } = useLanguage();
   const { id } = useParams();
   const [hadith, setHadith] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const { translatedText } = useStaticText();
 
@@ -34,23 +35,36 @@ function SelectedHadith() {
     window.scrollTo(0, 0);
   }, []);
 
-  const fetchData = useCallback(async () => {
-    try {
-      setLoading(true);
-      const data = await fetchHadith(id, selectedLanguage);
-      setHadith(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }, [id, selectedLanguage]);
-
+  const [revision, retry] = useState(0);
+  const [fallback, setFallback] = useState(false);
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    const controller = new AbortController();
+    const request = language => fetchHadith(id, language,
+      AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]));
+    setLoading(true);
+    setHadith(null);
+    setFallback(false);
+    async function load() {
+      try {
+        const data = await request(selectedLanguage);
+        if (!controller.signal.aborted) setHadith(data);
+      } catch {
+        if (selectedLanguage === "en" || controller.signal.aborted) return;
+        const english = await request("en").catch(() => null);
+        if (!controller.signal.aborted && english) {
+          setHadith(english);
+          setFallback(true);
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+    load();
+    return () => controller.abort();
+  }, [id, selectedLanguage, revision]);
 
   if (loading) return <Loader />;
+  if (!hadith) return <Retry onClick={() => retry(n => n + 1)} />;
 
   // Reusable card style
   const cardStyle = {
@@ -97,7 +111,7 @@ function SelectedHadith() {
       style={{ backgroundColor: colors.background }}
     >
       <div dir={dir} className="max-w-6xl mx-auto px-4 py-10">
-        {/* Header */}
+        {fallback && <p role="status">{isRTL ? "يُعرض النص بالإنجليزية لعدم توفر الترجمة." : "Showing English because the requested translation is unavailable."}</p>}
         <div dir={dir} className="mb-8">
           <div
             dir={dir}

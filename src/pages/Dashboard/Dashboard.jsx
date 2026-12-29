@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from "react-router";
+import { Outlet, Navigate } from "react-router";
 import TopNav from "../../components/Dashboard/TopNav";
 import LeftNav from "../../components/Dashboard/LeftNav";
 import useUser from "../../hooks/useUser";
@@ -16,13 +16,11 @@ const leftNavActions = [
 function Dashboard() {
   const { user, handleLogout } = useUser();
   const { username } = user || {};
-  const navigate = useNavigate();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  useEffect(() => {
-    if (user === null) navigate("/signin");
-  }, [user, navigate]);
+  if (!user?.token) return <Navigate replace to="/signin" />;
   return (
     <div className="h-screen grid grid-rows-[auto_1fr] bg-gray-50">
       {/* Top Navigation */}

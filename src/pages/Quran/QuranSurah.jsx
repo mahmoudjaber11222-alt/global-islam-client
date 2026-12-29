@@ -1,17 +1,12 @@
-import { useState, useEffect } from "react";
-import { useNavigate, useNavigation, useParams } from "react-router-dom";
-import { motion, AnimatePresence, color } from "framer-motion";
-import { ArrowBigLeft, ArrowBigLeftDash, ArrowUp, Loader2 } from "lucide-react";
-import { IoMdArrowRoundBack } from "react-icons/io";
-
+import { useState, useEffect, useRef } from "react";
+import { useParams } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowUp, Loader2 } from "lucide-react";
+import Retry from "../../components/common/Retry";
 import Surah from "../../components/Quran/Surah";
 import Verse from "../../components/Quran/Verse";
 import useLanguage from "../../hooks/useLanguage";
-import useQuranContext from "../../hooks/useQuranContext";
-import useQuran from "../../hooks/useQuran";
-import { fetchSurahByNumber } from "../../service/quran";
-import Loader from "../../components/common/Loader";
-import Toast from "../../components/common/Toast";
+import { fetchSurahByNumber, fetchSupportedLanguages } from "../../service/quran";
 import AudioPlayer from "./Audio";
 import quranThumbnail from "../../assets/thumbnails/quran.jpeg";
 import AudioWrapper from "./AudioWrapper";
@@ -20,42 +15,61 @@ import { useTheme } from "../../context/ThemeProvider"; // adjust path as needed
 function QuranSurah() {
   const { id } = useParams();
 
-  const { availableEditions, allSurahList } = useQuranContext();
-  const [getSurah, surahLoading] = useQuran(fetchSurahByNumber);
   const { selectedLanguage } = useLanguage();
-  const { mode, colors, toggle, isDark } = useTheme();
-
-  const [surahData, setSurahData] = useState(null);
-  const [audioPath, setAudioPath] = useState(null);
+  const { mode, colors, isDark } = useTheme();
+  const [surahInArabic, setArabic] = useState(null);
+  const [translation, setTranslation] = useState(null);
+  const [missing, setMissing] = useState(false);
   const [networkError, setNetworkError] = useState(false);
-  const [rec, setRec] = useState();
+  const [attempt, retry] = useState(0);
+  const [rec, setRec] = useState([]);
   const [value, setValue] = useState();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const navigate = useNavigate();
-  const surahInArabic = allSurahList.find((item) => item.number == id);
+  const [verse, setVerse] = useState(null);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef(null);
+  const reciter = rec.find(item => item.id === value) || rec[0];
+  const audioPath = verse && reciter
+    ? `https://alfurqan.online/api/v1/audio/${reciter.id}/surah/${id}/ayah/${verse}`
+    : undefined;
+  const surahData = translation || surahInArabic;
+
   useEffect(() => {
     window.scroll(0, 0);
-  }, [id]);
-  // ─── Fetch Surah Data ───
+    setVerse(null);
+    setPlaying(false);
+    setArabic(null);
+    setNetworkError(false);
+    const controller = new AbortController();
+    const { signal } = controller;
+    fetchSurahByNumber(id, null, signal).then(({ data }) => {
+      if (!signal.aborted) setArabic(data);
+    }).catch(() => {
+      if (!signal.aborted) setNetworkError(true);
+    });
+    return () => controller.abort();
+  }, [id, attempt]);
+
   useEffect(() => {
-    let cancelled = false;
-    async function fetchData() {
-      try {
-        const data = await getSurah(
-          id,
-          selectedLanguage === "ar" ? "" : availableEditions[0]?.identifier
-        );
-        if (!cancelled) setSurahData(data);
-      } catch {
-        if (!cancelled) setNetworkError(true);
-      }
+    setTranslation(null);
+    setMissing(false);
+    if (selectedLanguage === "ar") return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function load() {
+      const { data } = await fetchSupportedLanguages(selectedLanguage, signal);
+      const texts = data.filter(item => item.format === "text" && item.type === "translation" && item.language === selectedLanguage);
+      const edition = texts.find(item => item.identifier === "en.sahih") || texts[0];
+      if (!edition?.identifier) throw new Error();
+      const result = await fetchSurahByNumber(id, edition.identifier, signal);
+      if (!signal.aborted) setTranslation(result.data);
     }
-    fetchData();
-    return () => {
-      cancelled = true;
-    };
-  }, [id, selectedLanguage, availableEditions]);
+    load().catch(() => {
+      if (!signal.aborted) setMissing(true);
+    });
+    return () => controller.abort();
+  }, [id, selectedLanguage, attempt]);
 
   // ─── Fetch Reciters ───
   useEffect(() => {
@@ -63,10 +77,11 @@ function QuranSurah() {
     async function fetchReciters() {
       try {
         setLoading(true);
-        const resp = await fetch("https://alfurqan.online/api/v1/reciters");
+        const resp = await fetch("https://alfurqan.online/api/v1/reciters", { signal: AbortSignal.timeout(12000) });
         if (!resp.ok) throw new Error("Failed to fetch reciters");
         const result = await resp.json();
-        if (!cancelled) setRec(result?.reciters);
+        if (!Array.isArray(result?.reciters) || !result.reciters.length) throw new Error("No reciters available");
+        if (!cancelled) setRec(result.reciters);
       } catch (err) {
         if (!cancelled) setError(err.message);
       } finally {
@@ -80,28 +95,27 @@ function QuranSurah() {
   }, []);
 
   const handleChange = (record) => {
-    console.log(record.id);
-    setValue(record?.id || record?.value);
+    setVerse(null);
+    setPlaying(false);
+    setValue(record.id);
+    setError("");
   };
 
-  const handleAudioClick = async (
-    currentVerse,
-    surahNumber,
-    selectedReciter
-  ) => {
-    try {
-      setLoading(true);
-      const uri = `https://alfurqan.online/api/v1/audio/${selectedReciter}/surah/${surahNumber}/ayah/${currentVerse}`;
-      setAudioPath(uri);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+  const handleAudioClick = number => {
+    if (!reciter) return;
+    setError("");
+    if (number !== verse) {
+      setPlaying(false);
+      setVerse(number);
+      return;
     }
+    const audio = audioRef.current;
+    if (audio?.paused) audio.play().catch(() => setError("Playback unavailable."));
+    else audio?.pause();
   };
 
-  // ─── Loading State ───
-  if (surahLoading) {
+  if (networkError) return <Retry onClick={() => retry(n => n + 1)} />;
+  if (!surahInArabic || surahInArabic.number !== Number(id)) {
     return (
       <div
         className="min-h-screen flex items-center justify-center transition-colors duration-700"
@@ -117,39 +131,12 @@ function QuranSurah() {
     );
   }
 
-  // ─── Network Error State ───
-  if (networkError) {
-    return (
-      <div
-        className="min-h-screen flex items-center justify-center px-6 transition-colors duration-700"
-        style={{ backgroundColor: colors.background }}
-      >
-        <div
-          className="rounded-3xl border p-8 max-w-md text-center"
-          style={{
-            backgroundColor: colors.surface,
-            borderColor: colors.border
-          }}
-        >
-          <h3
-            className="text-lg font-semibold mb-2"
-            style={{ color: colors.primary }}
-          >
-            Network Error
-          </h3>
-          <p className="text-sm" style={{ color: colors.tertiary }}>
-            Please check your connection and try again.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div
       className="min-h-screen transition-colors duration-700"
       style={{ backgroundColor: colors.background }}
     >
+      {missing && <p role="status" className="text-center p-3">Translation unavailable. Showing Arabic. <button onClick={() => retry(n => n + 1)}>Try again</button></p>}
       <Surah
         number={surahData?.number}
         numberOfAyahs={surahData?.numberOfAyahs}
@@ -164,9 +151,9 @@ function QuranSurah() {
             <Verse
               key={item.number}
               verse={item}
-              selectedReciter={value || rec?.[0]?.id}
+              isPlaying={playing && verse === item.numberInSurah}
               handleAudioClick={handleAudioClick}
-              isArabic={selectedLanguage === "ar"}
+              isArabic={!translation}
               surah_ar={surahInArabic}
               surahNumber={surahData?.number}
               theme={mode}
@@ -185,9 +172,10 @@ function QuranSurah() {
         }}
       >
         <div className="max-w-3xl mx-auto px-6 py-4">
+          {error && <p role="alert">{error}</p>}
           <AudioWrapper
             onChange={handleChange}
-            value={value || rec?.[0]?.id}
+            value={reciter?.id}
             reciters={rec}
             theme={mode}
           >
@@ -195,7 +183,12 @@ function QuranSurah() {
               id={id}
               title={surahData?.englishName}
               audioSrc={audioPath}
-              reciter={value || rec?.[0]?.id}
+              reciter={reciter?.name}
+              audioRef={audioRef}
+              isPlaying={playing}
+              setPlaying={setPlaying}
+              setError={setError}
+              toggleAudio={() => handleAudioClick(verse || 1)}
               thumbnail={quranThumbnail}
               loading={loading}
               theme={mode}

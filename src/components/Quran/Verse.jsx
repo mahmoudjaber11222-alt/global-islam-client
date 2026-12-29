@@ -7,7 +7,7 @@ import useStaticText from "../../hooks/useStaticText";
 import { useTheme } from "../../context/ThemeProvider";
 function Verse({
   verse,
-  selectedReciter,
+  isPlaying,
   isArabic = false,
   surah_ar,
   surahNumber,
@@ -18,7 +18,6 @@ function Verse({
   const { colors, isDark } = useTheme();
   const { translatedText } = useStaticText();
   const [showTranslation, setShowTranslation] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const verseNumber = verse?.numberInSurah;
@@ -26,17 +25,6 @@ function Verse({
   const arabicVerse = surah_ar?.ayahs?.find(
     (item) => item.number === verse?.number
   );
-
-  function onPlay() {
-    if (isPlaying) {
-      setIsPlaying(false);
-      return;
-    }
-    setIsPlaying(true);
-    handleAudioClick(verseNumber, surahNumber, selectedReciter).catch(() =>
-      setIsPlaying(false)
-    );
-  }
 
   function onCopy() {
     const text = `${arabicVerse?.text || verseText} [${surahNumber}:${verseNumber}]`;
@@ -117,10 +105,10 @@ function Verse({
           <Languages size={14} />
         </button>
         <button
-          onClick={onPlay}
+          onClick={() => handleAudioClick(verseNumber)}
           className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-150 hover:opacity-80 ${isPlaying ? playingGlow : ""}`}
           style={isPlaying ? actionActiveStyle : actionBtnBase}
-          title="Play Audio"
+          title={isPlaying ? "Pause Audio" : "Play Audio"}
         >
           <Volume2 size={14} />
         </button>

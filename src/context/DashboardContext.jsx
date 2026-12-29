@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState } from "react";
-import { getAnalatycsData } from "../service/events";
-import usePolling from "../hooks/usePolling";
+import { getAnalytics } from "../service/events";
+import useUser from "../hooks/useUser";
 import {
   getDataOverMonths,
   getKPIData,
@@ -8,76 +8,52 @@ import {
   getMostVisitedSections
 } from "../utils/dashboard";
 
-// get data based on less than specfied days -- number --
-
 const dashboardContext = createContext(null);
 export function DashboardContext({ children }) {
+  const { user, handleLogout } = useUser();
   const [data, setData] = useState([]);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [time, setTime] = useState();
-  const [KPIData, setKPIData] = useState({
-    last1: 0,
-    last7: 0,
-    last30: 0,
-    allTime: 0,
-    mostVisited: ""
-  });
-  const mostVisitedCountries = getMostVisitedCountries(data);
-  const visitsOverTime = getDataOverMonths(data);
-  const mostVisitedSectionsList = getMostVisitedSections(data);
-
-  const result = usePolling(500 * 1000, getAnalatycsData);
+  const [loading, setLoading] = useState(true);
+  const [time, setTime] = useState(Date.now);
+  const [revision, setRevision] = useState(0);
 
   useEffect(() => {
-    function SEsetData() {
-      setTime(Date.now());
-    }
-    SEsetData();
-  }, []);
-  useEffect(() => {
-    async function SEfetchAnalatics() {
-      setLoading(true);
+    if (!user?.token) return;
+    const controller = new AbortController();
+    let timer;
+    async function refresh() {
       try {
-        const result = await getAnalatycsData();
-        setData(result?.data);
+        const rows = await getAnalytics(user.token, controller.signal);
+        if (controller.signal.aborted) return;
+        setTime(Date.now());
+        setData(rows);
+        setError("");
       } catch (err) {
-        console.log(err);
-
-        setError("Something went wrong !");
+        if (controller.signal.aborted) return;
+        if (err.status === 401) return handleLogout();
+        setError(err.message);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+          timer = setTimeout(refresh, 500000);
+        }
       }
     }
-    SEfetchAnalatics();
-  }, []);
-  useEffect(() => {
-    function SEsetData() {
-      setData(result?.data);
-    }
-    if (result?.length) {
-      SEsetData();
-    }
-  }, [result]);
-  useEffect(() => {
-    function SEsetData() {
-      const d = getKPIData(data, time);
-      setKPIData(d);
-    }
-    SEsetData();
-  }, [data, time]);
+    refresh();
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [user, handleLogout, revision]);
 
   return (
-    <dashboardContext.Provider
-      value={{
-        KPIData,
-        mostVisitedSectionsList,
-        mostVisitedCountries,
-        visitsOverTime,
-        loading,
-        error
-      }}
-    >
+    <dashboardContext.Provider value={{
+      KPIData: getKPIData(data, time),
+      mostVisitedSectionsList: getMostVisitedSections(data),
+      mostVisitedCountries: getMostVisitedCountries(data),
+      visitsOverTime: getDataOverMonths(data),
+      loading, error, retry: () => setRevision(value => value + 1)
+    }}>
       {children}
     </dashboardContext.Provider>
   );

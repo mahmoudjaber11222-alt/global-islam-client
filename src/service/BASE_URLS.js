@@ -25,15 +25,12 @@ const READ_QURAN_SURAH_BY_EDITION_URL = "https://api.alquran.cloud/v1/surah";
 //     "status": "ok",
 //     "data": {"count":... , "matches":[]}
 // }
-const GLOBAL_ISLAM_URL = "https://global-islam5-islam-g-5.hf.space";
-const SEARCH_HADITH_URL = GLOBAL_ISLAM_URL;
+const GLOBAL_ISLAM_URL = (import.meta.env?.VITE_API_BASE_URL ||
+  "https://global-islam5-islam-g-5.hf.space").replace(/\/+$/, "");
 const NEWS_URL = `${GLOBAL_ISLAM_URL}/news/`;
-const TRACK_EVENT_URL = `${GLOBAL_ISLAM_URL}/track-event/`;
 export {
   HADITH_URL,
-  TRACK_EVENT_URL,
   SEARCH_QURAN_URL,
-  SEARCH_HADITH_URL,
   NEWS_URL,
   READ_QURAN_URL,
   READ_QURAN_SUPPORTED_LANGUAGES_URL,

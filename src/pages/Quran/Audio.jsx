@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Play,
@@ -6,82 +6,39 @@ import {
   SkipBack,
   SkipForward,
   Volume2,
-  VolumeX,
-  Repeat,
-  Shuffle
+  VolumeX
 } from "lucide-react";
 import Loader from "../../components/common/Loader";
 import { useTheme } from "../../context/ThemeProvider";
-import { useNavigate, useSearchParams } from "react-router";
+import { useNavigate } from "react-router";
 
 export default function AudioPlayer({
-  audioSrc = "",
+  audioSrc, audioRef, isPlaying, setPlaying, toggleAudio, setError,
   title = "Surah Al-Fatihah",
   reciter = "Unknown Reciter",
   thumbnail = "/surah-placeholder.jpg",
   loading = false,
   id
 }) {
-  const audioRef = useRef(null);
   const progressRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
-  const [isLooping, setIsLooping] = useState(false);
-  const [isShuffling, setIsShuffling] = useState(false);
   const navigate = useNavigate();
   const { colors, isDark } = useTheme();
 
-  const toggleAudio = useCallback(async () => {
-    if (!audioRef.current) return;
-    try {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        await audioRef.current.play();
-      }
-      setIsPlaying((prev) => !prev);
-    } catch (error) {
-      console.error("Audio playback failed:", error);
-    }
-  }, [isPlaying]);
-
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
-
-    const updateTime = () => setCurrentTime(audio.currentTime);
-    const updateDuration = () => setDuration(audio.duration || 0);
-    const onEnded = () => {
-      if (!isLooping) setIsPlaying(false);
-      else {
-        audio.currentTime = 0;
-        audio.play();
-      }
-    };
-
-    audio.addEventListener("timeupdate", updateTime);
-    audio.addEventListener("loadedmetadata", updateDuration);
-    audio.addEventListener("ended", onEnded);
-
+    if (!audioSrc || !audio) return;
+    let active = true;
+    audio.play().catch(() => {
+      if (active) setError("Playback unavailable.");
+    });
     return () => {
-      audio.removeEventListener("timeupdate", updateTime);
-      audio.removeEventListener("loadedmetadata", updateDuration);
-      audio.removeEventListener("ended", onEnded);
+      active = false;
+      audio.pause();
     };
-  }, [isLooping]);
-
-  useEffect(() => {
-    if (audioSrc && audioRef.current) {
-      audioRef.current.src = audioSrc;
-      audioRef.current
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {});
-    }
-  }, [audioSrc]);
+  }, [audioSrc, audioRef, setError]);
 
   const formatTime = (time) => {
     if (!time) return "0:00";
@@ -102,22 +59,25 @@ export default function AudioPlayer({
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   // Helper for control button styles
-  const getControlStyle = (active) => ({
-    color: active ? colors.accent : colors.tertiary,
-    backgroundColor: active ? colors.accentMuted : "transparent"
-  });
-
   return (
     <>
-      <audio ref={audioRef} preload="metadata" />
+      <audio ref={audioRef} src={audioSrc} preload="metadata"
+        onEmptied={() => { setCurrentTime(0); setDuration(0); }}
+        onTimeUpdate={e => setCurrentTime(e.currentTarget.currentTime)}
+        onLoadedMetadata={e => setDuration(e.currentTarget.duration || 0)}
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+      />
       <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 w-full">
         {/* ── Top row on mobile / Left group on desktop ── */}
         <div className="flex items-center gap-3 w-full md:w-auto">
           {/* Thumbnail */}
           <div className="flex items-center gap-1 md:gap-2 flex-shrink-0">
             <button
+              aria-label="Previous surah"
+              disabled={Number(id) <= 1}
               onClick={() => {
-                if (id - 1 <= 0) return;
                 navigate(`/quran/surah/${Number(id) - 1}`);
               }}
               className="p-2 rounded-xl transition-colors hover:opacity-80"
@@ -153,8 +113,9 @@ export default function AudioPlayer({
             )}
 
             <button
+              aria-label="Next surah"
+              disabled={Number(id) >= 114}
               onClick={() => {
-                if (id + 1 > 114) return;
                 navigate(`/quran/surah/${Number(id) + 1}`);
               }}
               className="p-2 rounded-xl transition-colors hover:opacity-80"

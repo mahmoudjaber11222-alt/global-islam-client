@@ -1,45 +1,29 @@
-import { useEffect, useState } from "react";
+import useApiList from "../../hooks/useApiList";
+import Retry from "../../components/common/Retry";
+
 import LearnCard from "../../components/Learn/LearnCard";
 import useLnaguage from "../../hooks/useLanguage";
-import Loader from "../../components/common/Loader";
+
 // import { useTheme } from "../../constants/theme"; // adjust path as needed
 import { useTheme } from "../../context/ThemeProvider";
 const IMAGE_PLACEHOLDER =
   "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1200&q=60";
 
 function LearnCustom({ type, term }) {
-  const [cards, setCards] = useState([]);
+  const { rows: cards, error, loading, retry } = useApiList("/learn");
   const filteredCards = cards?.filter(
     (item) =>
       (item?.title?.toLowerCase()?.includes(term?.toLowerCase()) ||
         item?.content?.toLowerCase()?.includes(term?.toLowerCase()) ||
         !term) &&
-      item?.type?.toLowerCase() === type?.toLowerCase()
+      item?.type?.toLowerCase() === type?.toLowerCase() && /^https:\/\//i.test(item.link)
   );
-  const [loading, setLoading] = useState(true);
+
   const { selectedLanguage } = useLnaguage();
   const { colors } = useTheme();
 
-  useEffect(() => {
-    const fetchCards = async () => {
-      try {
-        setLoading(true);
-        const res = await fetch(
-          "https://global-islam5-islam-g-5.hf.space/learn"
-        );
-        const data = await res.json();
-        setCards(data);
-      } catch (err) {
-        console.error("Failed to fetch learn cards:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCards();
-  }, []);
-
-  if (loading) return <Loader />;
+  if (error) return <Retry message={error} onClick={retry} />;
+  if (loading || !filteredCards.length) return null;
 
   return (
     <div

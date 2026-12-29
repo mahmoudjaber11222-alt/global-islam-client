@@ -1,4 +1,7 @@
-import { useEffect, useState, useCallback } from "react";
+import useApiList from "../../hooks/useApiList";
+import Retry from "../../components/common/Retry";
+import { api } from "../../service/api";
+import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import Toast from "../../components/common/Toast";
 import useUser from "../../hooks/useUser";
@@ -7,12 +10,11 @@ import Loader from "../../components/common/Loader";
 const IMAGE_PLACEHOLDER =
   "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1200&q=60";
 export default function LearnView() {
-  const [cards, setCards] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [deleted, setDeleted] = useState([]);
+  const { rows: cards, setRows: setCards, loading, error, retry } = useApiList("/learn");
+  const [deleting, setDeleting] = useState(false);
   const [msg, setMsg] = useState({ title: "", type: "", detail: "" });
   const [showToast, setShowToast] = useState(false);
-  const { user } = useUser() || "";
+  const { user, handleLogout } = useUser();
   const [term, setTerm] = useState("");
   const filteredData = cards?.filter(
     (item) =>
@@ -21,62 +23,22 @@ export default function LearnView() {
       !term
   );
   const token = user?.token;
-  useEffect(() => {
-    const fetchCards = async () => {
-      try {
-        const res = await fetch(
-          "https://global-islam5-islam-g-5.hf.space/learn"
-        );
-        const data = await res.json();
-        setCards(data);
-      } catch (err) {
-        console.error("Failed to fetch learn cards:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCards();
-  }, []);
-
-  const handleRemove = useCallback(
-    async (id) => {
-      // optimistic UI
+  async function handleRemove(id) {
 
       const ok = window.confirm("Are you sure you want to remove this card?");
       if (!ok) return;
       try {
         setShowToast(false);
-        setLoading(true);
-        const response = await fetch(
-          `https://global-islam5-islam-g-5.hf.space/learn/${id}`,
-          {
-            method: "DELETE",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`
-            }
-          }
-        );
-        const result = await response.json();
-        if (!response.ok) {
-          const err = new Error();
-          err.message =
-            "Failed to delete item| " + result?.detail ||
-            "Something went wrong, please try again later";
-          throw err;
-        }
-        setDeleted((p) => [...p, id]);
-        setCards((prev) =>
-          prev.filter((card) => !deleted.includes(card.id) && card.id !== id)
-        );
+        setDeleting(true);
+        await api("/learn/" + encodeURIComponent(id), { method: "DELETE", token });
+        setCards(prev => prev.filter(card => card.id !== id));
         setMsg({
           title: "Success",
           detail: "Your card has been deleted successfully.",
           type: "success"
         });
       } catch (err) {
-        console.error("Failed to delete card:", err);
+        if (err.status === 401) return handleLogout();
         setMsg({
           detail:
             err?.message || "Something went wrong, please try again later",
@@ -85,13 +47,12 @@ export default function LearnView() {
         });
       } finally {
         setShowToast(true);
-        setLoading(false);
+        setDeleting(false);
       }
-    },
-    [deleted, token]
-  );
+  }
 
-  if (loading) {
+  if (error) return <Retry message={error} onClick={retry} />;
+  if (loading || deleting) {
     return (
       <div className="p-6 text-center">
         <Loader />

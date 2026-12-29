@@ -1,3 +1,4 @@
+import Retry from "../common/Retry";
 import { memo, useMemo, useRef, useState, useCallback, useEffect } from "react";
 import Loader from "../common/Loader";
 import Card from "../common/Card/Card";
@@ -41,7 +42,11 @@ const ContentNormal = memo(() => {
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [expanded, setExpanded] = useState({});
-  const [isFallbackLanguage, setIsFallbackLanguage] = useState(false);
+  const isFallbackLanguage = !LANGUAGE_MAP[selectedLanguage];
+  const cache = useRef(new Map());
+  const [failed, setFailed] = useState(false);
+  const [revision, retry] = useState(0);
+  const active = Boolean(query);
 
   const topRef = useRef(null);
   const isRTL = selectedLanguage === "ar";
@@ -61,29 +66,39 @@ const ContentNormal = memo(() => {
       : [];
   }, [translatedText]);
 
-  const fetchHadiths = useCallback(async () => {
-    setLoading(true);
-    setPage(1);
-    try {
-      const langPrefix = LANGUAGE_MAP[selectedLanguage];
-      const isSupported = langPrefix !== undefined;
-      setIsFallbackLanguage(!isSupported);
-      const finalLang = isSupported ? langPrefix : "eng";
-      const url = `${BASE}/${finalLang}-${book}.json`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Failed to fetch hadiths");
-      const data = await res.json();
-      setHadiths(data.hadiths || []);
-    } catch (e) {
-      setHadiths([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [book, selectedLanguage]);
-
   useEffect(() => {
-    if (query) fetchHadiths();
-  }, [book, selectedLanguage, query, fetchHadiths]);
+    const key = (LANGUAGE_MAP[selectedLanguage] || "eng") + "-" + book;
+    const saved = cache.current.get(key);
+    setFailed(false);
+    setExpanded({});
+    setPage(1);
+    setHadiths(saved || []);
+    setLoading(active && !saved);
+    if (!active || saved) return;
+
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch(BASE + "/" + key + ".json", {
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)])
+        });
+        if (!response.ok) throw new Error();
+        const rows = (await response.json()).hadiths;
+        if (!Array.isArray(rows) || !rows.length) throw new Error();
+        if (controller.signal.aborted) return;
+        const books = cache.current;
+        if (books.size >= 2) books.delete(books.keys().next().value);
+        books.set(key, rows);
+        setHadiths(rows);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+    load();
+    return () => controller.abort();
+  }, [active, book, selectedLanguage, revision]);
 
   const handleSearch = useCallback(() => {
     const trimmed = inputValue.trim();
@@ -396,7 +411,8 @@ const ContentNormal = memo(() => {
         })}
 
         {/* Empty */}
-        {query && !loading && filtered.length === 0 && (
+        {failed && <Retry message="Could not download this book." onClick={() => retry(n => n + 1)} />}
+        {query && !loading && !failed && filtered.length === 0 && (
           <div
             className="col-span-full text-center py-14"
             style={{ color: colors.tertiary }}

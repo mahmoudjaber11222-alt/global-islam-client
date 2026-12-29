@@ -1,6 +1,7 @@
 const translateCache = new Map();
 
 export async function translateText(text, { from = "ar", to = "en" } = {}) {
+  if (!text || from === to) return text || "";
   // 1. Return cached result if exists
   const cacheKey = `${from}:${to}:${text}`;
   if (translateCache.has(cacheKey)) {
@@ -12,7 +13,7 @@ export async function translateText(text, { from = "ar", to = "en" } = {}) {
       text
     )}`;
 
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
 
     if (!res.ok) throw new Error("Network response not ok");
 

@@ -6,25 +6,29 @@ import Footer from "../../components/GlobalIslamAI/Footer";
 import AnswerBox from "../../components/GlobalIslamAI/AnswerBox";
 import Resources from "../../components/GlobalIslamAI/Resources";
 import logo from "../../assets/logo.svg";
-import { getLocationInfo } from "../../service/location";
-import Loader from "../../components/common/Loader";
+import AdultAccess from "../../components/AdultAccess";
+import { aiRequest, aiMessage } from "../../service/ai";
 import Toast from "../../components/common/Toast";
 
 import useLanguage from "../../hooks/useLanguage";
-import { translateText } from "../../service/translation";
-
 import useStaticText from "../../hooks/useStaticText";
-import useInput from "../../hooks/useInput";
 
 import Navbar from "../../components/Navbar";
-import { FaMicrophone } from "react-icons/fa";
 
-import SelectInput from "../../components/common/Input/SelectInput";
 import { useTheme } from "../../context/ThemeProvider";
-import TextToSpeech from "./SpeechToText";
+
 import SpeechToText from "./SpeechToText";
 function GIAI() {
-  const { selectedLanguage, languages, handleLanguage } = useLanguage();
+  return (
+    <div className="min-h-screen">
+      <Navbar logo={<img className="h-14 w-auto" alt="Global Islam" src={logo} />} />
+      <AdultAccess><Assistant /></AdultAccess>
+    </div>
+  );
+}
+
+function Assistant() {
+  const { selectedLanguage } = useLanguage();
   const { colors, isDark } = useTheme();
 
   const [loading, setLoading] = useState(false);
@@ -32,10 +36,10 @@ function GIAI() {
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [resources, setResources] = useState([]);
-  const [ip, setIp] = useState(null);
-  const recognitionRef = useRef(null);
+
+  const requestRef = useRef(null);
   const { translatedText } = useStaticText();
-  const [value, handleChange] = useInput("");
+
 
   const disabled = loading || !searchValue.trim();
 
@@ -44,18 +48,15 @@ function GIAI() {
   }, []);
 
   useEffect(() => {
-    async function getUserLocation() {
-      try {
-        const data = await getLocationInfo();
-        if (data?.ip) {
-          setIp(data.ip);
-        }
-      } catch (err) {
-        console.log(err);
-      }
-    }
-    getUserLocation();
-  }, []);
+    setAnswer("");
+    setError("");
+    setResources([]);
+    setLoading(false);
+    return () => {
+      requestRef.current?.abort();
+      requestRef.current = null;
+    };
+  }, [selectedLanguage]);
 
   useEffect(() => {
     if (!searchValue.trim()) {
@@ -70,60 +71,30 @@ function GIAI() {
   }
 
   async function handleSubmit() {
-    if (!searchValue.trim()) return;
-
+    if (disabled || requestRef.current) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
+    setLoading(true);
+    setError("");
+    setAnswer("");
+    setResources([]);
     try {
-      setLoading(true);
-      setError("");
-      setAnswer("");
-      setResources([]);
-
-      let translatedValue = "";
-
-      if (selectedLanguage !== "en") {
-        translatedValue = await translateText(searchValue, {
-          from: selectedLanguage,
-          to: "en"
-        });
-      }
-
-      const response = await fetch(
-        "https://global-islam5-islam-g-5.hf.space/fatwa/",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            query: `[${selectedLanguage}][${translatedValue || searchValue}]`,
-            user_ip: ip
-          })
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        setError(result?.detail || translatedText?.ai?.error.message);
-        return;
-      }
-
-      const { data } = result;
-      setAnswer(data?.text || "");
-
-      if (data?.text?.length > 350) {
-        setResources(data?.resources || []);
-      }
-    } catch {
-      setError(translatedText?.ai?.error.message);
+      const data = await aiRequest("/fatwa/", {
+        query: searchValue.trim(), language: selectedLanguage
+      }, controller.signal);
+      if (controller.signal.aborted) return;
+      if (typeof data.text !== "string" || !data.text.trim()) throw new Error("No answer was returned.");
+      setAnswer(data.text);
+      setResources(Array.isArray(data.resources)
+        ? data.resources.filter(url => typeof url === "string" && url.startsWith("https://")) : []);
+    } catch (err) {
+      if (!controller.signal.aborted) setError(aiMessage(err, selectedLanguage));
     } finally {
-      setLoading(false);
+      if (requestRef.current === controller) {
+        requestRef.current = null;
+        setLoading(false);
+      }
     }
-  }
-
-  function handleLanguageChange(e) {
-    handleChange(e);
-    handleLanguage(e.target.value);
   }
 
   // Dynamic styles
@@ -152,36 +123,8 @@ function GIAI() {
   const skeletonBg = colors.surface2;
   const gradientFrom = colors.background;
 
-  // if (true) {
-  //   return (
-  //     <div className="w-full h-full">
-  //       <TextToSpeech />;
-  //     </div>
-  //   );
-  // }
   return (
     <>
-      <Navbar
-        logo={
-          <img
-            className="h-14 md:h-16 lg:h-15 w-auto object-contain transition-all duration-300 hover:scale-105"
-            src={logo}
-          />
-        }
-        languageSelector={
-          <SelectInput
-            data={languages.map((i) => ({
-              key: i.code,
-              label: i.name
-            }))}
-            value={value}
-            theme="subtle"
-            onChange={handleLanguageChange}
-            placeholder={selectedLanguage}
-          />
-        }
-      />
-
       <div
         className="min-h-screen flex flex-col"
         style={{ backgroundColor: pageBg, color: textPrimary }}
@@ -366,13 +309,13 @@ function GIAI() {
               >
                 <PiSparkleFill size={18} />
               </div>
-              <SpeechToText setError={setError} setText={setSearchValue} />
+              {!loading && <SpeechToText setError={setError} setText={setSearchValue} />}
 
               {/* <div className="w-8 h-8 rounded-full bg-black"></div> */}
               {/* INPUT */}
               <input
                 dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-                type="text"
+                type="text" maxLength={2500} disabled={loading}
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSubmit()}

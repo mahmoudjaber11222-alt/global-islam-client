@@ -2,10 +2,10 @@ import { getLocationInfo, getPrayerTimesInfo } from "../service/location";
 
 const NEEDED_TIMINGS = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
 
-export async function getprayerEssentialData(timeDDMYYY) {
+export async function getprayerEssentialData(timeDDMYYY, location) {
   try {
     // Get user location
-    const location = await getLocationInfo();
+    location ??= await getLocationInfo();
 
     if (!location) {
       throw new Error("Failed to get location info");

@@ -1,3 +1,4 @@
+import { Navigate } from "react-router";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -171,6 +172,7 @@ function App() {
 
       {/* Main App */}
       <div style={{ backgroundColor: colors.background }}>
+        <UserContext>
         <Routes>
           <Route
             path="/"
@@ -246,11 +248,7 @@ function App() {
           <Route
             path="/signin"
             element={
-              <DashboardContext>
-                <UserContext>
-                  <SignIn />
-                </UserContext>
-              </DashboardContext>
+              <SignIn />
             }
           />
           <Route path="/global-islam-ai" element={<GIAI />} />
@@ -313,19 +311,17 @@ function App() {
           <Route
             path="/dashboard"
             element={
-              <DashboardContext>
-                <UserContext>
-                  <Dashboard />
-                </UserContext>
-              </DashboardContext>
+              <Dashboard />
             }
           >
-            <Route path="overview" index element={<Overview />} />
+            <Route index element={<Navigate replace to="overview" />} />
+            <Route path="overview" element={<DashboardContext><Overview /></DashboardContext>} />
             <Route path="settings" element={<Settings />} />
             <Route path="learn-management-cms" element={<LearnMain />} />
             <Route path="quastion-management-cms" element={<QuastionMain />} />
           </Route>
         </Routes>
+        </UserContext>
       </div>
     </>
   );

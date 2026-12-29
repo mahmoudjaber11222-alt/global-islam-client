@@ -1,30 +1,19 @@
-import { useState, useCallback } from "react";
+import AdultAccess from "../../../components/AdultAccess";
+import { useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Droplet, Sparkles, Filter } from "lucide-react";
-import SectionTitle from "../../../components/common/SectionTitle";
-import StyledBackground from "../../../components/StyledBackground";
-import SearchInput from "../../../components/common/Input/SearchInput";
-import SelectInput from "../../../components/common/Input/SelectInput";
-import Button from "../../../components/common/Button";
-import SearchableList from "../../../components/common/List/SearchableList";
 import Toast from "../../../components/common/Toast";
-import Loader from "../../../components/common/Loader";
 import Content from "../../../components/Explore/Content";
 import SearchBar from "../../../components/Explore/SearchBar";
 import FilterBar from "../../../components/Explore/FilterBar";
 import Header from "../../../components/Explore/Header";
 import useExplore from "../../../hooks/useExplore";
-import Navbar from "../../../components/Navbar";
-import useLanguage from "../../../hooks/useLanguage";
-import useMention from "../../../hooks/useMention";
 import ContentNormal from "../../../components/Explore/ContentNormal";
 import useStaticText from "../../../hooks/useStaticText";
 import { useTheme } from "../../../context/ThemeProvider";
 
 function Explore() {
   const { colors, isDark } = useTheme();
-  const { selectedLanguage } = useLanguage();
-  const { data, handleres, errors, loaderes } = useExplore(selectedLanguage);
   const { translatedText } = useStaticText();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -128,14 +117,22 @@ function Explore() {
           </button>
         </div>
 
+        {advanceMode ? <AdultAccess><AdvancedSearch /></AdultAccess> : <ContentNormal />}
+      </div>
+    </div>
+  );
+}
+
+function AdvancedSearch() {
+  const { data, handleres, errors, loaderes } = useExplore();
+  return (
+    <>
         {/* Filter Bar */}
-        {advanceMode && (
           <FilterBar
             handleCategoryChange={handleres.handleCategoryChange}
             selectedItem={data.selectedCategory}
             data={data.categories}
           />
-        )}
 
         {/* Error */}
         {errors.error && (
@@ -143,17 +140,14 @@ function Explore() {
         )}
 
         {/* Search */}
-        {advanceMode && (
           <SearchBar
-            disabled={Boolean(data.selectedCategory)}
+            disabled={Boolean(data.selectedCategory) || loaderes.hadithLoading}
             handleChange={handleres.handleChange}
             handleHadithSearch={handleres.handleHadithSearch}
             value={data?.searchValue}
           />
-        )}
 
         {/* Content */}
-        {advanceMode ? (
           <Content
             onClick={handleres?.handleHadithClick}
             firstSearch={data.firstSearch}
@@ -162,11 +156,7 @@ function Explore() {
             networkError={errors.networkError}
             selectedLanguage={data.selectedLanguage}
           />
-        ) : (
-          <ContentNormal />
-        )}
-      </div>
-    </div>
+    </>
   );
 }
 
