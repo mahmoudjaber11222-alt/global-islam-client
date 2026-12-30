@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { NavLink } from "react-router-dom";
 import { IoMenu, IoClose } from "react-icons/io5";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import useStaticText from "../hooks/useStaticText";
 import useLanguage from "../hooks/useLanguage";
 import { useTheme } from "../context/ThemeProvider";
@@ -20,7 +20,7 @@ import DropdownNavItem from "./Navbar/DropdownNavItem";
 import MobileMenuItem from "./Navbar/MobileMenuItem";
 import LanguageSelector from "./Navbar/LanguageSelector";
 
-export default function Navbar({ logo, onThemeToggle }) {
+export default function Navbar({ logo, onThemeToggle, compactUntilXL = false }) {
   const { colors, isDark } = useTheme();
   const { translatedText } = useStaticText();
   const { selectedLanguage } = useLanguage();
@@ -207,7 +207,7 @@ export default function Navbar({ logo, onThemeToggle }) {
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+          <nav className={`hidden ${compactUntilXL ? "xl:flex" : "lg:flex"} items-center gap-0.5 xl:gap-1`}>
             {listItems.map((item) => {
               const c = getColors(item.color);
               if (item.nestedList) {
@@ -251,14 +251,14 @@ export default function Navbar({ logo, onThemeToggle }) {
               </button>
             )}
             {/* Desktop Language Selector */}
-            <div className="hidden lg:block">
+            <div className={compactUntilXL ? "hidden xl:block" : "hidden lg:block"}>
               <LanguageSelector variant="desktop" />
             </div>
 
             {/* Mobile Toggle */}
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className="lg:hidden rounded-xl p-2.5 transition-all duration-200 active:scale-95 hover:opacity-80 cursor-pointer"
+              className={`${compactUntilXL ? "xl:hidden" : "lg:hidden"} rounded-xl p-2.5 transition-all duration-200 active:scale-95 hover:opacity-80 cursor-pointer`}
               style={{
                 backgroundColor: colors.surface2,
                 color: colors.primary
@@ -266,12 +266,12 @@ export default function Navbar({ logo, onThemeToggle }) {
               aria-label="Toggle menu"
               aria-expanded={isMobileOpen}
             >
-              <motion.div
+              <Motion.div
                 animate={{ rotate: isMobileOpen ? 90 : 0 }}
                 transition={{ duration: 0.2 }}
               >
                 {isMobileOpen ? <IoClose size={22} /> : <IoMenu size={22} />}
-              </motion.div>
+              </Motion.div>
             </button>
           </div>
         </div>
@@ -279,13 +279,13 @@ export default function Navbar({ logo, onThemeToggle }) {
         {/* Mobile Menu */}
         <AnimatePresence>
           {isMobileOpen && (
-            <motion.div
+            <Motion.div
               ref={mobileMenuRef}
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-              className="lg:hidden overflow-hidden"
+              className={compactUntilXL ? "xl:hidden overflow-hidden" : "lg:hidden overflow-hidden"}
               dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
             >
               <div
@@ -309,7 +309,7 @@ export default function Navbar({ logo, onThemeToggle }) {
                   />
                 ))}
               </div>
-            </motion.div>
+            </Motion.div>
           )}
         </AnimatePresence>
       </div>

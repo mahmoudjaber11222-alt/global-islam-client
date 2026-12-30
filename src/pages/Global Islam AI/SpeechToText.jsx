@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "../../context/ThemeProvider";
-import { FaMicrophone, FaPause } from "react-icons/fa";
-import useLanguage from "../../hooks/useLanguage";
+import { Mic, Square } from "lucide-react";
+
 const speechLocaleMap = {
   en: "en-US",
   ar: "ar-SA",
@@ -41,198 +40,58 @@ const speechLocaleMap = {
   lv: "lv-LV",
   lt: "lt-LT"
 };
-function SpeechToText({ setText, setError }) {
-  const [interim, setInterim] = useState("");
+
+export default function SpeechToText({ lang, onText, onError }) {
   const [listening, setListening] = useState(false);
-  const [supported, setSupported] = useState(true);
-  const { selectedLanguage } = useLanguage();
-  const recognizeLanguage = speechLocaleMap[selectedLanguage];
-  // const [error, setError] = useState(null);
-  const { colors } = useTheme();
-  // const colors = Colors[theme];
-  const recognitionRef = useRef(null);
-  const errorTimerRef = useRef(null);
+  const current = useRef(null);
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const ar = lang === "ar";
 
-  useEffect(() => {
-    const SpeechRecognition =
-      window?.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-      setSupported(false);
-      return;
-    }
-
-    const recognition = new SpeechRecognition();
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    recognition.lang = recognizeLanguage;
-
-    recognition.onstart = () => {
-      setListening(true);
-      setError(null);
-    };
-
-    recognition.onresult = (event) => {
-      let finalText = "";
-      let interimText = "";
-
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        const transcript = event.results[i][0].transcript;
-        if (event.results[i].isFinal) {
-          finalText += transcript;
-        } else {
-          interimText += transcript;
-        }
-      }
-
-      if (finalText) {
-        setText((prev) => prev + finalText);
-      }
-      setInterim(interimText);
-    };
-
-    recognition.onerror = (event) => {
-      setListening(false);
-
-      const errorMessages = {
-        "no-speech": "No speech detected. Try speaking louder.",
-        "audio-capture": "No microphone found or microphone error.",
-        "not-allowed": "Microphone permission denied. Check browser settings.",
-        network: "Network error. Check your connection.",
-        aborted: "Recording aborted."
-      };
-      setError(errorMessages[event.error] || `Error: ${event.error}`);
-
-      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
-      errorTimerRef.current = setTimeout(() => setError(null), 5000);
-    };
-
-    recognition.onend = () => {
-      setListening(false);
-      setInterim("");
-    };
-
-    recognitionRef.current = recognition;
-
-    return () => {
-      try {
-        recognition.stop();
-      } catch {}
-      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
-    };
+  useEffect(() => () => {
+    const session = current.current;
+    current.current = null;
+    session?.abort();
   }, []);
 
-  const startListening = () => {
-    if (!recognitionRef.current) return;
-    setError(null);
-    setInterim("");
-
-    try {
-      recognitionRef.current.start();
-    } catch (err) {
-      if (err.name === "InvalidStateError") {
-        recognitionRef.current.stop();
-        setTimeout(() => {
-          try {
-            recognitionRef.current?.start();
-          } catch {}
-        }, 200);
-      } else {
-        setError("Could not start microphone: " + err.message);
-      }
+  if (!Recognition) return null;
+  function toggle() {
+    if (current.current) {
+      current.current.stop();
+      return;
     }
-  };
-
-  const stopListening = () => {
-    if (!recognitionRef.current) return;
+    onError("");
     try {
-      recognitionRef.current.stop();
-    } catch (err) {
-      console.error("Stop error:", err);
+      const session = new Recognition();
+      current.current = session;
+      session.lang = speechLocaleMap[lang] || lang;
+      session.onresult = event => {
+        if (current.current !== session) return;
+        const phrase = event.results[0][0].transcript;
+        onText(phrase.trim());
+      };
+      session.onend = () => {
+        if (current.current !== session) return;
+        current.current = null;
+        setListening(false);
+      };
+      session.onerror = () => {
+        if (current.current !== session) return;
+        onError(ar ? "تعذر سماعك. تحقق من الميكروفون أو اكتب سؤالك." :
+          "Voice input failed. Check microphone access or type your question.");
+        session.onend();
+      };
+      session.start();
+      setListening(true);
+    } catch {
+      current.current = null;
+      setListening(false);
+      onError(ar ? "تعذر تشغيل الميكروفون." : "Could not start the microphone.");
     }
-    setInterim("");
-  };
-
-  if (!supported) {
-    return (
-      <div
-        className="hidden sm:flex flex-col items-center justify-center rounded-lg px-4 py-2 text-xs"
-        style={{
-          backgroundColor: colors?.surface6,
-          color: colors?.error,
-          border: `1px solid ${colors?.border5}`
-        }}
-      >
-        <span>🎤 Not supported</span>
-      </div>
-    );
   }
-
+  const label = listening ? (ar ? "إيقاف التسجيل" : "Stop voice input") : (ar ? "تحدث الآن" : "Start voice input");
   return (
-    <div className="relative flex flex-col items-center">
-      <button
-        onClick={listening ? stopListening : startListening}
-        title={listening ? "Stop listening" : "Start voice input"}
-        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-all duration-300 ease-out hover:scale-105 active:scale-95"
-        style={{
-          boxShadow: listening
-            ? `0 0 20px ${colors?.accentMuted}, inset 0 0 10px ${colors?.accentMuted}`
-            : `0 2px 8px ${colors?.background}40`
-        }}
-      >
-        {listening && (
-          <>
-            <span
-              className="absolute inset-0 rounded-lg animate-ping opacity-40"
-              style={{
-                backgroundColor: colors?.accent,
-                animationDuration: "2s"
-              }}
-            />
-            <span
-              className="absolute -inset-1 rounded-xl opacity-30"
-              style={{
-                boxShadow: `0 0 15px ${colors?.accent}`,
-                animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite"
-              }}
-            />
-          </>
-        )}
-
-        {listening ? (
-          <FaPause size={16} color={colors?.accent} />
-        ) : (
-          <FaMicrophone size={18} color={colors?.accent} />
-        )}
-
-        {listening && (
-          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span
-              className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
-              style={{ backgroundColor: colors?.error }}
-            />
-            <span
-              className="relative inline-flex h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: colors?.error }}
-            />
-          </span>
-        )}
-      </button>
-
-      {listening && interim && (
-        <div
-          className="absolute top-12 z-50 max-w-[200px] rounded-lg px-3 py-1.5 text-xs backdrop-blur-sm"
-          style={{
-            backgroundColor: colors?.surface3,
-            color: colors?.secondary,
-            border: `1px solid ${colors?.border3}`
-          }}
-        >
-          {interim}
-        </div>
-      )}
-    </div>
+    <button className="gia-mic" type="button" aria-label={label} title={label} aria-pressed={listening} onClick={toggle}>
+      {listening ? <Square size={15} /> : <Mic size={18} />}
+    </button>
   );
 }
-
-export default SpeechToText;

@@ -1,85 +1,36 @@
-import { useTheme } from "../../context/ThemeProvider";
-function AnswerBox({ answer, dir }) {
-  const { colors, isDark } = useTheme();
+import { useState } from "react";
+import { Check, Copy, Sparkles } from "lucide-react";
 
+// Keep retrieved excerpts verbatim. Unknown response formats remain plain text.
+export default function AnswerBox({ answer, ar }) {
+  const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const parts = /^(?:AI-generated explanation|شرح مولّد بالذكاء الاصطناعي)\n([\s\S]+?)\n\n(?:Retrieved source excerpts|مقتطفات من المصادر المسترجعة)\n([\s\S]+)$/.exec(answer);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(answer);
+      setCopied(true);
+      setFailed(false);
+    } catch {
+      setCopied(false);
+      setFailed(true);
+    }
+  }
   return (
-    <div dir={dir} className="w-full animate-in fade-in duration-300">
-      <div
-        className="relative w-full rounded-[28px] border shadow-sm overflow-hidden"
-        style={{
-          backgroundColor: colors.surface,
-          borderColor: colors.border
-        }}
-      >
-        {/* HEADER */}
-        <div
-          className="flex items-center justify-between px-6 sm:px-8 py-5 border-b"
-          style={{ borderColor: colors.surface2 }}
-        >
-          <div className="flex items-center gap-3">
-            {/* subtle status */}
-            <div className="flex items-center gap-2">
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ backgroundColor: colors.success }}
-              />
-
-              <span
-                className="text-sm font-medium tracking-tight"
-                style={{ color: colors.primary }}
-              >
-                AI Answer
-              </span>
-            </div>
-          </div>
-
-          <span
-            className="hidden sm:block text-xs tracking-tight"
-            style={{ color: colors.quaternary }}
-          >
-            Generated response
-          </span>
-        </div>
-
-        {/* CONTENT */}
-        <div
-          className="px-6 sm:px-8 py-7 overflow-y-auto max-h-[70vh]"
-          style={{
-            scrollbarWidth: "thin",
-            scrollbarColor: `${colors.border} transparent`
-          }}
-        >
-          {answer ? (
-            <div
-              className="text-[15px] sm:text-base leading-8 whitespace-pre-line"
-              style={{
-                color: colors.secondary,
-                // Selection color
-                "&::selection": {
-                  backgroundColor: colors.accentMuted
-                }
-              }}
-            >
-              <style>{`
-                .answer-text::selection {
-                  background-color: ${colors.accentMuted};
-                  color: ${colors.primary};
-                }
-              `}</style>
-              <span className="answer-text">{answer}</span>
-            </div>
-          ) : (
-            <div
-              className="flex items-center justify-center py-16 text-sm italic"
-              style={{ color: colors.quaternary }}
-            >
-              Ask a question to receive an AI-generated answer.
-            </div>
-          )}
-        </div>
+    <>
+      <div className="gia-row">
+        <h2><Sparkles size={18} />{ar ? "شرح المساعد" : "AI explanation"}</h2>
+        <button type="button" onClick={copy}>
+          {copied ? <Check size={16} /> : <Copy size={16} />}
+          {copied ? (ar ? "تم النسخ" : "Copied") : (ar ? "نسخ" : "Copy")}
+        </button>
       </div>
-    </div>
+      {failed && <p role="alert">{ar ? "حدّد النص وانسخه يدويًا." : "Select the answer to copy it manually."}</p>}
+      <p className="gia-text" dir="auto">{parts ? parts[1] : answer}</p>
+      {parts && <details className="gia-excerpts">
+        <summary>{ar ? "مقتطفات من المصادر" : "Source excerpts"}</summary>
+        <div className="gia-text" dir="auto">{parts[2]}</div>
+      </details>}
+    </>
   );
 }
-
-export default AnswerBox;

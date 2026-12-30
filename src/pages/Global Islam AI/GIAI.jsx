@@ -1,371 +1,191 @@
 import { useEffect, useRef, useState } from "react";
-import { IoSend } from "react-icons/io5";
-import { PiSparkleFill } from "react-icons/pi";
-
+import { Link } from "react-router";
+import {
+  ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Clock3, Compass,
+  Heart, Info, LoaderCircle, Moon, PenLine, Sparkles, Square, Sun
+} from "lucide-react";
 import Footer from "../../components/GlobalIslamAI/Footer";
 import AnswerBox from "../../components/GlobalIslamAI/AnswerBox";
 import Resources from "../../components/GlobalIslamAI/Resources";
+import study from "../../components/GlobalIslamAI/study.svg";
 import logo from "../../assets/logo.svg";
 import AdultAccess from "../../components/AdultAccess";
 import { aiRequest, aiMessage } from "../../service/ai";
-import Toast from "../../components/common/Toast";
-
 import useLanguage from "../../hooks/useLanguage";
 import useStaticText from "../../hooks/useStaticText";
-
 import Navbar from "../../components/Navbar";
-
-import { useTheme } from "../../context/ThemeProvider";
-
 import SpeechToText from "./SpeechToText";
-function GIAI() {
+import "./assistant.css";
+
+const icons = [Moon, Heart, BookOpen, Sun, Compass, Sparkles, PenLine];
+const starters = {
+  en: [
+    "How can I focus during prayer?",
+    "How does Islam teach kindness to parents?",
+    "What is the difference between Hadith and Sunnah?",
+    "What does gratitude mean in Islam?"
+  ],
+  ar: [
+    "كيف أزيد خشوعي في الصلاة؟",
+    "كيف يحث الإسلام على بر الوالدين؟",
+    "ما الفرق بين الحديث والسنة؟",
+    "ما معنى الشكر في الإسلام؟"
+  ]
+};
+
+export default function GIAI({ onThemeToggle }) {
+  const { selectedLanguage: lang } = useLanguage();
+  const { translatedText: { ai } } = useStaticText();
+  const ar = lang === "ar";
+  useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen">
-      <Navbar logo={<img className="h-14 w-auto" alt="Global Islam" src={logo} />} />
-      <AdultAccess><Assistant /></AdultAccess>
+    <div className="gia-page">
+      <Navbar compactUntilXL onThemeToggle={onThemeToggle} logo={<img className="h-14 w-auto" alt="Global Islam" src={logo} />} />
+      <main className="hs-section gia" lang={lang} dir={["ar", "he", "fa", "ur"].includes(lang) ? "rtl" : "ltr"}>
+        <div className="hs-panel">
+          <header className="hs-heading">
+            <img className="hs-sky" alt="" src={study} />
+            <div className="hs-brand"><Sparkles size={17} />{ar ? "جلوبال إسلام" : "Global Islam"}</div>
+            <h1>{ar ? "المساعد الذكي" : lang === "en" ? "AI Assistant" : (ai?.header?.title || "AI Assistant")}</h1>
+            <p>{ar ? "اسأل عن الإسلام واستكشف المصادر." : lang === "en" ? "Ask about Islam and explore the sources." : (ai?.header?.subtitle || "Ask about Islam and explore the sources.")}</p>
+          </header>
+          <div className="hs-body">
+            <AdultAccess><Assistant key={lang} lang={lang} ai={ai} /></AdultAccess>
+          </div>
+        </div>
+        <Footer ar={ar} note={ai?.footer?.note} />
+      </main>
     </div>
   );
 }
 
-function Assistant() {
-  const { selectedLanguage } = useLanguage();
-  const { colors, isDark } = useTheme();
+function Assistant({ lang, ai }) {
+  const ar = lang === "ar";
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState(null);
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [voiceError, setVoiceError] = useState("");
+  const request = useRef(null);
+  const field = useRef(null);
+  const limited = error?.code === "AI_DAILY_LIMIT";
+  const samples = [...(starters[lang] || []), ...(ai?.suggestions || [])];
 
-  const [loading, setLoading] = useState(false);
-  const [searchValue, setSearchValue] = useState("");
-  const [answer, setAnswer] = useState("");
-  const [error, setError] = useState("");
-  const [resources, setResources] = useState([]);
-
-  const requestRef = useRef(null);
-  const { translatedText } = useStaticText();
-
-
-  const disabled = loading || !searchValue.trim();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
+  useEffect(() => () => {
+    request.current?.abort();
+    request.current = null;
   }, []);
 
-  useEffect(() => {
-    setAnswer("");
-    setError("");
-    setResources([]);
-    setLoading(false);
-    return () => {
-      requestRef.current?.abort();
-      requestRef.current = null;
-    };
-  }, [selectedLanguage]);
-
-  useEffect(() => {
-    if (!searchValue.trim()) {
-      setError("");
-      setAnswer("");
-      setResources([]);
-    }
-  }, [searchValue]);
-
-  function handleSuggestionClick(text) {
-    setSearchValue(text);
+  function edit(text) {
+    setQuestion(text.slice(0, 2500));
+    setVoiceError("");
+    setAnswer(null);
+    if (!limited) setError(null);
   }
 
-  async function handleSubmit() {
-    if (disabled || requestRef.current) return;
+  function choose(text) {
+    edit(text);
+    field.current.focus();
+  }
+
+  function cancel() {
+    request.current?.abort();
+    request.current = null;
+    setBusy(false);
+  }
+
+  async function ask() {
+    const query = question.trim();
+    if (!query || request.current || limited) return;
     const controller = new AbortController();
-    requestRef.current = controller;
-    setLoading(true);
-    setError("");
-    setAnswer("");
-    setResources([]);
+    request.current = controller;
+    setBusy(true);
+    setError(null);
+    setVoiceError("");
+    setAnswer(null);
     try {
-      const data = await aiRequest("/fatwa/", {
-        query: searchValue.trim(), language: selectedLanguage
-      }, controller.signal);
+      const data = await aiRequest("/fatwa/", { query, language: lang }, controller.signal);
       if (controller.signal.aborted) return;
-      if (typeof data.text !== "string" || !data.text.trim()) throw new Error("No answer was returned.");
-      setAnswer(data.text);
-      setResources(Array.isArray(data.resources)
-        ? data.resources.filter(url => typeof url === "string" && url.startsWith("https://")) : []);
+      if (typeof data.text !== "string" || !data.text.trim()) {
+        throw new Error("No answer was returned. Please try again.");
+      }
+      setAnswer(data);
     } catch (err) {
-      if (!controller.signal.aborted) setError(aiMessage(err, selectedLanguage));
+      if (!controller.signal.aborted) setError({ code: err.code, message: aiMessage(err, lang) });
     } finally {
-      if (requestRef.current === controller) {
-        requestRef.current = null;
-        setLoading(false);
+      if (request.current === controller) {
+        request.current = null;
+        setBusy(false);
       }
     }
   }
 
-  // Dynamic styles
-  const pageBg = colors.background;
-  const cardBg = colors.surface;
-  const cardBorder = colors.border;
-  const cardBorderHover = colors.border2;
-  const textPrimary = colors.primary;
-  const textSecondary = colors.secondary;
-  const textMuted = colors.tertiary;
-  const inputBg = colors.surface;
-  const inputBorder = colors.border;
-  const inputBorderFocus = colors.accent;
-  const inputRingFocus = colors.accentMuted;
-  const sendBtnBg = isDark ? colors.accent : colors.primary;
-  const sendBtnText = isDark ? colors.background : colors.surface;
-  const sendBtnHover = isDark ? colors.accent : colors.secondary;
-  const disabledBg = colors.surface2;
-  const disabledText = colors.quaternary;
-  const errorBg = isDark ? colors.surface6 : "rgba(184,48,48,0.08)";
-  const errorBorder = isDark ? colors.border5 : "rgba(184,48,48,0.20)";
-  const suggestionBg = colors.surface;
-  const suggestionBorder = colors.border;
-  const suggestionHoverBg = colors.surface2;
-  const suggestionHoverBorder = colors.border2;
-  const skeletonBg = colors.surface2;
-  const gradientFrom = colors.background;
-
   return (
     <>
-      <div
-        className="min-h-screen flex flex-col"
-        style={{ backgroundColor: pageBg, color: textPrimary }}
-      >
-        {/* MAIN */}
-        <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-40 flex flex-col">
-          {/* HEADER */}
-          <div className="w-full max-w-2xl mx-auto text-center mb-14">
-            <div
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium mb-5"
-              style={{
-                backgroundColor: cardBg,
-                borderColor: cardBorder,
-                color: textMuted
-              }}
-            >
-              <PiSparkleFill style={{ color: textMuted }} size={14} />
-              <span>AI Assistant</span>
-            </div>
-
-            <h1
-              className="text-3xl sm:text-4xl font-semibold tracking-tight"
-              style={{ color: textPrimary }}
-            >
-              {translatedText?.ai?.header.title}
-            </h1>
-
-            {!answer && (
-              <p
-                className="mt-4 text-sm sm:text-base leading-relaxed max-w-xl mx-auto"
-                style={{ color: textMuted }}
-              >
-                {translatedText?.ai?.header.subtitle}
-              </p>
-            )}
+      <form className="gia-compose" onSubmit={event => { event.preventDefault(); ask(); }}>
+        <label htmlFor="gia-question">{ar ? "سؤالك" : "Your question"}</label>
+        <textarea id="gia-question" ref={field} rows={3} maxLength={2500} disabled={busy} dir={question ? "auto" : undefined}
+          placeholder={ai?.input?.placeholder || "Ask a question about Islam…"} value={question} onChange={event => edit(event.target.value)}
+          onKeyDown={event => {
+            if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              ask();
+            }
+          }} />
+        <div className="gia-tools">
+          {!busy && !limited && <SpeechToText lang={lang} onText={phrase => edit([field.current.value.trimEnd(), phrase].filter(Boolean).join(" "))} onError={setVoiceError} />}
+          <span className="gia-count" dir="ltr">{question.length} / 2500</span>
+          {busy ? <button key="stop" type="button" className="hs-action" onClick={cancel}>
+            <Square size={14} />{ar ? "إيقاف" : "Stop"}
+          </button> : <button key="ask" type="submit" className="hs-submit" disabled={!question.trim() || limited}>
+            {ar ? "اسأل المساعد" : "Ask AI"}<ArrowRight className="hs-arrow" size={18} />
+          </button>}
+        </div>
+      </form>
+      {voiceError && <p role="alert" className="gia-voice-error">{voiceError}</p>}
+      {busy && <div className="gia-loading" role="status">
+        <LoaderCircle className="hs-spin" size={21} />
+        {ar ? "جارٍ البحث في المصادر وإعداد الإجابة…" : "Searching sources and preparing your answer…"}
+      </div>}
+      {error && <div className="hs-notice" role="alert">
+        <span className="hs-icon">{limited ? <Clock3 size={22} /> : <Info size={22} />}</span>
+        <div>
+          <h3>{limited ? (ar ? "نفدت حصة اليوم" : "Daily AI limit reached") :
+            (ar ? "تعذر عرض الإجابة" : "Answer unavailable")}</h3>
+          <p>{error.message}</p>
+        </div>
+        {limited && <Link className="hs-action" to="/home?mode=normal">
+          {ar ? "البحث العادي في الأحاديث" : "Search Hadith without AI"}<ArrowRight className="hs-arrow" size={16} />
+        </Link>}
+      </div>}
+      {!busy && !answer && !error && (
+        <div className="gia-starters">
+          <div className="hs-topic-heading">
+            <h2>{ar ? "أسئلة مقترحة" : "Suggested questions"}</h2>
+            {samples.length > 4 && <button type="button" aria-expanded={expanded} aria-controls="gia-samples"
+              onClick={() => setExpanded(!expanded)}>
+              {expanded ? (ar ? "عرض أقل" : "Show less") : (ar ? "عرض الكل" : "View all")}
+              <ChevronDown size={15} />
+            </button>}
           </div>
-
-          {/* CONTENT */}
-          <div className="flex-1 flex flex-col">
-            {loading ? (
-              <div className="flex-1 flex items-center justify-center">
-                <div
-                  className="w-full max-w-2xl rounded-3xl border px-6 py-8 shadow-sm"
-                  style={{ backgroundColor: cardBg, borderColor: cardBorder }}
-                >
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="flex gap-1">
-                      {[0, 120, 240].map((delay) => (
-                        <span
-                          key={delay}
-                          className="w-2 h-2 rounded-full animate-bounce"
-                          style={{
-                            backgroundColor: textMuted,
-                            animationDelay: `${delay}ms`
-                          }}
-                        />
-                      ))}
-                    </div>
-
-                    <span className="text-sm" style={{ color: textMuted }}>
-                      {translatedText?.ai?.loading.label}
-                    </span>
-                  </div>
-
-                  <div className="space-y-3">
-                    {["100%", "92%", "85%", "70%"].map((width, i) => (
-                      <div
-                        key={i}
-                        className="h-4 rounded-full animate-pulse"
-                        style={{ backgroundColor: skeletonBg, width }}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : error ? (
-              <div className="w-full max-w-2xl mx-auto">
-                <div
-                  className="rounded-2xl border p-4"
-                  style={{ backgroundColor: errorBg, borderColor: errorBorder }}
-                >
-                  <Toast
-                    theme="error"
-                    title={translatedText?.ai?.error.title}
-                    msg={error}
-                  />
-                </div>
-              </div>
-            ) : answer ? (
-              <div className="w-full max-w-3xl mx-auto space-y-6 animate-in fade-in duration-300">
-                {/* ANSWER */}
-                <div
-                  className="rounded-[28px] border shadow-sm overflow-hidden"
-                  style={{ backgroundColor: cardBg, borderColor: cardBorder }}
-                >
-                  <div className="px-6 sm:px-8 py-7">
-                    <AnswerBox
-                      dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-                      answer={answer}
-                    />
-                  </div>
-                </div>
-
-                {/* SOURCES */}
-                {!!resources?.length && (
-                  <div
-                    className="rounded-[28px] border shadow-sm overflow-hidden"
-                    style={{ backgroundColor: cardBg, borderColor: cardBorder }}
-                  >
-                    <div
-                      className="px-6 py-5 border-b"
-                      style={{ borderColor: colors.surface2 }}
-                    >
-                      <h2
-                        className="text-sm font-semibold tracking-tight"
-                        style={{ color: textPrimary }}
-                      >
-                        Sources
-                      </h2>
-                      <p className="mt-1 text-xs" style={{ color: textMuted }}>
-                        Research & references used in this answer
-                      </p>
-                    </div>
-
-                    <div className="p-3 sm:p-4">
-                      <Resources resources={resources} />
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
-                {translatedText?.ai?.suggestions.map((item, i) => (
-                  <button
-                    key={i}
-                    onClick={() => handleSuggestionClick(item)}
-                    className="px-4 py-2.5 rounded-full border text-sm transition-colors duration-200"
-                    style={{
-                      backgroundColor: suggestionBg,
-                      borderColor: suggestionBorder,
-                      color: textSecondary
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = suggestionHoverBg;
-                      e.currentTarget.style.borderColor = suggestionHoverBorder;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = suggestionBg;
-                      e.currentTarget.style.borderColor = suggestionBorder;
-                    }}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </main>
-
-        {/* INPUT */}
-        <div
-          className="fixed bottom-0 left-0 right-0 z-50 px-4 sm:px-6 pb-4"
-          style={{
-            background: `linear-gradient(to top, ${gradientFrom}, ${gradientFrom}, transparent)`
-          }}
-        >
-          <div className="max-w-3xl mx-auto">
-            <div
-              className="flex items-center gap-3 rounded-[28px] border px-6 py-3 shadow-sm transition-colors duration-200"
-              style={{
-                backgroundColor: inputBg,
-                borderColor: inputBorder
-              }}
-            >
-              {/* ICON */}
-              <div
-                className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl"
-                style={{
-                  backgroundColor: colors.surface2,
-                  color: textMuted
-                }}
-              >
-                <PiSparkleFill size={18} />
-              </div>
-              {!loading && <SpeechToText setError={setError} setText={setSearchValue} />}
-
-              {/* <div className="w-8 h-8 rounded-full bg-black"></div> */}
-              {/* INPUT */}
-              <input
-                dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
-                type="text" maxLength={2500} disabled={loading}
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-                placeholder={translatedText?.ai?.input.placeholder}
-                className="flex-1 bg-transparent outline-none border-0 text-[15px] sm:text-base leading-relaxed py-2"
-                style={{
-                  color: textPrimary
-                }}
-                onFocus={(e) => {
-                  e.currentTarget.parentElement.style.borderColor =
-                    inputBorderFocus;
-                  e.currentTarget.parentElement.style.boxShadow = `0 0 0 3px ${inputRingFocus}`;
-                }}
-                onBlur={(e) => {
-                  e.currentTarget.parentElement.style.borderColor = inputBorder;
-                  e.currentTarget.parentElement.style.boxShadow = "none";
-                }}
-              />
-
-              {/* SEND */}
-              <button
-                onClick={handleSubmit}
-                disabled={disabled}
-                className="h-11 w-11 shrink-0 flex items-center justify-center rounded-2xl transition-colors duration-200"
-                style={{
-                  backgroundColor: disabled ? disabledBg : sendBtnBg,
-                  color: disabled ? disabledText : sendBtnText,
-                  cursor: disabled ? "not-allowed" : "pointer"
-                }}
-                onMouseEnter={(e) => {
-                  if (!disabled) {
-                    e.currentTarget.style.backgroundColor = sendBtnHover;
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!disabled) {
-                    e.currentTarget.style.backgroundColor = sendBtnBg;
-                  }
-                }}
-              >
-                <IoSend size={18} />
-              </button>
-            </div>
+          <div id="gia-samples">
+            {samples.slice(0, expanded ? samples.length : 4).map((text, i) => {
+              const Icon = icons[i % icons.length];
+              return <button key={text} type="button" onClick={() => choose(text)}>
+                <Icon size={18} /><span>{text}</span><ArrowUpRight className="hs-arrow" size={16} />
+              </button>;
+            })}
           </div>
         </div>
-
-        <Footer />
-      </div>
+      )}
+      {answer && <section className="gia-response" aria-live="polite">
+        <AnswerBox answer={answer.text} ar={ar} />
+        <Resources resources={answer.resources} ar={ar} />
+        <button className="hs-action hs-more" type="button" onClick={() => choose("")}>
+          <PenLine size={16} />{ar ? "سؤال جديد" : "New question"}
+        </button>
+      </section>}
     </>
   );
 }
-
-export default GIAI;
