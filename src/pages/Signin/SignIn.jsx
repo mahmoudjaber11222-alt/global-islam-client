@@ -138,7 +138,7 @@ function SignIn() {
                 <Toast
                   allowClose={false}
                   theme="error"
-                  title="Wrong Credentials"
+                  title="Sign-in failed"
                   msg={error.error}
                 />
               </div>
@@ -157,7 +157,7 @@ function SignIn() {
                 className="w-full outline-none text-sm bg-transparent"
                 style={{ color: c.inputText }}
                 onChange={handleres.handleEmailValueChange}
-                placeholder="Username"
+                placeholder="Username" autoComplete="username"
                 value={values.emialValue}
                 onFocus={(e) => {
                   e.currentTarget.parentElement.style.borderColor =
@@ -183,7 +183,10 @@ function SignIn() {
                 className="w-full outline-none text-sm bg-transparent"
                 style={{ color: c.inputText }}
                 onChange={handleres.handlePasswordValueChange}
-                placeholder="Password"
+                placeholder="Password" autoComplete="current-password"
+                onKeyDown={event => {
+                  if (event.key === "Enter") handleres.handleSignIn();
+                }}
                 value={values.passwordValue}
                 onFocus={(e) => {
                   e.currentTarget.parentElement.style.borderColor =

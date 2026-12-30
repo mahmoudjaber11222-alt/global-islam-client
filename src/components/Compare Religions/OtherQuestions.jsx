@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import useApiList from "../../hooks/useApiList";
+import Retry from "../../components/common/Retry";
+import { useState } from "react";
 import QuestionCard from "./QuestionCard";
 import Loader from "../common/Loader";
 import useStaticText from "../../hooks/useStaticText";
 
 function OtherQuestions() {
-  const [cards, setCards] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { rows: cards, error, loading, retry } = useApiList("/compare/question");
+
   const [term, setTerm] = useState("");
 
   const { translatedText } = useStaticText();
@@ -17,27 +19,9 @@ function OtherQuestions() {
       !term
   );
 
-  useEffect(() => {
-    const fetchCards = async () => {
-      try {
-        const res = await fetch(
-          "https://global-islam5-islam-g-5.hf.space/compare/question"
-        );
-
-        const data = await res.json();
-
-        setCards(data);
-      } catch (err) {
-        console.error("Failed to fetch questions:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCards();
-  }, []);
-
+  if (error) return <Retry message={error} onClick={retry} />;
   if (loading) return <Loader />;
+  if (!cards.length) return null;
 
   return (
     <section

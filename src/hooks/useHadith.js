@@ -1,20 +1,37 @@
-import useAsync from "./useAsync";
-
+import { useEffect, useRef, useState } from "react";
 import { fetchHadithList } from "../service/hadith";
-import { translateText } from "../service/translation";
+import { aiMessage } from "../service/ai";
+
 export default function useHadith(searchTerm, language) {
-  const { run, loading, error } = useAsync(fetchHadithList);
+  const current = useRef(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    setLoading(false);
+    setError("");
+    return () => {
+      current.current?.abort();
+      current.current = null;
+    };
+  }, [searchTerm, language]);
 
-  async function search() {
-    const translatedSearch = await translateText(searchTerm, {
-      from: language,
-      to: "en"
-    });
-
-    const result = await run(translatedSearch, language);
-
-    return result;
+  async function search(offset) {
+    if (current.current) return;
+    const request = new AbortController();
+    current.current = request;
+    setLoading(true);
+    setError("");
+    try {
+      const rows = await fetchHadithList(searchTerm, language, request.signal, offset);
+      if (!request.signal.aborted) return rows;
+    } catch (err) {
+      if (!request.signal.aborted) setError({ code: err.code, message: aiMessage(err, language) });
+    } finally {
+      if (current.current === request) {
+        current.current = null;
+        setLoading(false);
+      }
+    }
   }
-
   return [search, loading, error];
 }

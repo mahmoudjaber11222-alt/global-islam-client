@@ -54,28 +54,39 @@ function getArticleResources(id) {
       ];
     }
     default: {
-      return "";
+      return [];
     }
   }
 }
 
 export default function useArticle(selectedLanguage, articleId, folderName) {
   const [data, setData] = useState([]);
-  const [loading, setLoading] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
   const article = data?.find((item) => item.id === articleId);
 
   const img = getArticleHeaderImage(articleId);
   const resources = getArticleResources(articleId);
   useEffect(() => {
-    async function getMentions() {
-      setLoading(true);
-      const data = await getTranslationFile(selectedLanguage, folderName);
-
-      setLoading(false);
-      setData(data.default);
+    let ignore = false;
+    setData([]);
+    setLoading(true);
+    setFailed(false);
+    async function load() {
+      try {
+        const { default: rows } = await getTranslationFile(selectedLanguage, folderName);
+        if (!Array.isArray(rows)) throw new Error();
+        if (!ignore) setData(rows);
+      } catch {
+        if (!ignore) setFailed(true);
+      } finally {
+        if (!ignore) setLoading(false);
+      }
     }
-    getMentions();
-  }, [selectedLanguage, folderName]);
+    load();
+    return () => { ignore = true; };
+  }, [attempt, selectedLanguage, folderName]);
 
-  return [data, loading, img, article, resources];
+  return [data, loading, img, article, resources, failed, () => retry(n => n + 1)];
 }

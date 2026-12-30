@@ -1,51 +1,28 @@
 import { useEffect, useState } from "react";
-import {
-  ChevronDown,
-  ChevronUp,
-  Sparkles,
-  BookOpen,
-  Globe
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import useLanguage from "../../hooks/useLanguage";
 import { translateText } from "../../service/translation";
 import Religions from "./Religions";
 
 function QuestionCard({ question }) {
-  const [openedQuestion, setOpenedQuestion] = useState("q1");
+  const [openedQuestion, setOpenedQuestion] = useState(null);
   const isOpen = openedQuestion === question.id;
   const { selectedLanguage } = useLanguage();
-  const [translatedQuestion, setTranslatedQuestion] = useState({
-    title: "",
-    brief: ""
-  });
+  const [cached, setCached] = useState(null);
+  const translatedQuestion = cached?.language === selectedLanguage && cached.source === question
+    ? cached : question;
 
   useEffect(() => {
-    async function seTranslate() {
-      try {
-        const trTitle = await translateText(question?.title, {
-          from: "en",
-          to: selectedLanguage
-        });
-        const trBrief = await translateText(question?.brief, {
-          from: "en",
-          to: selectedLanguage
-        });
-
-        setTranslatedQuestion((p) => {
-          return {
-            ...p,
-            title: trTitle,
-            brief: trBrief
-          };
-        });
-      } catch (err) {
-        console.log(err);
-      }
-    }
+    let ignore = false;
+    const { title, brief } = question;
     if (selectedLanguage !== "en") {
-      seTranslate();
+      const translate = text => translateText(text, { from: "en", to: selectedLanguage });
+      Promise.all([translate(title), translate(brief)]).then(([title, brief]) => {
+        if (!ignore) setCached({ language: selectedLanguage, source: question, title, brief });
+      }).catch(() => { /* Keep the original question. */ });
     }
-  }, [selectedLanguage, question?.brief, question?.religions, question?.title]);
+    return () => { ignore = true; };
+  }, [selectedLanguage, question]);
   return (
     <div
       dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
@@ -108,7 +85,7 @@ function QuestionCard({ question }) {
 
           {/* RELIGIONS */}
 
-          <Religions question_id={question?.id} />
+          {isOpen && <Religions question_id={question.id} />}
         </div>
       </div>
     </div>

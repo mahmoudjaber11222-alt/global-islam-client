@@ -1,3 +1,12 @@
+function readMetadata(value) {
+  if (typeof value !== "string") return value;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
+}
+
 const MONTHS = {
   0: "January",
   1: "February",
@@ -42,9 +51,10 @@ export function getMostVisitedSections(data = []) {
   const sectionAcurancesMap = new Map();
 
   data?.forEach((item) => {
-    const meta = JSON.parse(item.metadata);
+    const meta = readMetadata(item.metadata);
 
     const sectionName = meta?.name;
+    if (typeof sectionName !== "string" || !sectionName) return;
     if (sectionAcurancesMap.has(sectionName)) {
       const oldValue = sectionAcurancesMap.get(sectionName);
       const newValue = oldValue + 1;
@@ -128,10 +138,10 @@ export function getMostVisitedCountries(data = []) {
   const countryAcurancesMap = new Map();
 
   data?.forEach((item) => {
-    const meta = JSON.parse(item.metadata);
+    const meta = readMetadata(item.metadata);
     
     const countryName = meta?.countryName;
-    if (!countryName) return;
+    if (typeof countryName !== "string" || !countryName) return;
     if (countryAcurancesMap.has(countryName)) {
       const oldValue = countryAcurancesMap.get(countryName);
       const newValue = oldValue + 1;

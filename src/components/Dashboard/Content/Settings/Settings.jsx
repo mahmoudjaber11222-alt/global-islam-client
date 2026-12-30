@@ -1,32 +1,35 @@
 import { FiLock, FiShield, FiSave } from "react-icons/fi";
 import useUser from "../../../../hooks/useUser";
-import useInput from "../../../../hooks/useInput";
-import { useEffect, useState } from "react";
+import { updatePassword } from "../../../../service/user";
+import { useState } from "react";
 import Toast from "../../../../components/common/Toast";
 import Button from "../../../../components/common/Button";
 function Settings() {
-  const [value, handleChange] = useInput("");
-  const { handleUpdate, user, success } = useUser();
+  const { user, handleLogout } = useUser();
+  const [value, setValue] = useState("");
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
   async function handleButtonClick() {
-    if (value.length < 5) {
-      setError("Make sure password length is greater than 5 characteres");
+    if (loading) return;
+    setSuccess("");
+    setError("");
+    if ([...value].length < 12 || new TextEncoder().encode(value).length > 72) {
+      setError("Use at least 12 characters and at most 72 UTF-8 bytes.");
       return;
-    } else {
-      await handleUpdate(user.username, value);
+    }
+    setLoading(true);
+    try {
+      await updatePassword(user, value);
+      setValue("");
+      setSuccess("Your password has been updated.");
+    } catch (err) {
+      if (err.status === 401) return handleLogout();
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
   }
-  useEffect(() => {
-    function SEresetError() {
-      setError("");
-    }
-    SEresetError();
-  }, [value]);
-  useEffect(() => {
-    return () => {
-      setError("");
-    };
-  }, []);
   return (
     <div className="max-w-3xl mx-auto w-full px-4 py-6">
       {/* HEADER */}
@@ -42,7 +45,7 @@ function Settings() {
 
       {/* CARD */}
       {error && (
-        <Toast theme="warning" title="Youre password is weak" msg={error} />
+        <Toast theme="warning" title="Could not update password" msg={error} />
       )}
       {success && <Toast theme="success" title="Success" msg={success} />}
       <div
@@ -114,7 +117,13 @@ function Settings() {
                   type="password"
                   placeholder="Enter new password"
                   value={value}
-                  onChange={handleChange}
+                  autoComplete="new-password"
+                  disabled={loading}
+                  onChange={event => {
+                    setValue(event.target.value);
+                    setError("");
+                    setSuccess("");
+                  }}
                   className="
                     w-full
                     rounded-2xl
@@ -140,7 +149,7 @@ function Settings() {
 
             {/* ACTIONS */}
             <div className="pt-2 flex items-center justify-end">
-              <Button onClick={handleButtonClick} theme="primary">
+              <Button disabled={loading} onClick={handleButtonClick} theme="primary">
                 <FiSave size={18} />
 
                 <span>Update Password</span>

@@ -1,6 +1,6 @@
 import { Link, Navigate, Outlet, useNavigate, useParams } from "react-router";
 import SectionTitle from "../../components/common/SectionTitle";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import { CiWarning } from "react-icons/ci";
 
@@ -22,7 +22,7 @@ const avalibleLearningResources = ["quran", "arabic"];
 function Learn() {
   const { languages, handleLanguage, selectedLanguage } = useLanguage();
   const [term, setTerm] = useState("");
-  const [playlist, setPlalist] = useState();
+  const [playlist, setPlaylist] = useState();
   const { colors, isDark } = useTheme();
 
   useEffect(() => {
@@ -30,14 +30,11 @@ function Learn() {
   }, []);
 
   useEffect(() => {
-    async function seGetPlaylist() {
-      const res = await getTranslationFile(
-        selectedLanguage,
-        "learn_translations"
-      );
-      setPlalist(res?.default);
-    }
-    seGetPlaylist();
+    let active = true;
+    getTranslationFile(selectedLanguage, "learn_translations")
+      .then(res => { if (active) setPlaylist(res.default); })
+      .catch(() => { if (active) setPlaylist(null); });
+    return () => { active = false; };
   }, [selectedLanguage]);
 
   const { id: learnType } = useParams();
@@ -91,13 +88,13 @@ function Learn() {
   function getData(section) {
     switch (section) {
       case "quran": {
-        return playlist?.playlistTajweed.data;
+        return playlist?.playlistTajweed?.data;
       }
       case "arabic": {
-        return playlist?.playlistArabic.data;
+        return playlist?.playlistArabic?.data;
       }
       default: {
-        return {};
+        return [];
       }
     }
   }
@@ -187,55 +184,13 @@ function Learn() {
                     />
                   ))
                 ) : (
-                  <div className="col-span-full flex flex-col items-center justify-center py-20">
-                    <div className="relative flex items-center justify-center">
-                      {/* soft glow */}
-                      <div
-                        className="absolute h-24 w-24 rounded-full blur-2xl"
-                        style={{
-                          backgroundColor: isDark
-                            ? `${colors.accent}30`
-                            : `${colors.accent}20`
-                        }}
-                      />
-
-                      {/* icon container */}
-                      <div
-                        className="relative flex h-20 w-20 items-center justify-center rounded-2xl border"
-                        style={{
-                          backgroundColor: isDark
-                            ? `${colors.accent}15`
-                            : `${colors.accent}10`,
-                          borderColor: isDark
-                            ? `${colors.accent}40`
-                            : `${colors.accent}30`
-                        }}
-                      >
-                        <CiWarning
-                          className="h-11 w-11"
-                          style={{ color: colors.accent }}
-                        />
-                      </div>
-                    </div>
-
-                    {/* subtle indicator */}
-                    <div className="mt-6 flex items-center gap-2">
-                      {[0, 150, 300].map((delay) => (
-                        <span
-                          key={delay}
-                          className="h-1.5 w-1.5 rounded-full animate-pulse"
-                          style={{
-                            backgroundColor: `${colors.accent}99`,
-                            animationDelay: `${delay}ms`
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
+                  <p className="col-span-full text-center">
+                    {playlist === null ? "Lessons unavailable." : playlist === undefined ? "Loading…" : null}
+                  </p>
                 )}
               </div>
 
-              {/* Custom Section */}
+              <LearnCustom type={learnType} term={term} />
             </div>
           </div>
         </main>

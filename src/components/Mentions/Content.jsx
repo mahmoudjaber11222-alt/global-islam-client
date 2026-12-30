@@ -1,3 +1,4 @@
+import Retry from "../common/Retry";
 import { useParams } from "react-router";
 import ItemsContainer from "./ItemsContainer";
 import useLanguage from "../../hooks/useLanguage";
@@ -10,7 +11,7 @@ function Content() {
   const { id } = useParams();
   const { selectedLanguage } = useLanguage();
 
-  const [data, loading] = useMention(
+  const [data, loading, failed, retry] = useMention(
     selectedLanguage,
     "mention",
     "mentions_translations"
@@ -22,7 +23,7 @@ function Content() {
 
   return (
     <div className="w-full h-full">
-      {loading ? (
+      {failed ? <Retry onClick={retry} /> : loading ? (
         <div className="flex items-center justify-center min-h-[50vh]">
           <div className="relative">
             <div className="absolute inset-0 blur-2xl bg-cyan-500/30 animate-pulse rounded-full" />

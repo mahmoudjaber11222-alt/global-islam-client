@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import useInput from "./useInput";
+
 import useLanguage from "./useLanguage";
 import useHadith from "./useHadith";
 // import useQuran from "../../../hooks/useQuran";
@@ -72,22 +72,25 @@ export default function useExplore() {
   const [categories, setCategories] = useState(categoriesD);
 
   useEffect(() => {
+    let ignore = false;
     async function seGetPlaylist() {
       const res = await getTranslationFile(
         selectedLanguage,
         "filter_categories"
       );
-      const needed = categories.map((item) => {
+      const needed = categoriesD.map((item) => {
         const getItem = res?.default?.find((i) => i?.key === item?.key);
-        return { ...item, label: getItem?.label };
+        return { ...item, label: getItem?.label || item.label };
       });
 
-      setCategories(needed);
-      // ar , en , cs , da , de , el, es , et , fi , fr , he , hi , id , it , ja ko, lv , ms , nl , no , pl , pt , ro , ru , sv , th , tr , uk , vi , zh
+      if (!ignore) setCategories(needed);
     }
-    seGetPlaylist();
+    seGetPlaylist().catch(() => {
+      if (!ignore) setCategories(categoriesD);
+    });
+    return () => { ignore = true; };
   }, [selectedLanguage]);
-  const [searchValue, handleChange] = useInput("");
+  const [searchValue, setSearchValue] = useState("");
   const [firstSearch, setFirstSearch] = useState(true);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -96,15 +99,17 @@ export default function useExplore() {
   //   selectedLanguage
   // );
   const [hadithResult, setHadithResult] = useState(null);
+  const [next, setNext] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("");
+  useEffect(() => { setSelectedCategory(""); }, [selectedLanguage]);
 
   const [hadithSearch, hadithLoading, hadithError] = useHadith(
-    selectedCategory || searchValue,
+    categories.find(item => item.key === selectedCategory)?.label || selectedCategory || searchValue.trim(),
     selectedLanguage
   );
 
   /**  derived state  **/
-  const networkError = Boolean(hadithError);
+  const networkError = hadithError;
 
   /**  handleres  **/
   function handleHadithResult(hadithData) {
@@ -121,28 +126,33 @@ export default function useExplore() {
   function handleError(err) {
     setError(err);
   }
-  async function handleHadithSearch() {
+  async function searchPage(offset) {
     try {
       let errMsg = null;
-      if (!selectedCategory && !searchValue) {
-        errMsg = "Select category OR by topic";
-      } else if (!selectedCategory && searchValue.length < 5) {
-        errMsg = "search topic cant be less than 5 characteres";
+      if (hadithLoading) return;
+      handleError("");
+      if (!selectedCategory && !searchValue.trim()) {
+        errMsg = selectedLanguage === "ar" ? "اختر فئة أو اكتب موضوعًا." : "Select a category or enter a topic.";
+      } else if (!selectedCategory && searchValue.trim().length < 2) {
+        errMsg = selectedLanguage === "ar" ? "أدخل حرفين على الأقل." : "Enter at least two characters.";
       }
       if (errMsg) {
         throw new Error(errMsg);
       }
       handleFirstSearch();
 
-      const { data } = await hadithSearch(selectedCategory, selectedLanguage);
-
-      const { result } = data;
-      const formatedData = result?.map((item) => {
+      if (!offset) {
+        setNext(null);
+        setHadithResult(null);
+      }
+      const result = await hadithSearch(offset);
+      if (!result) return;
+      const formatedData = result.rows.map((item) => {
         return { content: item.title, headerData: { ID: item.hadith_id } };
       });
-      setHadithResult(formatedData);
+      setHadithResult(previous => offset ? [...(previous || []), ...formatedData] : formatedData);
+      setNext(result.next);
     } catch (err) {
-      console.log(err?.message);
 
       handleError(err?.message);
     }
@@ -152,20 +162,28 @@ export default function useExplore() {
   }
   // useEffect hooks
   useEffect(() => {
-    if (selectedCategory || searchValue) handleError("");
-  }, [searchValue, selectedCategory]);
+    handleError("");
+    setFirstSearch(true);
+    setNext(null);
+    setHadithResult(null);
+  }, [searchValue, selectedCategory, selectedLanguage]);
   return {
     errors: { networkError, error },
     handleres: {
-      handleChange,
+      setQuery(value) {
+        setSelectedCategory("");
+        setSearchValue(value);
+      },
       handleHadithResult,
       handleCategoryChange,
       handleFirstSearch,
-      handleHadithSearch,
+      handleHadithSearch: () => searchPage(0),
+      loadMore: () => searchPage(next),
       handleHadithClick
     },
     data: {
       categories,
+      next,
       hadithResult,
       firstSearch,
       selectedCategory,

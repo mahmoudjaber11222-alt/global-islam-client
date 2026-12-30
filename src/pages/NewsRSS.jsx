@@ -10,13 +10,6 @@ const RSS_FEEDS = [
   "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
 ];
 
-const ISLAMIC_EVENTS = [
-  { title: "Muslims worldwide preparing for Hajj season in Makkah", link: "#" },
-  { title: "Ramadan community initiatives across countries", link: "#" },
-  { title: "Eid celebrations and global Muslim gatherings", link: "#" },
-  { title: "Islamic New Year community events worldwide", link: "#" }
-];
-
 const RTL_LANGS = new Set(["ar", "ur", "fa", "he", "ps", "ku"]);
 
 function NewsRSS() {
@@ -60,10 +53,10 @@ function NewsRSS() {
           try {
             const response = await fetch(
               `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`,
-              { signal: controller.signal }
+              { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]) }
             );
             const data = await response.json();
-            if (data.items) allArticles.push(...data.items);
+            if (response.ok && Array.isArray(data.items)) allArticles.push(...data.items);
           } catch (err) {
             if (err.name !== "AbortError")
               console.error("Feed failed:", rssUrl, err);
@@ -71,21 +64,20 @@ function NewsRSS() {
         })
       );
 
-      // Deduplicate by title
+      if (controller.signal.aborted) return;
       const seen = new Set();
       const unique = [];
-      for (const article of [...allArticles, ...ISLAMIC_EVENTS]) {
-        if (!seen.has(article.title)) {
-          seen.add(article.title);
-          unique.push(article);
-        }
+      for (const article of allArticles) {
+        if (!article?.title || !/^https:\/\//i.test(article.link) || seen.has(article.link)) continue;
+        seen.add(article.link);
+        unique.push(article);
       }
-
+      setCurrentIndex(0);
       setArticles(unique);
     } catch (error) {
       if (error.name !== "AbortError") console.error(error);
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
   }, []);
 
@@ -150,9 +142,12 @@ function NewsRSS() {
   useEffect(() => {
     if (articles.length <= 1) return;
 
+    let stopped = false;
+    let transition;
     const animate = (from, to, duration, onUpdate) => {
       const start = performance.now();
       const tick = (now) => {
+        if (stopped) return;
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         onUpdate(from + (to - from) * eased);
@@ -172,7 +167,7 @@ function NewsRSS() {
         forceRender((n) => n + 1);
       });
 
-      setTimeout(() => {
+      transition = setTimeout(() => {
         setCurrentIndex((prev) => (prev + 1) % articles.length);
         animRef.current.translateY = 8;
 
@@ -188,7 +183,11 @@ function NewsRSS() {
       }, 260);
     }, 5000);
 
-    return () => clearInterval(intervalRef.current);
+    return () => {
+      stopped = true;
+      clearTimeout(transition);
+      clearInterval(intervalRef.current);
+    };
   }, [articles.length]);
 
   // ── Display text ────────────────────────────────────────
@@ -210,6 +209,7 @@ function NewsRSS() {
 
   // ── Render ──────────────────────────────────────────────
 
+  if (!loading && !currentArticle) return null;
   if (loading) {
     return (
       <div
@@ -264,7 +264,7 @@ function NewsRSS() {
         {/* News ticker */}
         <div className="flex-1 overflow-hidden px-2">
           <a
-            href={currentArticle?.link || "#"}
+            href={currentArticle.link}
             target="_blank"
             rel="noreferrer"
             className="block py-3 px-2"

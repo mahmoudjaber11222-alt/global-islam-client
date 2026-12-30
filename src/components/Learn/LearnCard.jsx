@@ -1,4 +1,3 @@
-import { Badge } from "lucide-react";
 import { Link } from "react-router";
 import { translateText } from "../../service/translation";
 import { useEffect, useState } from "react";
@@ -9,30 +8,20 @@ export default function LearnCard({
   needTr = false,
   selectedLanguage = "en"
 }) {
-  const [translatedData, setTranslatedData] = useState({
-    title: "",
-    content: ""
-  });
-  const { colors, isDark } = useTheme();
+  const [cached, setCached] = useState(null);
+  const { colors } = useTheme();
+  const translatedData = cached?.language === selectedLanguage && cached.source === card
+    ? cached : card;
 
   useEffect(() => {
-    async function seTr() {
-      const title = await translateText(card.title, {
-        from: "en",
-        to: selectedLanguage
-      });
-      const content = await translateText(card.content, {
-        from: "en",
-        to: selectedLanguage
-      });
-      setTranslatedData({ title, content });
-    }
-    if (selectedLanguage !== "en" && needTr) {
-      seTr();
-    } else {
-      setTranslatedData({ title: card?.title, content: card?.content });
-    }
-  }, [selectedLanguage, card.content, card.title, needTr]);
+    if (!needTr || selectedLanguage === "en") return;
+    let ignore = false;
+    const translate = text => translateText(text, { from: "en", to: selectedLanguage });
+    Promise.all([translate(card.title), translate(card.content)]).then(([title, content]) => {
+      if (!ignore) setCached({ language: selectedLanguage, source: card, title, content });
+    });
+    return () => { ignore = true; };
+  }, [selectedLanguage, card, needTr]);
 
   return (
     <Link

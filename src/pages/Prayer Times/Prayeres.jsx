@@ -1,3 +1,4 @@
+import Retry from "../../components/common/Retry";
 import { useEffect, useMemo } from "react";
 import NextPrayer from "../../components/prayeres/NextPrayer";
 import Loader from "../../components/common/Loader";
@@ -19,7 +20,7 @@ function Prayeres() {
   const { colors, isDark } = useTheme();
   const {
     leftSecondsUntilNext,
-    loading,
+    loading, error, retry,
     nextPrayer,
     prayeresTimings,
     essentialMeta,
@@ -102,12 +103,12 @@ function Prayeres() {
           {/* LEFT COLUMN */}
           <div className="top-6 self-start space-y-6">
             <div style={cardStyles} className="p-5 md:p-6">
-              <NextPrayer
+              {error ? <Retry onClick={retry} /> : <NextPrayer
                 translatedNextPrayerLabel={translatedText?.prayers?.nextLabel}
                 staticSeconds={staticSeconds}
                 nextPrayer={nextPrayer}
                 leftSeconds={leftSecondsUntilNext}
-              />
+              />}
             </div>
 
             <Qibla cardStyles={cardStyles} />

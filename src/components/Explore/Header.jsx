@@ -1,17 +1,16 @@
-import SectionTitle from "../common/SectionTitle";
-import { useTheme } from "../../context/ThemeProvider";
+import { BookOpen } from "lucide-react";
 import useStaticText from "../../hooks/useStaticText";
+import skyline from "./skyline.svg";
 
-function Header() {
+export default function Header({ language }) {
   const { translatedText } = useStaticText();
   return (
-    <div className="w-fit mx-auto">
-      <SectionTitle
-        subtitle={translatedText?.explore?.header?.subtitle}
-        title={translatedText?.explore?.header?.title}
-      />
-    </div>
+    <header className="hs-heading">
+      <img className="hs-sky" alt="" src={skyline} />
+      <div className="hs-brand"><BookOpen size={17} />{language === "ar" ? "جلوبال إسلام" : "Global Islam"}</div>
+      <h2 id="hadith-heading">
+        {language === "ar" ? "البحث في الأحاديث" : language === "en" ? "Hadith Search" : translatedText.explore.header.title}
+      </h2>
+    </header>
   );
 }
-
-export default Header;

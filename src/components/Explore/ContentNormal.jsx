@@ -1,3 +1,5 @@
+import { Search, ArrowRight } from "lucide-react";
+import Retry from "../common/Retry";
 import { memo, useMemo, useRef, useState, useCallback, useEffect } from "react";
 import Loader from "../common/Loader";
 import Card from "../common/Card/Card";
@@ -25,8 +27,9 @@ const LANGUAGE_MAP = {
 
 const normalize = (t = "") =>
   t
-    .replace(/[\u064B-\u065F]/g, "")
-    .replace(/أ|إ|آ/g, "ا")
+    .replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/\s+/g, " ")
     .toLowerCase();
 
 const ContentNormal = memo(() => {
@@ -41,7 +44,11 @@ const ContentNormal = memo(() => {
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [expanded, setExpanded] = useState({});
-  const [isFallbackLanguage, setIsFallbackLanguage] = useState(false);
+  const isFallbackLanguage = !LANGUAGE_MAP[selectedLanguage];
+  const cache = useRef(new Map());
+  const [failed, setFailed] = useState(false);
+  const [revision, retry] = useState(0);
+  const active = Boolean(query);
 
   const topRef = useRef(null);
   const isRTL = selectedLanguage === "ar";
@@ -61,29 +68,39 @@ const ContentNormal = memo(() => {
       : [];
   }, [translatedText]);
 
-  const fetchHadiths = useCallback(async () => {
-    setLoading(true);
-    setPage(1);
-    try {
-      const langPrefix = LANGUAGE_MAP[selectedLanguage];
-      const isSupported = langPrefix !== undefined;
-      setIsFallbackLanguage(!isSupported);
-      const finalLang = isSupported ? langPrefix : "eng";
-      const url = `${BASE}/${finalLang}-${book}.json`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Failed to fetch hadiths");
-      const data = await res.json();
-      setHadiths(data.hadiths || []);
-    } catch (e) {
-      setHadiths([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [book, selectedLanguage]);
-
   useEffect(() => {
-    if (query) fetchHadiths();
-  }, [book, selectedLanguage, query, fetchHadiths]);
+    const key = (LANGUAGE_MAP[selectedLanguage] || "eng") + "-" + book;
+    const saved = cache.current.get(key);
+    setFailed(false);
+    setExpanded({});
+    setPage(1);
+    setHadiths(saved || []);
+    setLoading(active && !saved);
+    if (!active || saved) return;
+
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch(BASE + "/" + key + ".json", {
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)])
+        });
+        if (!response.ok) throw new Error();
+        const rows = (await response.json()).hadiths;
+        if (!Array.isArray(rows) || !rows.length) throw new Error();
+        if (controller.signal.aborted) return;
+        const books = cache.current;
+        if (books.size >= 2) books.delete(books.keys().next().value);
+        books.set(key, rows);
+        setHadiths(rows);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+    load();
+    return () => controller.abort();
+  }, [active, book, selectedLanguage, revision]);
 
   const handleSearch = useCallback(() => {
     const trimmed = inputValue.trim();
@@ -145,64 +162,21 @@ const ContentNormal = memo(() => {
 
   return (
     <div ref={topRef} className="space-y-5">
-      {/* Search */}
-      <div className="flex flex-col md:flex-row gap-3">
-        <input
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          placeholder={translatedText?.contentNormal?.searchSection.placeholder}
-          className="flex-1 px-4 py-3 rounded-xl outline-none transition-all duration-200"
-          style={{
-            backgroundColor: colors.surface,
-            border: `1px solid ${colors.border}`,
-            color: colors.primary
-          }}
-          onFocus={(e) => {
-            e.currentTarget.style.borderColor = colors.accent;
-            e.currentTarget.style.boxShadow = `0 0 0 3px ${colors.accent}20`;
-          }}
-          onBlur={(e) => {
-            e.currentTarget.style.borderColor = colors.border;
-            e.currentTarget.style.boxShadow = "none";
-          }}
-        />
-        <button
-          onClick={handleSearch}
-          className="px-5 py-3 rounded-xl transition-all duration-200 font-medium"
-          style={{
-            backgroundColor: colors.success,
-            color: isDark ? colors.background : colors.surface
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.filter = "brightness(1.1)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.filter = "brightness(1)";
-          }}
-        >
-          {translatedText?.contentNormal?.searchSection.button}
-        </button>
-        <select
-          value={book}
-          onChange={(e) => setBook(e.target.value)}
-          className="px-4 py-3 rounded-2xl outline-none transition-all duration-200 cursor-pointer"
-          style={{
-            backgroundColor: colors.surface,
-            border: `1px solid ${colors.border}`,
-            color: colors.primary
-          }}
-        >
-          {BOOKS?.map((b) => (
-            <option
-              key={b.value}
-              value={b.value}
-              style={{ backgroundColor: colors.surface, color: colors.primary }}
-            >
-              {b.label}
-            </option>
-          ))}
+      <form className="hs-form hs-normal" role="search" onSubmit={event => { event.preventDefault(); handleSearch(); }}>
+        <select value={book} aria-label={translatedText.contentNormal.searchSection.books.label}
+          onChange={e => setBook(e.target.value)}>
+          {BOOKS.map(b => <option key={b.value} value={b.value}>{b.label}</option>)}
         </select>
-      </div>
+        <div className="hs-field">
+          <Search size={20} />
+          <input value={inputValue} onChange={e => setInputValue(e.target.value)} enterKeyHint="search"
+            aria-label={translatedText.contentNormal.searchSection.placeholder}
+            placeholder={translatedText.contentNormal.searchSection.placeholder} />
+        </div>
+        <button type="submit" className="hs-submit">
+          {translatedText.contentNormal.searchSection.button}<ArrowRight className="hs-arrow" size={19} />
+        </button>
+      </form>
 
       {/* Fallback Toast */}
       {isFallbackLanguage && (
@@ -219,7 +193,7 @@ const ContentNormal = memo(() => {
 
       {/* Initial State */}
       {!query && (
-        <div className="text-center py-16" style={{ color: colors.tertiary }}>
+        <div className="hs-helper text-center">
           {translatedText?.contentNormal?.initialPlaceholder}
         </div>
       )}
@@ -256,7 +230,7 @@ const ContentNormal = memo(() => {
                       color: colors.successText
                     }}
                   >
-                    {h.bookName}
+                    {h.bookName || BOOKS.find(option => option.value === book)?.label}
                   </span>
                   <span className="text-xs" style={{ color: colors.tertiary }}>
                     {
@@ -347,7 +321,7 @@ const ContentNormal = memo(() => {
                       className="text-sm font-semibold"
                       style={{ color: colors.primary }}
                     >
-                      {h.bookName} {h.hadithnumber}
+                      {h.bookName || BOOKS.find(option => option.value === book)?.label} {h.hadithnumber}
                     </div>
                   </div>
 
@@ -396,7 +370,8 @@ const ContentNormal = memo(() => {
         })}
 
         {/* Empty */}
-        {query && !loading && filtered.length === 0 && (
+        {failed && <Retry message="Could not download this book." onClick={() => retry(n => n + 1)} />}
+        {query && !loading && !failed && filtered.length === 0 && (
           <div
             className="col-span-full text-center py-14"
             style={{ color: colors.tertiary }}

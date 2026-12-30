@@ -1,3 +1,4 @@
+import Retry from "../common/Retry";
 import React from "react";
 import {
   LuBrain,
@@ -238,7 +239,7 @@ const Nav = React.memo(function Nav() {
   const navigate = useNavigate();
 
   const { selectedLanguage } = useLanguage();
-  const [data, loading] = useMention(
+  const [data, loading, failed, retry] = useMention(
     selectedLanguage,
     "category",
     "categories_translations"
@@ -249,7 +250,7 @@ const Nav = React.memo(function Nav() {
   }
   return (
     <div className="w-full h-full">
-      {loading ? (
+      {failed ? <Retry onClick={retry} /> : loading ? (
         <Loader />
       ) : (
         <CategoryContainer>

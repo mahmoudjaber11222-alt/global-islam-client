@@ -1,3 +1,4 @@
+import { api } from "../../service/api";
 import { useState } from "react";
 import CreateCard from "./CreateCard";
 import useUser from "../../hooks/useUser";
@@ -9,7 +10,7 @@ function LearnCMS() {
   const [imgLink, setImgLink] = useState("");
   const [header, setHeader] = useState("");
   const [type, setType] = useState("quran");
-  const { user } = useUser() || "";
+  const { user, handleLogout } = useUser();
   const token = user?.token;
   const [loading, setLoading] = useState(false);
 
@@ -29,39 +30,22 @@ function LearnCMS() {
       ? `https://i.ytimg.com/vi/${imgLink}/maxresdefault.jpg`
       : ""
   };
-  console.log(submitObject);
+
 
   async function onSubmit() {
+    if (loading) return;
     try {
       setShowToast(false);
       setLoading(true);
-      const response = await fetch(
-        "https://global-islam5-islam-g-5.hf.space/learn",
-        {
-          method: "POST",
-          body: JSON.stringify(submitObject),
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        const err = new Error();
-        err.message =
-          result?.detail || "Something went wrong, please try again later";
-        throw err;
-      }
+      if (link && !/^https:\/\//i.test(link)) throw new Error("Use an HTTPS lesson link.");
+      await api("/learn", { method: "POST", token, body: submitObject });
       setMsg({
         title: "Success",
         detail: "Your card has been created successfully.",
         type: "success"
       });
     } catch (err) {
-      console.log(err);
+      if (err.status === 401) return handleLogout();
       setMsg({
         detail: err?.message || "Something went wrong, please try again later",
         type: "error",

@@ -14,7 +14,7 @@ import HomeOverview from "./Overview/HomeOverview";
 
 import logo from "../../assets/logo.svg";
 
-function Home() {
+function Home({ onThemeToggle }) {
   const navigate = useNavigate();
   const { colors, isDark } = useTheme();
   const { translatedText } = useStaticText();
@@ -26,7 +26,13 @@ function Home() {
   const isRTL = useMemo(() => selectedLanguage === "ar", [selectedLanguage]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const mode = new URLSearchParams(window.location.search).get("mode");
+    if (mode !== "normal" && mode !== "advanced") {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const frame = requestAnimationFrame(() => document.getElementById("hadith-search")?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const handleLanguageChange = useCallback(
@@ -117,7 +123,7 @@ function Home() {
     return (
       <div>
         <div className="w-full h-fit bg-black">
-          <Navbar
+          <Navbar onThemeToggle={onThemeToggle}
             logo={
               <img
                 className="h-14 md:h-16 lg:h-15 w-auto object-contain transition-all duration-300 hover:scale-105"

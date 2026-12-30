@@ -1,3 +1,4 @@
+import { api } from "../../service/api";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Globe, Loader2 } from "lucide-react";
@@ -17,21 +18,11 @@ function TranslationBox({ surahNumber, verseNumber, selectedLanguage }) {
       setLoading(true);
       setError(null);
       try {
-        const resp = await fetch(
-          "https://global-islam5-islam-g-5.hf.space/quran/",
-          {
-            method: "POST",
-            body: JSON.stringify({
-              surah_number: surahNumber,
-              ayah_number: verseNumber,
-              language_code: selectedLanguage
-            }),
-            headers: { "content-type": "application/json" }
-          }
-        );
-
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const result = await resp.json();
+        const result = await api("/quran/", {
+          method: "POST",
+          body: { surah_number: surahNumber, ayah_number: verseNumber, language_code: selectedLanguage }
+        });
+        if (!result?.data?.["translation-content"]) throw new Error("Translation unavailable.");
         if (!cancelled)
           setTranslation(result?.data?.["translation-content"] || "");
       } catch (err) {

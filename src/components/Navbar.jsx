@@ -1,3 +1,4 @@
+import { Sun, Moon } from "lucide-react";
 import React, {
   useEffect,
   useState,
@@ -8,11 +9,7 @@ import React, {
 import { NavLink } from "react-router-dom";
 import { IoMenu, IoClose } from "react-icons/io5";
 import { motion, AnimatePresence } from "framer-motion";
-import { fireEvent } from "../service/events";
-import { getUUID } from "../utils/uuid";
-import useLocalStorage from "../hooks/useLocalStorage";
 import useStaticText from "../hooks/useStaticText";
-import { getLocationInfo } from "../service/location";
 import useLanguage from "../hooks/useLanguage";
 import { useTheme } from "../context/ThemeProvider";
 
@@ -23,7 +20,7 @@ import DropdownNavItem from "./Navbar/DropdownNavItem";
 import MobileMenuItem from "./Navbar/MobileMenuItem";
 import LanguageSelector from "./Navbar/LanguageSelector";
 
-export default function Navbar({ logo }) {
+export default function Navbar({ logo, onThemeToggle }) {
   const { colors, isDark } = useTheme();
   const { translatedText } = useStaticText();
   const { selectedLanguage } = useLanguage();
@@ -31,7 +28,6 @@ export default function Navbar({ logo }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileDropdown, setMobileDropdown] = useState(null);
-  const [storageItem, setStorageItem] = useLocalStorage("session_id", null);
 
   const mobileMenuRef = useRef(null);
 
@@ -54,11 +50,6 @@ export default function Navbar({ logo }) {
       document.body.style.overflow = "";
     };
   }, [isMobileOpen]);
-
-  // Initialize UUID
-  useEffect(() => {
-    if (!storageItem) setStorageItem(getUUID());
-  }, [setStorageItem, storageItem]);
 
   // Memoized color map
   const colorMap = useMemo(
@@ -165,31 +156,11 @@ export default function Navbar({ logo }) {
     ];
   }, [translatedText]);
 
-  // Analytics
-  const handleClick = useCallback(
-    async (item) => {
-      if (item.eventName === "Dashboard") return;
-      try {
-        const location = await getLocationInfo();
-        await fireEvent("visit", storageItem, location.ip, {
-          name: item.eventName,
-          countryName: location.country
-        });
-      } catch (err) {
-        console.error("Event tracking failed:", err);
-      }
-    },
-    [storageItem]
-  );
-
-  const handleMobileClick = useCallback(
-    async (item) => {
-      await handleClick(item);
-      setIsMobileOpen(false);
-      setMobileDropdown(null);
-    },
-    [handleClick]
-  );
+  // The deployed tracking endpoint accepts administrators only.
+  const handleMobileClick = useCallback(() => {
+    setIsMobileOpen(false);
+    setMobileDropdown(null);
+  }, []);
 
   const isAIItem = useCallback((item) => item.eventName === "AI Assistant", []);
 
@@ -247,7 +218,7 @@ export default function Navbar({ logo }) {
                     colorConfig={c}
                     isOpen={activeDropdown === item.eventName}
                     onToggle={setActiveDropdown}
-                    onItemClick={handleClick}
+                    onItemClick={() => setActiveDropdown(null)}
                   />
                 );
               }
@@ -256,7 +227,6 @@ export default function Navbar({ logo }) {
                   <AIButton
                     key={item.eventName}
                     item={item}
-                    onClick={() => handleClick(item)}
                   />
                 );
               }
@@ -265,7 +235,6 @@ export default function Navbar({ logo }) {
                   key={item.eventName}
                   item={item}
                   colorConfig={c}
-                  onClick={() => handleClick(item)}
                 />
               );
             })}
@@ -273,6 +242,14 @@ export default function Navbar({ logo }) {
 
           {/* Right Side: Language + Mobile Toggle */}
           <div className="flex items-center gap-2">
+            {onThemeToggle && (
+              <button type="button" onClick={onThemeToggle}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full cursor-pointer"
+                style={{ backgroundColor: colors.surface2, color: colors.primary }}
+                aria-label={selectedLanguage === "ar" ? "تغيير المظهر" : "Switch theme"}>
+                {isDark ? <Sun size={19} /> : <Moon size={19} />}
+              </button>
+            )}
             {/* Desktop Language Selector */}
             <div className="hidden lg:block">
               <LanguageSelector variant="desktop" />
