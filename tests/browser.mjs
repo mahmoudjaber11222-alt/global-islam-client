@@ -16,6 +16,7 @@ try {
   const grant = "g".repeat(43);
   const admin = "test-admin-token";
   let mode = "";
+  let releaseAnswer;
   let downloads = 0;
   const dates = [];
   const surah = { name: "سُورَةُ ٱلۡفَاتِحَةِ", englishName: "Example", englishNameTranslation: "Sample", revelationType: "Meccan", numberOfAyahs: 1 };
@@ -30,9 +31,17 @@ try {
       const body = request.postDataJSON();
       calls.push({ path, auth: request.headers().authorization, body });
       if (path === "/eligibility/adult") return reply({ token: grant, expiresAt: Date.now() + 600000, assurance: "self_declared_adult" }, 201);
-      if (mode === "limit" && path === "/hadith/") return reply({ detail: { code: "AI_DAILY_LIMIT" } }, 429);
+      if (mode === "limit" && ["/fatwa/", "/hadith/"].includes(path)) return reply({ detail: { code: "AI_DAILY_LIMIT" } }, 429);
       if (mode === "review" && ["/fatwa/", "/hadith/"].includes(path)) return reply({}, 422);
       if (path === "/fatwa/") {
+        if (mode === "pending") {
+          await new Promise(resolve => { releaseAnswer = resolve; });
+          return reply({ success: true, data: { text: "Late answer" } });
+        }
+        if (mode === "sources") return reply({ success: true, data: {
+          text: "AI-generated explanation\nTest response\n\nRetrieved source excerpts\nS1: Source text",
+          resources: ["https://example.org/test", "https://example.org/test", "http://example.org", "https://"]
+        } });
         if (mode === "warming") return reply({ detail: { code: "AI_WARMING_UP" } }, 503);
         if (mode === "expired") return reply({}, 401);
         if (mode === "busy") return reply({}, 503);
@@ -93,7 +102,45 @@ try {
   await confirm.waitFor();
   assert.equal(calls.length, 0);
   await confirm.click();
-  const field = page.locator('input[type="text"]').last();
+  const field = page.locator('#gia-question');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await button("Toggle menu").waitFor();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 1024);
+  await page.locator("#gia-samples button").first().click();
+  assert.ok((await field.inputValue()).length > 0);
+  await field.press("Shift+Enter");
+  assert.ok((await field.inputValue()).includes("\n"));
+  assert.equal(last("/fatwa/"), undefined);
+  mode = "pending";
+  const sent = page.waitForRequest(req => req.url().endsWith("/fatwa/") && req.method() === "POST");
+  await field.press("Enter");
+  await sent;
+  await button("Stop").click();
+  assert.equal(await field.isEnabled(), true);
+  mode = "sources";
+  await field.fill("Show sources");
+  await field.press("Enter");
+  await see("Test response");
+  assert.equal(calls.filter(c => c.path === "/fatwa/").length, 2);
+  releaseAnswer();
+  await page.locator(".gia-excerpts summary").click();
+  await see("S1: Source text");
+  assert.equal(await page.locator(".gia-links a").count(), 1);
+  assert.equal(await page.locator(".gia-links a").getAttribute("href"), "https://example.org/test");
+  await button("New question").click();
+  assert.equal(await field.inputValue(), "");
+  mode = "limit";
+  await field.fill("Question after limit");
+  await field.press("Enter");
+  await see("Daily AI limit reached");
+  assert.equal(await button("Ask AI").isDisabled(), true);
+  await page.getByRole("link", { name: "Search Hadith without AI" }).click();
+  await page.waitForURL("**/home?mode=normal");
+  console.log("PASS tablet navigation, editable suggestions, stop, excerpts, source links and quota fallback");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  mode = "";
+  await go("/global-islam-ai");
+  await confirm.click();
   await field.fill("A question");
   await field.press("Enter");
   await see("Sample answer");

@@ -1,7 +1,7 @@
 import { Navigate, useMatch } from "react-router";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useCallback } from "react";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import QuranHome from "./pages/Quran/QuranHome";
 import QuranSurah from "./pages/Quran/QuranSurah";
@@ -21,7 +21,6 @@ import Overview from "./components/Dashboard/Content/Overview/Overview";
 import Settings from "./components/Dashboard/Content/Settings/Settings";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import GIAI from "./pages/Global Islam AI/GIAI";
-import Navbar from "./components/Navbar";
 import Explore from "./pages/Home/Explore/Explore";
 import HeroSection from "./pages/Hero";
 import Prayeres from "./pages/Prayer Times/Prayeres";
@@ -48,7 +47,7 @@ function ThemeTransition({ isAnimating, onComplete, isDark }) {
   return (
     <AnimatePresence>
       {isAnimating && (
-        <motion.div
+        <Motion.div
           initial={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }}
           animate={{
             clipPath: isDark
@@ -69,11 +68,11 @@ function ThemeTransition({ isAnimating, onComplete, isDark }) {
 }
 
 // ── Floating Theme Toggle Button ─────────────────────────
-function ThemeToggleButton({ onToggle, isDark, colors }) {
+function ThemeToggleButton({ onToggle, isDark }) {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <motion.button
+    <Motion.button
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -109,7 +108,7 @@ function ThemeToggleButton({ onToggle, isDark, colors }) {
       />
 
       {/* Icon with rotation */}
-      <motion.div
+      <Motion.div
         animate={{ rotate: isDark ? 0 : 180 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10"
@@ -119,10 +118,10 @@ function ThemeToggleButton({ onToggle, isDark, colors }) {
         ) : (
           <Moon size={22} style={{ color: "#ffffff" }} strokeWidth={2.5} />
         )}
-      </motion.div>
+      </Motion.div>
 
       {/* Ripple ring on hover */}
-      <motion.div
+      <Motion.div
         className="absolute inset-0 rounded-full"
         style={{
           border: isDark
@@ -134,12 +133,13 @@ function ThemeToggleButton({ onToggle, isDark, colors }) {
         }
         transition={{ duration: 1.2, repeat: isHovered ? Infinity : 0 }}
       />
-    </motion.button>
+    </Motion.button>
   );
 }
 
 function App() {
   const onHome = useMatch("/home");
+  const onAssistant = useMatch("/global-islam-ai");
   const { colors, toggle, isDark } = useTheme();
   const [isTransitioning, setIsTransitioning] = useState(false);
 
@@ -165,10 +165,9 @@ function App() {
       />
 
       {/* Floating Theme Toggle */}
-      {!onHome && <ThemeToggleButton
+      {!onHome && !onAssistant && <ThemeToggleButton
         onToggle={handleToggle}
         isDark={isDark}
-        colors={colors}
       />}
 
       {/* Main App */}
@@ -252,7 +251,7 @@ function App() {
               <SignIn />
             }
           />
-          <Route path="/global-islam-ai" element={<GIAI />} />
+          <Route path="/global-islam-ai" element={<GIAI onThemeToggle={handleToggle} />} />
           <Route
             path="/religion-comparison"
             element={
