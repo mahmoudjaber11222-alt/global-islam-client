@@ -1,3 +1,4 @@
+import { Sun, Moon } from "lucide-react";
 import React, {
   useEffect,
   useState,
@@ -19,7 +20,7 @@ import DropdownNavItem from "./Navbar/DropdownNavItem";
 import MobileMenuItem from "./Navbar/MobileMenuItem";
 import LanguageSelector from "./Navbar/LanguageSelector";
 
-export default function Navbar({ logo }) {
+export default function Navbar({ logo, onThemeToggle }) {
   const { colors, isDark } = useTheme();
   const { translatedText } = useStaticText();
   const { selectedLanguage } = useLanguage();
@@ -241,6 +242,14 @@ export default function Navbar({ logo }) {
 
           {/* Right Side: Language + Mobile Toggle */}
           <div className="flex items-center gap-2">
+            {onThemeToggle && (
+              <button type="button" onClick={onThemeToggle}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full cursor-pointer"
+                style={{ backgroundColor: colors.surface2, color: colors.primary }}
+                aria-label={selectedLanguage === "ar" ? "تغيير المظهر" : "Switch theme"}>
+                {isDark ? <Sun size={19} /> : <Moon size={19} />}
+              </button>
+            )}
             {/* Desktop Language Selector */}
             <div className="hidden lg:block">
               <LanguageSelector variant="desktop" />

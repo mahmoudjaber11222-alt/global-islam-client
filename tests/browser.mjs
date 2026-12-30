@@ -113,7 +113,7 @@ try {
   mode = "";
   await go("/home?mode=advanced");
   await confirm.click();
-  const advanced = page.getByPlaceholder(/Hadith about kindness/);
+  const advanced = page.getByRole("textbox", { name: "Search Hadith Collections" });
   await advanced.fill(" ");
   await advanced.press("Enter");
   await see("Select a category or enter a topic.");
@@ -140,7 +140,8 @@ try {
   mode = "limit";
   await advanced.fill("prayer");
   await advanced.press("Enter");
-  await see("Daily AI allowance used. Try again after 00:00 UTC.");
+  await see("Daily AI limit reached");
+  await see("Advanced search resets at 00:00 UTC. Keyword search is still available.");
   await page.getByRole("link", { name: "Use normal search without AI" }).click();
   await page.waitForURL("**/home?mode=normal");
   await page.locator('select option[value="bukhari"]').first().waitFor({ state: "attached" });
@@ -219,7 +220,7 @@ try {
   mode = "offline";
   const normal = page.locator("input").first();
   await normal.fill("kindness");
-  await normal.locator("..").locator("button").click();
+  await button("Search").last().click();
   await button("Try again").waitFor();
   mode = "";
   await button("Try again").click();

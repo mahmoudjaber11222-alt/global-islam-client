@@ -1,4 +1,4 @@
-import { Navigate } from "react-router";
+import { Navigate, useMatch } from "react-router";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -139,6 +139,7 @@ function ThemeToggleButton({ onToggle, isDark, colors }) {
 }
 
 function App() {
+  const onHome = useMatch("/home");
   const { colors, toggle, isDark } = useTheme();
   const [isTransitioning, setIsTransitioning] = useState(false);
 
@@ -164,11 +165,11 @@ function App() {
       />
 
       {/* Floating Theme Toggle */}
-      <ThemeToggleButton
+      {!onHome && <ThemeToggleButton
         onToggle={handleToggle}
         isDark={isDark}
         colors={colors}
-      />
+      />}
 
       {/* Main App */}
       <div style={{ backgroundColor: colors.background }}>
@@ -199,7 +200,7 @@ function App() {
               /* <QiblaContext> */
               <>
                 <NewsRSS />
-                <Home />
+                <Home onThemeToggle={handleToggle} />
                 <BaseFooter />
               </>
               // </QiblaContext>

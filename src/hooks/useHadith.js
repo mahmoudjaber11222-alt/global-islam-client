@@ -25,7 +25,7 @@ export default function useHadith(searchTerm, language) {
       const rows = await fetchHadithList(searchTerm, language, request.signal, offset);
       if (!request.signal.aborted) return rows;
     } catch (err) {
-      if (!request.signal.aborted) setError(aiMessage(err, language));
+      if (!request.signal.aborted) setError({ code: err.code, message: aiMessage(err, language) });
     } finally {
       if (current.current === request) {
         current.current = null;

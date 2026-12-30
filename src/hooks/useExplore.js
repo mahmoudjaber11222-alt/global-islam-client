@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import useInput from "./useInput";
+
 import useLanguage from "./useLanguage";
 import useHadith from "./useHadith";
 // import useQuran from "../../../hooks/useQuran";
@@ -90,7 +90,7 @@ export default function useExplore() {
     });
     return () => { ignore = true; };
   }, [selectedLanguage]);
-  const [searchValue, handleChange] = useInput("");
+  const [searchValue, setSearchValue] = useState("");
   const [firstSearch, setFirstSearch] = useState(true);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -101,6 +101,7 @@ export default function useExplore() {
   const [hadithResult, setHadithResult] = useState(null);
   const [next, setNext] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("");
+  useEffect(() => { setSelectedCategory(""); }, [selectedLanguage]);
 
   const [hadithSearch, hadithLoading, hadithError] = useHadith(
     categories.find(item => item.key === selectedCategory)?.label || selectedCategory || searchValue.trim(),
@@ -131,9 +132,9 @@ export default function useExplore() {
       if (hadithLoading) return;
       handleError("");
       if (!selectedCategory && !searchValue.trim()) {
-        errMsg = "Select a category or enter a topic.";
+        errMsg = selectedLanguage === "ar" ? "اختر فئة أو اكتب موضوعًا." : "Select a category or enter a topic.";
       } else if (!selectedCategory && searchValue.trim().length < 2) {
-        errMsg = "Enter at least two characters.";
+        errMsg = selectedLanguage === "ar" ? "أدخل حرفين على الأقل." : "Enter at least two characters.";
       }
       if (errMsg) {
         throw new Error(errMsg);
@@ -169,7 +170,10 @@ export default function useExplore() {
   return {
     errors: { networkError, error },
     handleres: {
-      handleChange,
+      setQuery(value) {
+        setSelectedCategory("");
+        setSearchValue(value);
+      },
       handleHadithResult,
       handleCategoryChange,
       handleFirstSearch,

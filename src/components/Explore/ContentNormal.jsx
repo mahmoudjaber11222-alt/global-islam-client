@@ -1,3 +1,4 @@
+import { Search, ArrowRight } from "lucide-react";
 import Retry from "../common/Retry";
 import { memo, useMemo, useRef, useState, useCallback, useEffect } from "react";
 import Loader from "../common/Loader";
@@ -161,63 +162,20 @@ const ContentNormal = memo(() => {
 
   return (
     <div ref={topRef} className="space-y-5">
-      {/* Search */}
-      <form className="flex flex-col md:flex-row gap-3" onSubmit={event => { event.preventDefault(); handleSearch(); }}>
-        <input
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          placeholder={translatedText?.contentNormal?.searchSection.placeholder}
-          className="flex-1 px-4 py-3 rounded-xl outline-none transition-all duration-200"
-          style={{
-            backgroundColor: colors.surface,
-            border: `1px solid ${colors.border}`,
-            color: colors.primary
-          }}
-          onFocus={(e) => {
-            e.currentTarget.style.borderColor = colors.accent;
-            e.currentTarget.style.boxShadow = `0 0 0 3px ${colors.accent}20`;
-          }}
-          onBlur={(e) => {
-            e.currentTarget.style.borderColor = colors.border;
-            e.currentTarget.style.boxShadow = "none";
-          }}
-        />
-        <button
-          type="submit"
-          className="px-5 py-3 rounded-xl transition-all duration-200 font-medium"
-          style={{
-            backgroundColor: colors.success,
-            color: isDark ? colors.background : colors.surface
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.filter = "brightness(1.1)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.filter = "brightness(1)";
-          }}
-        >
-          {translatedText?.contentNormal?.searchSection.button}
-        </button>
-        <select
-          value={book}
-          onChange={(e) => setBook(e.target.value)}
-          className="px-4 py-3 rounded-2xl outline-none transition-all duration-200 cursor-pointer"
-          style={{
-            backgroundColor: colors.surface,
-            border: `1px solid ${colors.border}`,
-            color: colors.primary
-          }}
-        >
-          {BOOKS?.map((b) => (
-            <option
-              key={b.value}
-              value={b.value}
-              style={{ backgroundColor: colors.surface, color: colors.primary }}
-            >
-              {b.label}
-            </option>
-          ))}
+      <form className="hs-form hs-normal" role="search" onSubmit={event => { event.preventDefault(); handleSearch(); }}>
+        <select value={book} aria-label={translatedText.contentNormal.searchSection.books.label}
+          onChange={e => setBook(e.target.value)}>
+          {BOOKS.map(b => <option key={b.value} value={b.value}>{b.label}</option>)}
         </select>
+        <div className="hs-field">
+          <Search size={20} />
+          <input value={inputValue} onChange={e => setInputValue(e.target.value)} enterKeyHint="search"
+            aria-label={translatedText.contentNormal.searchSection.placeholder}
+            placeholder={translatedText.contentNormal.searchSection.placeholder} />
+        </div>
+        <button type="submit" className="hs-submit">
+          {translatedText.contentNormal.searchSection.button}<ArrowRight className="hs-arrow" size={19} />
+        </button>
       </form>
 
       {/* Fallback Toast */}
@@ -235,7 +193,7 @@ const ContentNormal = memo(() => {
 
       {/* Initial State */}
       {!query && (
-        <div className="text-center py-16" style={{ color: colors.tertiary }}>
+        <div className="hs-helper text-center">
           {translatedText?.contentNormal?.initialPlaceholder}
         </div>
       )}

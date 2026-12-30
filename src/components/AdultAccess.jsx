@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ShieldCheck } from "lucide-react";
 import { Link } from "react-router";
 import useLanguage from "../hooks/useLanguage";
 import { useTheme } from "../context/ThemeProvider";
 import { aiMessage, declareAdult, hasAccess, subscribeAccess } from "../service/ai";
 
-export default function AdultAccess({ children }) {
+export default function AdultAccess({ children, compact = false }) {
   const allowed = useSyncExternalStore(subscribeAccess, hasAccess);
   const { selectedLanguage } = useLanguage();
   const { colors } = useTheme();
@@ -31,6 +32,20 @@ export default function AdultAccess({ children }) {
   }
 
   if (allowed) return children;
+  if (compact) return (
+    <div className="hs-confirm">
+      <span className="hs-icon"><ShieldCheck size={23} /></span>
+      <div>
+        <h3>{arabic ? "لمن بلغوا ١٨ عامًا فأكثر" : "For ages 18 and over"}</h3>
+        <p>{arabic ? "أكّد عمرك لاستخدام البحث المتقدم لمدة خمس دقائق. لا نحتاج إلى تاريخ ميلادك."
+          : "Confirm your age for five minutes of advanced search. No date of birth is required."}</p>
+      </div>
+      {error && <p role="alert">{error}</p>}
+      <button type="button" className="hs-submit" disabled={busy} onClick={confirm}>
+        {busy ? (arabic ? "جارٍ التأكيد…" : "Confirming…") : (arabic ? "أؤكد أن عمري ١٨ عامًا أو أكثر" : "I confirm I am 18 or older")}
+      </button>
+    </div>
+  );
   return (
     <section dir={arabic ? "rtl" : "ltr"} className="px-5 py-16 flex items-center justify-center"
       style={{ background: colors.background, color: colors.primary }}>

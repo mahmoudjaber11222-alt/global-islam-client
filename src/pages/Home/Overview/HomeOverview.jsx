@@ -81,17 +81,14 @@ function HomeOverview() {
             />
 
             <HomeItem
-              to={"/home"}
+              to="/home?mode=normal#hadith-search"
               title={translatedText?.explore?.header?.title}
               description={translatedText?.explore?.header?.subtitle}
               icon={<FaBook />}
               onClick={() => {
-                setTimeout(() => {
-                  window.scrollBy({
-                    top: 600,
-                    behavior: "smooth"
-                  });
-                }, 500);
+                document.getElementById("hadith-search")?.scrollIntoView({
+                  behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+                });
               }}
             />
 
